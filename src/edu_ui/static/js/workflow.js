@@ -10,11 +10,24 @@ window.EduFlow = (() => {
     return String(value ?? '').split(protectedParts).map((part, i) => {
       if (i % 2) return part;
       part = part.replace(/\\r\\n|\\n/g, '\n').replace(/\\t/g, '  ').replace(/\r\n?/g, '\n');
+      part = part
+        .replace(/(^|[^\S\r\n])([1-9])\uFE0F?\u20E3[^\S\r\n]*/gm,
+          (match, boundary, number) => `${boundary.trimEnd()}\n\n${number}. `)
+        .replace(/(^|[ \t])[•●▪][ \t]*/gm,
+          (match, boundary) => `${boundary.trimEnd()}\n\n- `);
       return part.split('\n').map(line => {
         if (line.length < 320 || /^\s*(?:[#>|*\-]|\d+[.)])/.test(line)) return line;
         return line.replace(/([.!?])\s+(?=\p{Lu})/gu, '$1\n\n');
       }).join('\n');
     }).join('');
+  }
+  function normalizeMath(body) {
+    return body
+      .replace(/\\\\([A-Za-z]+)/g, '\\$1')
+      .replace(/;[ \t]*,[ \t]*/g, '; ')
+      .replace(/(?<!\\)%/g, '\\%')
+      .replace(/([0-9A-Za-z)}])\s*\/\/\s*([0-9A-Za-z({])/g, '$1 \\div $2')
+      .replace(/(?<!\*)\*(?!\*)/g, '\\cdot ');
   }
   function rich(tag, cls, value) {
     const node = element(tag, `${cls || ''} rich-text`.trim());
@@ -27,13 +40,18 @@ window.EduFlow = (() => {
     }
     const maths = [];
     const nonce = `EDUMATH${Math.random().toString(36).slice(2)}X`;
-    const protectedText = text.replace(/\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|(?<!\\)\$(?!\$)(?:\\.|[^$\n])+?(?<!\\)\$/g, raw => {
+    const stashMath = (raw, block = false) => {
+      const key = `${nonce}${maths.length}END`;
+      maths.push({raw, body: normalizeMath(raw), block});
+      return key;
+    };
+    let protectedText = text.replace(/\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|(?<!\\)\$(?!\$)(?:\\.|[^$\n])+?(?<!\\)\$/g, raw => {
       const block = raw.startsWith('$$') || raw.startsWith('\\[');
       const trim = raw.startsWith('$') && !block ? 1 : 2;
-      const key = `${nonce}${maths.length}END`;
-      maths.push({raw, body: raw.slice(trim, -trim), block});
-      return key;
+      return stashMath(raw.slice(trim, -trim), block);
     });
+    protectedText = protectedText.replace(/(^|[^\w\\])([A-Za-z]?)\\left\([^\n]*?\\right\)/g,
+      (match, prefix) => `${prefix}${stashMath(match.slice(prefix.length))}`);
     node.innerHTML = DOMPurify.sanitize(marked.parse(protectedText, {gfm: true, breaks: true}), {
       USE_PROFILES: {html: true},
       FORBID_TAGS: ['img', 'style', 'input', 'button', 'iframe', 'form'],
@@ -136,10 +154,10 @@ window.EduFlow = (() => {
     const type = String(source.document_type || source.source_type || source.kind || '').toLowerCase();
     const unknown = !title || /^(unknown|none|null)$/i.test(title);
     let label;
-    if (/web|internet/.test(type)) label = 'Internet';
+    if (/web|internet/.test(type)) label = 'Tìm kiếm';
     else if (/lesson.?plan|giao.?an|giáo án/.test(type) || (unknown && /[>›]/.test(chapter + content))) label = 'Giáo án';
     else if (/sgk|textbook|sách giáo khoa/.test(type) || /^(?:\[\s*)?(?:BÀI|CHƯƠNG)\s+/iu.test(title) || /\[\s*BÀI\s+\d/iu.test(content)) label = 'Sách giáo khoa';
-    else label = 'Internet';
+    else label = 'Tìm kiếm';
     const description = unknown ? (chapter || content.split('\n')[0]) : title;
     return {label, title: description, content, preview: content.length > SOURCE_PREVIEW_CHARS ? content.slice(0, SOURCE_PREVIEW_CHARS).trimEnd() + '…' : content};
   }
@@ -370,11 +388,17 @@ window.EduFlow = (() => {
         b.addEventListener('click', () => send(a.value, a.label, payload)); actions.append(b);
       }
     });
+    const suggestions = element('div', 'wf-suggestions');
+    suggestions.setAttribute('aria-label', 'Câu hỏi gợi ý');
     (payload.suggestions || []).slice(0, 3).forEach((q, i) => {
       const b = element('button', `wf-suggestion tone-${i}`, q); b.type='button';
-      b.addEventListener('click', () => send(q, q, null)); actions.append(b);
+      b.addEventListener('click', () => send(q, q, null)); suggestions.append(b);
     });
-    bubble.append(actions);
+    if (actions.childElementCount) bubble.append(actions);
+    if (suggestions.childElementCount) {
+      if (bubble.closest('.message.bot')) bubble.after(suggestions);
+      else bubble.append(suggestions);
+    }
     bubble.dataset.revision = payload.revision ?? -1;
   }
   return {element, rich, skeletonCard, legacyOutline, normalizeText, sourceInfo, formatEduTime, createProgress, api, id, poll, progress, table, matrix, decorate};

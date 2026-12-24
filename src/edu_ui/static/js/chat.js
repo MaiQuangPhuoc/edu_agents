@@ -59,7 +59,11 @@
   const chip = $('#workflow-chip');
   const modeNames = {qa: 'Hỏi đáp & giải bài', exam: 'Tạo bài kiểm tra', planning: 'Lập lộ trình học'};
   function showMode() {
+    document.body.dataset.mode = mode;
     chip.hidden = false; chip.dataset.mode = mode; chip.querySelector('span').textContent = modeNames[mode];
+    document.querySelectorAll('.wf-feature-card[data-mode]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+    });
     $('#workflow-options').hidden = mode !== 'planning';
     const welcome = $('.wf-welcome-text');
     if (welcome) {welcome.replaceChildren(F.rich('div', '', mode === 'planning' ? '**Chào bạn!**\n\nMình sẽ cùng bạn xác định mục tiêu, làm bài đầu vào và xây dựng lộ trình học phù hợp.\n\nBạn muốn cải thiện môn học nào?' : mode === 'exam' ? '**Chào bạn!**\n\nBạn muốn tạo bài kiểm tra môn nào? Mình sẽ giúp bạn chọn phạm vi, số câu và độ khó.' : '**Chào bạn!**\n\nMình có thể giải thích lý thuyết, cùng bạn giải bài tập hoặc tìm tài liệu học tập.\n\nHôm nay bạn muốn học điều gì?'));}
@@ -486,7 +490,7 @@
   compactPanels.addEventListener('change', (event) => {
     if (event.matches) {
       setPanelVisible('sidebar', false);
-      setPanelVisible('sources', false);
+      setPanelVisible('sources', true);
     }
   });
 
@@ -504,8 +508,12 @@
       const text = mode === 'planning' ? 'tôi muốn tạo lộ trình học, hãy hỗ trợ tôi' : mode === 'exam' ? 'tôi muốn tạo bài kiểm tra, hãy hỗ trợ tôi' : 'Chào bạn, hãy hỗ trợ tôi học tập.';
       actionSend(text, 'Thử bắt đầu cuộc trò chuyện', null); return;
     }
-    const modeButton = target.closest('[data-mode]');
-    if (modeButton && modeButton.closest('#action-menu')) {chooseMode(modeButton.dataset.mode); actionMenu.hidden = true; actionToggle.setAttribute('aria-expanded', 'false'); return;}
+    const modeButton = target.closest('#action-menu [data-mode], .wf-feature-card[data-mode]');
+    if (modeButton) {
+      chooseMode(modeButton.dataset.mode);
+      if (modeButton.closest('#action-menu')) {actionMenu.hidden = true; actionToggle.setAttribute('aria-expanded', 'false');}
+      return;
+    }
 
     const promptButton = target.closest('[data-action-prompt], [data-prompt]');
     if (promptButton) {
@@ -777,8 +785,7 @@
     const isCompact = compactPanels.matches;
     document.querySelectorAll('[data-toggle-view]').forEach((button) => {
       const name = button.dataset.toggleView;
-      const shouldCollapse = isCompact &&
-        (name === 'sidebar' || name === 'sources');
+      const shouldCollapse = isCompact && name === 'sidebar';
       setPanelVisible(name, shouldCollapse ? false : isPanelVisible(name));
     });
   }

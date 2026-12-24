@@ -626,33 +626,36 @@
   }
 }
 
-/* History rows keep their height; the list scrolls instead of shrinking them. */
-.app-shell > .sidebar .conversation-history { gap: 8px; }
+/* Compact history rows keep long titles on one line. */
+.app-shell > .sidebar .conversation-history { gap: 2px; }
 .app-shell > .sidebar .history-row {
-  display: flex; align-items: stretch; gap: 3px;
-  flex: 0 0 auto; min-height: 64px; min-width: 0;
-  border: 1px solid var(--app-line); border-radius: 12px;
-  background: var(--app-panel); padding: 4px;
-}
-.app-shell > .sidebar .history-row:has([aria-current="page"]) {
-  background: var(--app-green-soft);
+  display: flex; align-items: center; gap: 2px;
+  flex: 0 0 30px; height: 30px; min-height: 30px; min-width: 0;
+  border: 0; border-radius: 8px; background: transparent; padding: 0 2px;
 }
 .app-shell > .sidebar .history-row .history-item {
-  display: flex; align-items: center; flex: 1 1 0; min-width: 0;
-  min-height: 54px; padding: 8px; white-space: normal;
-  overflow-wrap: anywhere; font-size: 12px; line-height: 1.5;
+  display: block; flex: 1 1 0; min-width: 0; min-height: 0;
+  overflow: hidden; border-color: transparent; border-radius: 0;
+  padding: 5px 6px; white-space: nowrap; text-overflow: ellipsis;
+  overflow-wrap: normal; font-size: 11px; line-height: 16px;
+}
+.app-shell > .sidebar .history-row .history-item:hover {
+  border-color: transparent; background: transparent; color: var(--app-text);
+}
+.app-shell > .sidebar .history-row:has([aria-current="page"]) .history-item {
+  color: var(--app-green); font-weight: 700;
 }
 
 .app-shell > .sidebar .history-more {
-  flex: 0 0 30px; width: 30px; height: 32px; align-self: center;
+  flex: 0 0 26px; width: 26px; height: 26px; align-self: center;
   border: 0; border-radius: 8px; background: transparent;
-  color: var(--app-muted); font-size: 23px; cursor: pointer;
+  color: var(--app-muted); font-size: 20px; cursor: pointer;
   opacity: 0; transition: opacity 150ms ease, background-color 150ms ease;
 }
 .app-shell > .sidebar .history-row:hover .history-more,
 .app-shell > .sidebar .history-row:focus-within .history-more,
 .app-shell > .sidebar .history-more[aria-expanded="true"] { opacity: 1; }
-.app-shell > .sidebar .history-more:hover { background: var(--app-pink-soft); }
+.app-shell > .sidebar .history-more:hover { background: transparent; color: var(--app-text); }
 .history-context-menu {
   position: fixed; z-index: 1000; width: 204px; padding: 6px;
   border: 1px solid var(--app-line); border-radius: 12px;

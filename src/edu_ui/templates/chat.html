@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block document_title %}EDUAGENT — Trợ lý học tập{% endblock %}
-{% block page_styles %}<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="/ui-static/css/chat.css?v=workflow-ui-6"><link rel="stylesheet" href="/ui-static/css/workflow.css?v=workflow-ui-8"><link rel="stylesheet" href="/ui-static/css/chat-page.css?v=3">{% endblock %}
-{% block page_scripts %}<script async src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script><script async src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script><script async src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="/ui-static/js/workflow.js?v=workflow-ui-8"></script><script defer src="/ui-static/js/chat.js?v=workflow-ui-5"></script>{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="/ui-static/css/chat.css?v=workflow-ui-6"><link rel="stylesheet" href="/ui-static/css/workflow.css?v=workflow-ui-11"><link rel="stylesheet" href="/ui-static/css/chat-page.css?v=6">{% endblock %}
+{% block page_scripts %}<script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="/ui-static/js/workflow.js?v=workflow-ui-11"></script><script defer src="/ui-static/js/chat.js?v=workflow-ui-8"></script>{% endblock %}
 {% block page_title %}Trợ lý AI{% endblock %}
 {% block page_description %}Không gian trò chuyện và học tập của bạn.{% endblock %}
 {% block main_class %}chat-page{% endblock %}
@@ -27,6 +27,35 @@
   <div class="chat-demo wf-welcome" aria-label="Lời chào của trợ lý">
     <p class="demo-label">KHÔNG GIAN HỌC TẬP CỦA BẠN</p>
     <div class="message bot"><div class="bubble"><div class="wf-welcome-text"><strong>Chào bạn!</strong><p>Mình có thể giải thích lý thuyết, cùng bạn giải bài tập hoặc tìm tài liệu học tập.</p><p>Hôm nay bạn muốn học điều gì?</p></div></div></div>
+    <section class="wf-feature-picker" aria-label="Ba chức năng học tập">
+      <div class="wf-feature-heading">
+        <strong>Hôm nay bạn muốn học theo cách nào?</strong>
+        <span>Chọn một chức năng để bắt đầu</span>
+      </div>
+      <div class="wf-feature-grid">
+        <button class="wf-feature-card" type="button" data-mode="qa" aria-pressed="true">
+          <span class="wf-feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H11l-5 4v-4.2a2.5 2.5 0 0 1-2-2.3z"/><path d="M8 8h8M8 12h5"/></svg>
+          </span>
+          <span class="wf-feature-copy"><strong>Hỏi đáp &amp; giải bài</strong><small>Giải thích kiến thức từng bước</small></span>
+          <span class="wf-feature-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="wf-feature-card" type="button" data-mode="exam" aria-pressed="false">
+          <span class="wf-feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 0 1 2 2v15l-2-1.5L15 20l-3-1.5L9 20l-2-1.5L5 20V5a2 2 0 0 1 2-2Z"/><path d="m8 9 1.5 1.5L12 8m1 2h3M8 15h8"/></svg>
+          </span>
+          <span class="wf-feature-copy"><strong>Tạo bài kiểm tra</strong><small>Ôn tập theo môn và mục tiêu</small></span>
+          <span class="wf-feature-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="wf-feature-card" type="button" data-mode="planning" aria-pressed="false">
+          <span class="wf-feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="2"/><circle cx="12" cy="7" r="2"/><circle cx="18" cy="15" r="2"/><path d="m7.2 15.3 3.6-6.1m3 0 3 4.1"/></svg>
+          </span>
+          <span class="wf-feature-copy"><strong>Lập lộ trình học</strong><small>Lên kế hoạch theo mục tiêu của bạn</small></span>
+          <span class="wf-feature-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </section>
     <button type="button" class="demo-prompt" data-start-chat>Thử bắt đầu cuộc trò chuyện <span aria-hidden="true">↗</span></button>
   </div>
 </section>

@@ -487,3 +487,126 @@ Hệ thống: Mệnh đề trong toán học là một câu khẳng định mà 
 
 ---
 
+Người dùng: Cho mệnh đề \(P: "\forall x \in \mathbb{R}, x^2 + 1 > 0"\). Mệnh đề phủ định của \(P\) là (10:17:25 24/12/2026)
+
+Hệ thống: Chưa đủ dữ kiện để trả lời được câu hỏi này. (10:18:27 24/12/2026) - Chênh lệch: 1p1s
+
+---
+
+Người dùng: Cho mệnh đề \(P: "\forall x \in \mathbb{R}, x^2 + 1 > 0"\). Mệnh đề phủ định của \(P\) là:
+A. \(\bar{P}: "\exists x \in \mathbb{R}, x^2 + 1 < 0"\)
+Incorrect. Phủ định của dấu "\(>"\) là "\(\le \)", không phải "\(<\)".
+B. \(\bar{P}: "\exists x \in \mathbb{R}, x^2 + 1 \le 0"\)
+C. \(\bar{P}: "\forall x \in \mathbb{R}, x^2 + 1 \le 0"\)
+D. \(\bar{P}: "\forall x \in \mathbb{R}, x^2 + 1 < 0"\) (10:18:46 24/12/2026)
+
+Hệ thống: Với mệnh đề P: "∀ x ∈ ℝ, x^2 + 1 > 0" thì để viết phủ định ta đổi ký hiệu toàn bộ (∀) thành tồn tại (∃) và đổi dấu bất đẳng thức " > " thành " ≤ ". Vì vậy phủ định của P là: \(\exists x \in \mathbb{R},\; x^2 + 1 \le 0\). Trong các đáp án đã cho, chỉ đáp án B đáp ứng đúng yêu cầu này. (10:19:01 24/12/2026) - Chênh lệch: 15s
+
+---
+
+Người dùng: Cho hai tập hợp \(A = [-3; 2)\) và \(B = (-1; 4]\). Khi đó tập hợp \(A \cap B\) là:
+A. \([-3; 4]\)
+B. \([-3; -1)\)
+C. \((-1; 2)\)
+D. \([2; 4]\) (10:20:14 24/12/2026)
+
+Hệ thống: Giao của hai tập hợp A = [‑3; 2) và B = (‑1; 4] là các số thuộc cả hai khoảng, tức là khoảng mở từ ‑1 đến 2, nên A ∩ B = (‑1; 2). Do đó đáp án đúng là C. (10:20:44 24/12/2026) - Chênh lệch: 29s
+
+---
+
+Người dùng: Điểm nào dưới đây thuộc miền nghiệm của bất phương trình \(2x - y + 3 > 0\)?
+A. \((1; 5)\)
+B. \((0; 3)\)
+C. \((-2; 1)\)
+D. \((2; 1)\)
+
+chỉ càn in ra A B C hoặc D (10:21:37 24/12/2026)
+
+Hệ thống: D (10:22:05 24/12/2026) - Chênh lệch: 27s
+
+---
+
+Người dùng: Tọa độ đỉnh \(I\) của parabol \((P): y = ax^2 + bx + c\) (\(a \neq 0\)) là:
+A. \(I\left(-\frac{b}{2a}; -\frac{\Delta}{4a}\right)\)
+B. \(I\left(\frac{b}{2a}; -\frac{\Delta}{4a}\right)\)
+C. \(I\left(-\frac{b}{a}; -\frac{\Delta}{a}\right)\)
+D. \(I\left(-\frac{b}{2a}; \frac{\Delta}{4a}\right)\) (10:23:41 24/12/2026)
+
+Hệ thống: Đỉnh của parabol y = ax^2 + bx + c (với a ≠ 0) có tọa độ I\left(-\frac{b}{2a}\,;\, -\frac{\Delta}{4a}\right), trong đó \Delta = b^2 - 4ac. Đây là kết quả suy ra từ việc viết lại hàm số dưới dạng y = a\left(x + \frac{b}{2a}\right)^2 - \frac{\Delta}{4a} và nhận được hoành độ đỉnh x_I = -\frac{b}{2a}, tung độ y_I = -\frac{\Delta}{4a}. (10:24:00 24/12/2026) - Chênh lệch: 19s
+
+---
+
+Người dùng: giải thích câu trên rõ hơn dùng các ký tự đó tôi không hiểu (10:25:29 24/12/2026)
+
+Hệ thống: Chưa đủ dữ kiện để trả lời được câu hỏi này. (10:26:13 24/12/2026) - Chênh lệch: 44s
+
+---
+
+Người dùng: mệnh đề toán học có các mẹnh đề nào , cho ví dụ cụ thể đúng và sai (10:26:42 24/12/2026)
+
+Hệ thống: Trong toán học, mệnh đề là một khẳng định luôn đúng hoặc luôn sai và thường được ký hiệu bằng các chữ cái in hoa P, Q, R,… Hai loại mệnh đề cơ bản là: 1) Mệnh đề toàn phần (∀): dạng “∀ x ∈ M, P(x)”. Nó đúng khi với mọi phần tử x trong tập M, mệnh đề P(x) đều đúng. Ví dụ: ∀ x ∈ ℝ, x² + 2x + 2 > 0 là một mệnh đề đúng, vì (x+1)² + 1 luôn dương. Mệnh đề phủ định sẽ là ∃ x ∈ ℝ sao cho x² + 2x + 2 ≤ 0. 2) Mệnh đề tồn tại (∃): dạng “∃ x ∈ M, P(x)”. Nó đúng khi tồn tại ít nhất một phần tử x trong M làm cho P(x) đúng. Ví dụ: ∃ x ∈ ℝ, x² + 3x + 4 = 0 là một mệnh đề sai, vì phương trình không có nghiệm thực. Ngoài ra, còn có mệnh đề điều kiện dạng P ⇒ Q. Ví dụ: “Nếu tam giác ABC có hai góc bằng 60° thì nó là tam giác đều” là một mệnh đề đúng vì khi P đúng (hai góc 60°) thì Q (tam giác đều) cũng đúng; còn “Nếu -3 < -2 thì (-3)² < (-2)²” là mệnh đề sai vì P đúng nhưng Q sai (9 < 4 là sai). (10:26:58 24/12/2026) - Chênh lệch: 16s
+
+---
+
+Người dùng: có vừa đúng vừa sai khong (10:27:38 24/12/2026)
+
+Hệ thống: Trong toán học, một mệnh đề không thể vừa đúng vừa sai cùng một lúc; nó chỉ có thể đúng hoặc sai tùy thuộc vào nội dung và các điều kiện đã cho. Các ví dụ trong tài liệu như {a} ∈ {a, b, c, d} (đúng), ∅ = {0} (sai), và các mệnh đề về bất đẳng thức hay tồn tại cũng chỉ có một giá trị đúng/sai duy nhất. Vì vậy, câu hỏi "có vừa đúng vừa sai không?" trả lời là: không, mỗi mệnh đề chỉ có thể đúng hoặc sai, không thể đồng thời vừa đúng vừa sai. (10:27:59 24/12/2026) - Chênh lệch: 20s
+
+---
+
+Người dùng: lịch sử 10 chương 1 cần học gì và nắm gì (10:48:29 24/12/2026)
+
+Hệ thống: Chương 1 của sách Lịch sử 10 (Chân trời sáng tạo) tập trung vào khái niệm lịch sử, sử học và vai trò của chúng. Học sinh cần nắm rõ: • Khái niệm lịch sử và hiện thực lịch sử – lịch sử là những sự kiện đã xảy ra trong quá khứ, hiện thực lịch sử là những sự kiện khách quan, tồn tại độc lập ngoài ý muốn của con người. • Đối tượng và phạm vi của sử học – quá trình phát sinh, phát triển của xã hội loài người trong quá khứ, mang tính toàn diện. • Chức năng của sử học: khoa học (cung cấp tri thức chính xác, khách quan), xã hội (giúp hiểu quy luật phát triển xã hội, nhận thức hiện tại, dự đoán tương lai) và giáo dục (qua các tấm gương, bài học lịch sử). • Nhiệm vụ của sử học: rút ra kinh nghiệm cho cuộc sống, bồi dưỡng nhân sinh quan, thế giới quan khoa học, nâng cao nhận thức và giáo dục tư tưởng, đạo đức. • Nguyên tắc cơ bản của sử học: khách quan, trung thực, tiến bộ, toàn diện và cụ thể. • Kiến thức tổng quan về các nguồn sử liệu: phân biệt sử liệu trực tiếp (gốc) và gián tiếp. Ngoài ra, chương 1 còn liệt kê bốn bài lý thuyết chính: 1) Hiện thực lịch sử và nhận thức lịch sử, 2) Tri thức lịch sử và cuộc sống, 3) Sử học với các lĩnh vực khoa học khác, 4) Sử học với một số lĩnh vực, ngành nghề hiện đại. (10:49:08 24/12/2026) - Chênh lệch: 38s
+
+---
+
+Người dùng: phương trình bậc hai có các dạng bài tập nào (15:07:31 24/12/2026)
+
+Hệ thống: Phương trình bậc hai thường xuất hiện trong các dạng bài tập như: (1) Nhận biết hàm số bậc hai qua dạng chuẩn y = ax² + bx + c (với a ≠ 0) và xác định tập xác định là R; (2) Khai triển, sắp xếp các biểu thức chứa x để tìm ra hàm số có bậc hai cao nhất; (3) Kiểm tra xem một biểu thức có phải là hàm số bậc hai hay không, ví dụ y = 2x² + x và y = -3x² - 1 là hàm số bậc hai, trong khi y = x³ + x + 1, y = x+1{x+2}, y = √{5-2x} không phải; (4) Sử dụng các dạng bất phương trình bậc nhất hai ẩn để mô tả các ràng buộc liên quan tới các bài toán thực tế, như tổng tiền quyên góp 20x + 50y ≤ 700. Những dạng này giúp học sinh làm quen với việc nhận dạng, viết lại và giải các phương trình, bất phương trình liên quan đến hàm số bậc hai. (15:07:56 24/12/2026) - Chênh lệch: 25s
+
+---
+
+Người dùng: Làm thế nào để giải phương trình bậc hai bằng công thức nghiệm? (15:10:30 24/12/2026)
+
+Hệ thống: Chưa đủ dữ kiện để trả lời được câu hỏi này. (15:10:47 24/12/2026) - Chênh lệch: 16s
+
+---
+
+Người dùng: mệnh đề toán học có các dạng nào , ví dụ (15:12:26 24/12/2026)
+
+Hệ thống: Trong toán học, mệnh đề (định lí) thường xuất hiện dưới ba dạng chính:\n\n1. **Mệnh đề dạng điều kiện (P ⇒ Q)** – trong đó P là giả thiết, Q là kết luận. Ví dụ: “Nếu tứ giác ABCD là hình chữ nhật thì hai đường chéo bằng nhau”. Ta có thể diễn đạt lại: “Tứ giác ABCD là hình chữ nhật là điều kiện đủ để hai đường chéo bằng nhau” hoặc “Hai đường chéo bằng nhau là điều kiện cần để tứ giác ABCD là hình chữ nhật”.\n\n2. **Mệnh đề toàn thể (∀ x ∈ M, P(x))** – khẳng định rằng với mọi phần tử x trong tập M, mệnh đề P(x) luôn đúng. Ví dụ: “∀ x ∈ ℝ, x² ≥ 0” (với mọi số thực x, x bình phương luôn không âm).\n\n3. **Mệnh đề tồn tại (∃ x ∈ M, P(x))** – khẳng định tồn tại ít nhất một phần tử x trong tập M sao cho P(x) đúng. Ví dụ: “∃ x ∈ ℤ, x + x = 0” (có một số nguyên x thỏa mãn x + x = 0, cụ thể x = 0).\n\nCác mệnh đề này có quy tắc kiểm nghiệm: mệnh đề toàn thể đúng khi mọi trường hợp thỏa mãn; mệnh đề tồn tại đúng khi có ít nhất một trường hợp thỏa mãn. Khi phủ định, mệnh đề toàn thể chuyển thành mệnh đề tồn tại và ngược lại (ví dụ: phủ định của “∀ x ∈ ℝ, x² + 2x + 2 > 0” là “∃ x ∈ ℝ, x² + 2x + 2 ≤ 0”). (15:12:45 24/12/2026) - Chênh lệch: 19s
+
+---
+
+Người dùng: Tọa độ đỉnh \(I\) của parabol \((P): y = ax^2 + bx + c\) (\(a \neq 0\)) là:
+A. \(I\left(-\frac{b}{2a}; -\frac{\Delta}{4a}\right)\)
+B. \(I\left(\frac{b}{2a}; -\frac{\Delta}{4a}\right)\)
+C. \(I\left(-\frac{b}{a}; -\frac{\Delta}{a}\right)\)
+D. \(I\left(-\frac{b}{2a}; \frac{\Delta}{4a}\right)\) (15:17:08 24/12/2026)
+
+Hệ thống: Đỉnh của parabol y = ax² + bx + c (với a ≠ 0) có hoành độ x_I = -b/(2a) và tung độ y_I = -Δ/(4a) (trong đó Δ = b² – 4ac). Vì vậy tọa độ đỉnh I là I\left(-\frac{b}{2a};\,-\frac{\Delta}{4a}\right), tương ứng với đáp án A. (15:17:25 24/12/2026) - Chênh lệch: 17s
+
+---
+
+Người dùng: Tọa độ đỉnh \(I\) của parabol \((P): y = ax^2 + bx + c\) (\(a \neq 0\)) là:
+A. \(I\left(-\frac{b}{2a}; -\frac{\Delta}{4a}\right)\)
+B. \(I\left(\frac{b}{2a}; -\frac{\Delta}{4a}\right)\)
+C. \(I\left(-\frac{b}{a}; -\frac{\Delta}{a}\right)\)
+D. \(I\left(-\frac{b}{2a}; \frac{\Delta}{4a}\right)\) (15:34:48 24/12/2026)
+
+Hệ thống: Đỉnh I của parabol \( (P): y = ax^2 + bx + c \) (với \(a \neq 0\)) có tọa độ là \( I\left(-\frac{b}{2a};\; -\frac{\Delta}{4a}\right)\). (15:35:27 24/12/2026) - Chênh lệch: 38s
+
+---
+
+Người dùng: Nếu biết đỉnh và một điểm khác của parabol, làm sao tìm các hệ số \(a, b, c\)? (15:35:43 24/12/2026)
+
+Hệ thống: Để tìm các hệ số a, b, c của parabol y = ax² + bx + c khi biết đỉnh I(x₀, y₀) và một điểm khác (x₁, y₁) thuộc parabol, ta làm như sau: 1️⃣ Dùng công thức đỉnh: y₀ = a·x₀² + b·x₀ + c và –b/(2a) = x₀, suy ra b = –2a·x₀. 2️⃣ Thay b = –2a·x₀ vào phương trình đỉnh để có c = y₀ – a·x₀² + 2a·x₀² = y₀ + a·x₀². 3️⃣ Thay a, b, c đã biểu diễn bằng a vào phương trình qua điểm (x₁, y₁): y₁ = a·x₁² + (–2a·x₀)·x₁ + (y₀ + a·x₀²). 4️⃣ Giải phương trình này để tìm a: a = (y₁ – y₀) / [(x₁ – x₀)²]. 5️⃣ Khi đã có a, tính b = –2a·x₀ và c = y₀ + a·x₀². Như vậy a, b, c được xác định duy nhất từ đỉnh và một điểm khác của parabol. (15:36:48 24/12/2026) - Chênh lệch: 1p5s
+
+---
+
+Người dùng: xác suất là gì , ở chương đó ta sẽ học những bài nào (15:51:45 24/12/2026)
+
+Hệ thống: Xác suất là một khái niệm đo mức độ chắc chắn của một hiện tượng ngẫu nhiên; nó thể hiện khả năng, tỉ lệ hoặc mức độ xảy ra của một biến cố. Theo định nghĩa cổ điển, xác suất của một biến cố A, ký hiệu P(A), là tỉ số giữa số kết quả thuận lợi cho A và số phần tử của không gian mẫu Ω. Ví dụ, trong trò chơi gieo xúc xắc, không gian mẫu gồm tất cả các cặp (i, j) với i, j = 1…6 và xác suất của một biến cố được tính bằng công thức trên.\n\nTrong chương 10 – Xác suất của sách Toán 10, các bài học bạn sẽ học bao gồm:\n1. Bài 1: Không gian mẫu và biến cố (có 10 trắc nghiệm, 21 bài tập, 8 hỏi đáp).\n2. Bài 2: Xác suất của biến cố (có 10 trắc nghiệm, 23 bài tập, 9 hỏi đáp).\n3. Bài tập cuối chương 10 (có 10 trắc nghiệm, 24 bài tập, 8 hỏi đáp).\nCác tài liệu này được lấy từ các nguồn trên Internet như hoc247.net và VietJack. (15:53:27 24/12/2026) - Chênh lệch: 1p42s
+
+---
+
