@@ -322,26 +322,52 @@ a {
 }
 
 .theme-toggle {
-  display: inline-grid;
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
-  place-items: center;
-  border: 1px solid var(--app-line);
-  border-radius: 50%;
-  background: var(--app-panel);
+  display: inline-flex;
+  width: 66px;
+  height: 38px;
+  flex: 0 0 66px;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--app-green) 24%, var(--app-line));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--app-green-soft) 82%, var(--app-panel));
+  padding: 3px;
   color: var(--app-green);
-  transition: transform 180ms ease, background-color 180ms ease;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
 
 .theme-toggle:hover {
-  transform: rotate(-8deg);
-  background: var(--app-pink-soft);
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--app-green) 18%, transparent);
+}
+
+.theme-toggle-track {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.theme-toggle-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--app-green) 16%, var(--app-line));
+  border-radius: 50%;
+  background: var(--app-panel);
+  box-shadow: 0 2px 6px rgb(22 46 36 / 16%);
+  transition: transform 220ms cubic-bezier(.2,.8,.2,1), background-color 180ms ease;
+}
+
+html[data-theme="dark"] .theme-toggle-thumb {
+  transform: translateX(28px);
 }
 
 .theme-icon {
-  width: 19px;
-  height: 19px;
+  width: 17px;
+  height: 17px;
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
@@ -349,15 +375,15 @@ a {
   stroke-width: 1.8;
 }
 
-.icon-sun {
-  display: none;
-}
-
-html[data-theme="dark"] .icon-moon {
+.icon-moon {
   display: none;
 }
 
 html[data-theme="dark"] .icon-sun {
+  display: none;
+}
+
+html[data-theme="dark"] .icon-moon {
   display: block;
 }
 

@@ -1,20 +1,20 @@
 {% extends "base.html" %}
-{% block document_title %}EDUAGENT — Bài kiểm tra{% endblock %}
+{% block document_title %}EDUAGENT — Làm bài kiểm tra{% endblock %}
 {% block page_styles %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
 <link rel="stylesheet" href="/ui-static/css/exams.css?v=subject-grid5">
-<link rel="stylesheet" href="/ui-static/css/exams-page.css?v=2">
+<link rel="stylesheet" href="/ui-static/css/exams-page.css?v=creative-exams1">
 {% endblock %}
 {% block page_scripts %}
 <script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
-<script defer src="/ui-static/js/exams.js?v=subject-grid4"></script>
+<script defer src="/ui-static/js/exams.js?v=creative-exams1"></script>
 {% endblock %}
-{% block page_title %}Bài kiểm tra{% endblock %}
+{% block page_title %}Làm bài kiểm tra{% endblock %}
 {% block page_description %}Luyện tập theo chủ đề và theo dõi kết quả của bạn.{% endblock %}
 {% block body_class %}exam-body{% endblock %}
 {% block content_class %}exam-content{% endblock %}
@@ -24,7 +24,7 @@
   <header class="library-heading">
     <div>
       <p class="exam-eyebrow">GÓC LUYỆN TẬP</p>
-      <h1>Bài kiểm tra</h1>
+      <h1>Làm bài kiểm tra</h1>
       <p class="library-description">Chọn một đề, tập trung làm bài và xem lại lời giải sau khi nộp.</p>
     </div>
     <button id="refresh" class="refresh-button" type="button">
@@ -38,39 +38,38 @@
     Dữ liệu đang ở chế độ xem thử. Các đề được tải từ thư viện bài tập hiện có.
   </div>
 
-  <section class="exam-overview" aria-label="Tổng quan bài luyện tập">
-    <div><strong id="total-count">—</strong><span>Tổng số đề</span></div>
-    <span class="overview-divider" aria-hidden="true"></span>
-    <div><strong id="pending-count">—</strong><span>Chưa hoàn thành</span></div>
-    <span class="overview-divider" aria-hidden="true"></span>
-    <div><strong id="completed-count">—</strong><span>Đã hoàn thành</span></div>
-  </section>
-
-  <div class="exam-toolbar">
-    <label class="search-field">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
-      <span class="sr-only">Tìm bài kiểm tra</span>
-      <input id="search" type="search" placeholder="Tìm theo tên đề hoặc chủ đề">
-    </label>
-    <label class="filter-field">
-      <span class="sr-only">Lọc theo môn học</span>
-      <select id="subject"><option value="">Tất cả môn</option></select>
-    </label>
-    <label class="filter-field">
-      <span class="sr-only">Lọc theo trạng thái</span>
-      <select id="status-filter">
-        <option value="">Mọi trạng thái</option>
-        <option value="pending">Chưa hoàn thành</option>
-        <option value="done">Đã hoàn thành</option>
-      </select>
-    </label>
-    <label class="filter-field sort-field">
-      <span class="sr-only">Sắp xếp bài kiểm tra</span>
-      <select id="sort">
-        <option value="recent">Mới cập nhật</option>
-        <option value="subject">Theo môn học</option>
-      </select>
-    </label>
+  <div class="exam-controls-layout">
+    <div class="exam-toolbar">
+      <label class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        <span class="sr-only">Tìm bài kiểm tra</span>
+        <input id="search" type="search" placeholder="Tìm theo tên đề hoặc chủ đề">
+      </label>
+      <label class="filter-field">
+        <span class="sr-only">Lọc theo môn học</span>
+        <select id="subject"><option value="">Tất cả môn</option></select>
+      </label>
+      <label class="filter-field">
+        <span class="sr-only">Lọc theo trạng thái</span>
+        <select id="status-filter">
+          <option value="">Mọi trạng thái</option>
+          <option value="pending">Chưa hoàn thành</option>
+          <option value="done">Đã hoàn thành</option>
+        </select>
+      </label>
+      <label class="filter-field sort-field">
+        <span class="sr-only">Sắp xếp bài kiểm tra</span>
+        <select id="sort">
+          <option value="recent">Mới cập nhật</option>
+          <option value="subject">Theo môn học</option>
+        </select>
+      </label>
+    </div>
+    <section class="exam-overview" aria-label="Tổng quan bài kiểm tra">
+      <div><strong id="total-count">—</strong><span>Tổng số đề</span></div>
+      <div><strong id="pending-count">—</strong><span>Chưa hoàn thành</span></div>
+      <div><strong id="completed-count">—</strong><span>Đã hoàn thành</span></div>
+    </section>
   </div>
 
   <section class="exam-catalog" aria-labelledby="catalog-heading">
@@ -91,8 +90,36 @@
       <span aria-hidden="true">←</span> Danh sách đề
     </button>
     <span id="detail-context" class="detail-context">GÓC LUYỆN TẬP</span>
+    <div id="detail-actions" class="detail-actions"></div>
   </div>
   <div id="exam-detail" class="exam-detail"></div>
 </section>
 <p id="message" class="exam-message" role="status" aria-live="polite"></p>
+<dialog id="edit-exam-dialog" class="exam-dialog" aria-labelledby="edit-exam-title">
+  <form id="edit-exam-form" method="dialog">
+    <span class="dialog-kicker">THÔNG TIN ĐỀ KIỂM TRA</span>
+    <h2 id="edit-exam-title">Chỉnh sửa thông tin</h2>
+    <label for="edit-exam-name">Tên đề</label>
+    <input id="edit-exam-name" name="title" maxlength="160" required>
+    <label for="edit-exam-description">Mô tả</label>
+    <textarea id="edit-exam-description" name="description" rows="3" maxlength="600" placeholder="Mô tả ngắn về nội dung đề"></textarea>
+    <p id="edit-exam-error" class="dialog-error" role="alert"></p>
+    <div class="dialog-actions">
+      <button id="cancel-edit-exam" class="dialog-cancel" type="button">Hủy</button>
+      <button id="save-edit-exam" class="dialog-save" type="submit">Lưu thay đổi</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="delete-exam-dialog" class="exam-dialog delete-exam-dialog" aria-labelledby="delete-exam-title">
+  <form method="dialog">
+    <span class="dialog-kicker">XÁC NHẬN XÓA</span>
+    <h2 id="delete-exam-title">Xóa đề này?</h2>
+    <p id="delete-exam-description"></p>
+    <p class="delete-warning">Đề sẽ bị xóa khỏi thư viện. Kết quả đã lưu không bị thay đổi.</p>
+    <div class="dialog-actions">
+      <button id="cancel-delete-exam" class="dialog-cancel" type="button">Giữ lại</button>
+      <button id="confirm-delete-exam" class="dialog-delete" type="button">Xóa đề</button>
+    </div>
+  </form>
+</dialog>
 {% endblock %}

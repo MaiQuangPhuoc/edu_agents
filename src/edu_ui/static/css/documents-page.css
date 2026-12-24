@@ -19,6 +19,43 @@ body.documents-page {
   color: var(--app-text);
 }
 
+body.documents-page .topbar {
+  position: absolute;
+  top: 14px;
+  right: 20px;
+  z-index: 20;
+  min-height: 0;
+  height: 0;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  pointer-events: none;
+}
+
+body.documents-page .header-copy {
+  display: none;
+}
+
+body.documents-page .header-actions {
+  display: contents;
+}
+
+body.documents-page .theme-toggle {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(18px, env(safe-area-inset-right));
+  z-index: 40;
+  pointer-events: auto;
+  border-color: color-mix(in srgb, var(--app-blue) 25%, var(--app-line));
+  background: color-mix(in srgb, var(--app-panel) 88%, var(--app-blue-soft));
+  box-shadow: 0 9px 24px rgb(42 58 112 / 14%);
+  backdrop-filter: blur(12px);
+}
+
+body.documents-page .theme-toggle:hover {
+  transform: translateY(-2px);
+}
+
 html:not([data-theme="dark"]) body.documents-page {
   background:
     radial-gradient(ellipse at 9% 0%, rgb(91 100 220 / 10%), transparent 32rem),

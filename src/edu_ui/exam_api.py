@@ -39,6 +39,10 @@ LOCK = threading.RLock()
 class Answers(BaseModel):
     answers: dict[str, str] = Field(default_factory=dict)
 
+class ExamMetadata(BaseModel):
+    title: str = Field(min_length=1, max_length=160)
+    description: str = Field(default="", max_length=600)
+
 def student_file(student_id: str) -> Path:
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,80}", student_id):
         raise HTTPException(422, "student_id không hợp lệ")
@@ -89,6 +93,7 @@ def source_exams():
         exams.append({
             "exam_id": f"test_exam--{path.stem}",
             "title": title.strip() if isinstance(title, str) and title.strip() else default_title,
+            "description": raw.get("description", "").strip() if isinstance(raw, dict) and isinstance(raw.get("description", ""), str) else "",
             "subject": subject, "chapter": " · ".join(chapters[:3]) or "Ôn tập tổng hợp",
             "topics": topics, "source_file": f"test_exam/{path.name}", "created_at": created_at,
             "questions": [{"id": f"q{i}", "text": q["question"].strip(), "options": q["options"],
@@ -115,6 +120,13 @@ def find_exam(exam_id):
     if not match:
         raise HTTPException(404, "Không tìm thấy đề kiểm tra")
     return match, demo
+
+def source_path_for(exam):
+    filename = Path(exam["source_file"]).name
+    path = (SOURCE_DIR / filename).resolve()
+    if path.parent != SOURCE_DIR.resolve() or path.suffix.casefold() != ".json":
+        raise HTTPException(400, "Đường dẫn đề kiểm tra không hợp lệ")
+    return path
 
 def questions_public(exam, include_explanations=False):
     questions = []
@@ -144,6 +156,7 @@ def list_exams(student_id: str):
         eid = exam["exam_id"]
         attempt = attempts.get(eid)
         out.append({"exam_id": eid, "title": exam.get("title", eid),
+                    "description": exam.get("description", ""),
                     "subject": exam.get("subject", "Khác"),
                     "chapter": exam.get("chapter", ""),
                     "topics": exam.get("topics", []),
@@ -157,6 +170,7 @@ def get_exam(exam_id: str, student_id: str):
     exam, demo = find_exam(exam_id)
     attempt = load_attempts(student_id, demo).get(exam_id)
     data = {"exam_id": exam_id, "title": exam.get("title", exam_id),
+            "description": exam.get("description", ""),
             "subject": exam.get("subject", "Khác"),
             "chapter": exam.get("chapter", ""),
             "topics": exam.get("topics", []),
@@ -165,6 +179,39 @@ def get_exam(exam_id: str, student_id: str):
     if attempt:
         data["result"] = attempt
     return data
+
+@router.put("/{exam_id}")
+def update_exam_metadata(exam_id: str, body: ExamMetadata):
+    title = body.title.strip()
+    if not title:
+        raise HTTPException(422, "Tên đề không được để trống")
+    description = body.description.strip()
+    with LOCK:
+        exam, _ = find_exam(exam_id)
+        path = source_path_for(exam)
+        raw = read_json(path, None)
+        if isinstance(raw, list):
+            raw = {"questions": raw}
+        if not isinstance(raw, dict):
+            raise HTTPException(422, "Dữ liệu đề kiểm tra không hợp lệ")
+        raw["title"] = title
+        raw["description"] = description
+        save(path, raw)
+    return {"exam_id": exam_id, "title": title, "description": description}
+
+@router.delete("/{exam_id}")
+def delete_exam(exam_id: str):
+    with LOCK:
+        exam, _ = find_exam(exam_id)
+        path = source_path_for(exam)
+        if not path.is_file():
+            raise HTTPException(404, "Không tìm thấy tệp đề kiểm tra")
+        try:
+            path.unlink()
+        except OSError as exc:
+            logger.exception("Không thể xóa đề kiểm tra %s", exam_id)
+            raise HTTPException(500, "Không thể xóa đề kiểm tra") from exc
+    return {"exam_id": exam_id, "deleted": True}
 
 @router.post("/{exam_id}/submit")
 def submit(exam_id: str, student_id: str, body: Answers):

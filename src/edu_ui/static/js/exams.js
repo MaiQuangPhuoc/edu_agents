@@ -115,12 +115,62 @@
       .forEach(name => subject.add(new Option(name, name)));
     subject.value = [...subject.options].some(o => o.value === previous) ? previous : '';
   }
+  function closeExamMenu(menu) {
+    menu.hidden = true;
+    menu._trigger?.setAttribute('aria-expanded', 'false');
+    if (menu._home && menu.parentElement !== menu._home) menu._home.append(menu);
+  }
+  function closeAllExamMenus() {
+    document.querySelectorAll('.exam-menu:not([hidden])').forEach(closeExamMenu);
+  }
+  function examActions(exam) {
+    const root = element('div', 'exam-card-actions');
+    const trigger = element('button', 'exam-menu-trigger', '⋯');
+    trigger.type = 'button';
+    trigger.setAttribute('aria-label', `Thao tác với đề ${exam.title}`);
+    trigger.setAttribute('aria-haspopup', 'menu');
+    trigger.setAttribute('aria-expanded', 'false');
+    const menu = element('div', 'exam-menu');
+    menu.setAttribute('role', 'menu');
+    menu.hidden = true;
+    menu._home = root;
+    menu._trigger = trigger;
+    const edit = element('button', '', 'Sửa thông tin');
+    edit.type = 'button'; edit.setAttribute('role', 'menuitem');
+    edit.addEventListener('click', event => {event.stopPropagation(); closeExamMenu(menu); openEditDialog(exam);});
+    const remove = element('button', 'is-destructive', 'Xóa đề');
+    remove.type = 'button'; remove.setAttribute('role', 'menuitem');
+    remove.addEventListener('click', event => {event.stopPropagation(); closeExamMenu(menu); openDeleteDialog(exam);});
+    menu.append(edit, remove);
+    trigger.addEventListener('click', event => {
+      event.stopPropagation();
+      const willOpen = menu.hidden;
+      closeAllExamMenus();
+      if (willOpen) {
+        const rect = trigger.getBoundingClientRect();
+        const menuHeight = 84;
+        const top = window.innerHeight - rect.bottom < menuHeight + 12
+          ? Math.max(8, rect.top - menuHeight - 5)
+          : rect.bottom + 5;
+        const left = Math.max(8, Math.min(window.innerWidth - 172, rect.right - 164));
+        menu.style.position = 'fixed';
+        menu.style.top = `${top}px`;
+        menu.style.left = `${left}px`;
+        document.body.append(menu);
+        menu.hidden = false;
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+    root.append(trigger, menu);
+    return root;
+  }
   function examCard(exam, index) {
     const row = element('article', 'exam-row');
     row.append(element('span', 'exam-row-index', String(index + 1).padStart(2, '0')));
+    row.append(examActions(exam));
     const copy = element('div', 'exam-row-copy');
     copy.append(element('h3', 'exam-row-title', exam.title));
-    const chapter = element('p', 'exam-row-chapter', exam.chapter || 'Ôn tập tổng hợp');
+    const chapter = element('p', 'exam-row-chapter', exam.description || exam.chapter || 'Ôn tập tổng hợp');
     chapter.title = chapter.textContent;
     copy.append(chapter);
     row.append(copy);
@@ -138,10 +188,11 @@
     const search = $('#search').value.trim().toLocaleLowerCase('vi');
     const visible = state.exams.filter(exam => (!subject || exam.subject === subject)
       && (!status || (status === 'done' ? exam.completed : !exam.completed))
-      && [exam.title, exam.subject, exam.chapter, ...(exam.topics || [])].join(' ').toLocaleLowerCase('vi').includes(search));
+      && [exam.title, exam.description, exam.subject, exam.chapter, ...(exam.topics || [])].join(' ').toLocaleLowerCase('vi').includes(search));
     visible.sort((a,b) => $('#sort').value === 'subject'
       ? a.subject.localeCompare(b.subject, 'vi') || a.title.localeCompare(b.title, 'vi', {numeric: true})
       : String(b.last_activity || b.created_at || '').localeCompare(String(a.last_activity || a.created_at || '')));
+    closeAllExamMenus();
     list.querySelectorAll('.subject-rail').forEach(rail => rail._observer?.disconnect());
     list.replaceChildren();
     $('#library-caption').textContent = `${visible.length} / ${state.exams.length} đề · Chia theo môn học`;
@@ -193,7 +244,7 @@
   function renderTakeExam(exam) {
     const content = $('#exam-detail');
     const intro = element('header', 'taking-heading');
-    intro.append(element('p', 'exam-eyebrow', `${exam.subject} · LUYỆN TẬP`), element('h1', '', exam.title), element('p', '', exam.chapter));
+    intro.append(element('p', 'exam-eyebrow', `${exam.subject} · LUYỆN TẬP`), element('h1', '', exam.title), element('p', '', exam.description || exam.chapter));
     const layout = element('div', 'exam-workspace');
     const workspace = element('section', 'question-workspace');
     const progress = element('div', 'question-progress');
@@ -224,11 +275,9 @@
       card.append(heading, text, options); questions.append(card);
     });
     const controls = element('div', 'taking-controls');
-    const warning = element('p', 'submit-hint', 'Bạn được nhắc tới câu còn trống tối đa 3 lần trước khi nộp.');
-    warning.id = 'submit-warning'; warning.setAttribute('role', 'status'); warning.setAttribute('aria-live', 'polite');
     const submit = element('button', 'submit-button', 'Nộp bài →'); submit.id = 'submit-exam'; submit.type = 'button';
     submit.addEventListener('click', () => submitExam(exam.exam_id));
-    controls.append(warning, submit); workspace.append(progress, questions, controls);
+    controls.append(submit); workspace.append(progress, questions);
     const aside = element('aside', 'question-nav-card');
     aside.append(element('span', 'exam-eyebrow', 'BẢNG CÂU HỎI'), element('h2', '', `${exam.questions.length} câu hỏi`), element('p', 'nav-hint', 'Chọn số câu để chuyển nhanh.'));
     const navigation = element('nav', 'question-navigation'); navigation.setAttribute('aria-label', 'Chuyển đến câu hỏi');
@@ -236,7 +285,7 @@
       const button = element('button', 'question-jump', index + 1); button.type = 'button';
       button.dataset.question = q.id; button.addEventListener('click', () => jumpTo(index)); navigation.append(button);
     });
-    aside.append(navigation, element('p', 'nav-hint', 'Ô xanh: đã trả lời · Ô hồng: còn trống sau khi kiểm tra.'));
+    aside.append(navigation, controls);
     layout.append(workspace, aside); content.append(intro, layout); updateAnswerProgress(exam);
   }
   function updateAnswerProgress(exam) {
@@ -260,7 +309,7 @@
     const blank = exam.questions.filter(q => !Object.hasOwn(selected, q.id)).length;
     const wrong = result.total - result.correct - blank;
     const heading = element('header', 'result-heading');
-    heading.append(element('p', 'exam-eyebrow', `${exam.subject} · KẾT QUẢ BÀI LÀM`), element('h1', '', exam.title), element('p', '', 'Đối chiếu đáp án và xem lời giải cho từng câu.'));
+    heading.append(element('p', 'exam-eyebrow', `${exam.subject} · KẾT QUẢ BÀI LÀM`), element('h1', '', exam.title), element('p', '', exam.description || 'Đối chiếu đáp án và xem lời giải cho từng câu.'));
     const summary = element('section', 'result-summary');
     const score = element('div', 'result-score');
     const ring = element('div', 'score-ring'); ring.style.setProperty('--score', `${result.percent}%`);
@@ -320,6 +369,7 @@
       }
       $('#exam-detail').replaceChildren();
       if (exam.completed) renderReview(exam); else renderTakeExam(exam);
+      $('#detail-actions').replaceChildren(examActions(exam));
       showDetail(true); if (updateURL) setExamURL(exam);
       $('#detail-context').textContent = exam.completed ? 'KẾT QUẢ BÀI KIỂM TRA' : 'ĐANG LÀM BÀI';
     } catch (error) {if (request === state.request) message(error.message, true);}
@@ -332,7 +382,6 @@
     if (missing.length && state.reminders < 3) {
       const target = missing[state.reminders % missing.length];
       state.reminders++; saveDraft(); updateAnswerProgress(exam);
-      $('#submit-warning').textContent = `Còn ${missing.length} câu chưa trả lời · Nhắc ${state.reminders}/3. ${state.reminders === 3 ? 'Lần bấm Nộp bài tiếp theo sẽ nộp cả các câu còn trống.' : 'Hãy kiểm tra câu được đánh dấu.'}`;
       jumpTo(target.index); return;
     }
     state.submitting = true;
@@ -374,6 +423,77 @@
     } catch (error) {message(`Không tải được đề: ${error.message}`,true);}
     finally {$('#refresh').disabled = false;}
   }
+  let editingExam = null;
+  let deletingExam = null;
+  function openEditDialog(exam) {
+    editingExam = exam;
+    $('#edit-exam-name').value = exam.title;
+    $('#edit-exam-description').value = exam.description || '';
+    $('#edit-exam-error').textContent = '';
+    $('#edit-exam-dialog').showModal();
+    $('#edit-exam-name').focus();
+  }
+  function openDeleteDialog(exam) {
+    deletingExam = exam;
+    $('#delete-exam-description').textContent = `“${exam.title}” sẽ bị xóa khỏi thư viện.`;
+    $('#delete-exam-dialog').showModal();
+  }
+  $('#edit-exam-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!editingExam) return;
+    const button = $('#save-edit-exam');
+    button.disabled = true;
+    $('#edit-exam-error').textContent = '';
+    try {
+      await api(`/api/ui/exams/${encodeURIComponent(editingExam.exam_id)}`, {
+        method: 'PUT',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({title: $('#edit-exam-name').value, description: $('#edit-exam-description').value})
+      });
+      const examId = editingExam.exam_id;
+      const reopenDetail = state.active?.exam_id === examId;
+      $('#edit-exam-dialog').close();
+      editingExam = null;
+      await loadExams();
+      if (reopenDetail) await openExam(examId, null, false);
+    } catch (error) {
+      $('#edit-exam-error').textContent = error.message;
+    } finally {button.disabled = false;}
+  });
+  $('#cancel-edit-exam').addEventListener('click', () => $('#edit-exam-dialog').close());
+  $('#cancel-delete-exam').addEventListener('click', () => {
+    deletingExam = null;
+    $('#delete-exam-dialog').close();
+  });
+  $('#confirm-delete-exam').addEventListener('click', async () => {
+    if (!deletingExam) return;
+    const examId = deletingExam.exam_id;
+    const button = $('#confirm-delete-exam');
+    button.disabled = true;
+    message();
+    try {
+      await api(`/api/ui/exams/${encodeURIComponent(examId)}`, {method: 'DELETE'});
+      $('#delete-exam-dialog').close();
+      deletingExam = null;
+      if (state.active?.exam_id === examId) {
+        state.request++;
+        state.active = null;
+        showDetail(false);
+        setExamURL();
+      }
+      await loadExams();
+    } catch (error) {
+      message(`Không thể xóa đề: ${error.message}`, true);
+      $('#delete-exam-dialog').close();
+    } finally {button.disabled = false;}
+  });
+  document.addEventListener('click', event => {
+    if (event.target.closest('.exam-card-actions, .exam-menu')) return;
+    closeAllExamMenus();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeAllExamMenus();
+  });
   $('#back').addEventListener('click', () => {state.request++; state.active = null; showDetail(false);setExamURL();message();renderCards();});
   $('#refresh').addEventListener('click',loadExams);
   ['#subject','#status-filter','#sort'].forEach(id => $(id).addEventListener('change',renderCards));
