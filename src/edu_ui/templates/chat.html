@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block document_title %}EDUAGENT — Trợ lý học tập{% endblock %}
-{% block page_styles %}<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="/ui-static/css/chat.css?v=workflow-ui-6"><link rel="stylesheet" href="/ui-static/css/workflow.css?v=workflow-ui-11"><link rel="stylesheet" href="/ui-static/css/chat-page.css?v=6">{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="/ui-static/css/chat.css?v=workflow-ui-6"><link rel="stylesheet" href="/ui-static/css/workflow.css?v=workflow-ui-11"><link rel="stylesheet" href="/ui-static/css/chat-page.css?v=chat-ui-14">{% endblock %}
 {% block page_scripts %}<script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="/ui-static/js/workflow.js?v=workflow-ui-11"></script><script defer src="/ui-static/js/chat.js?v=workflow-ui-8"></script>{% endblock %}
 {% block page_title %}Trợ lý AI{% endblock %}
 {% block page_description %}Không gian trò chuyện và học tập của bạn.{% endblock %}
@@ -26,7 +26,23 @@
 <section id="messages" class="messages" aria-label="Hội thoại" aria-live="polite">
   <div class="chat-demo wf-welcome" aria-label="Lời chào của trợ lý">
     <p class="demo-label">KHÔNG GIAN HỌC TẬP CỦA BẠN</p>
-    <div class="message bot"><div class="bubble"><div class="wf-welcome-text"><strong>Chào bạn!</strong><p>Mình có thể giải thích lý thuyết, cùng bạn giải bài tập hoặc tìm tài liệu học tập.</p><p>Hôm nay bạn muốn học điều gì?</p></div></div></div>
+    <div class="chat-hero-top">
+      <div class="chat-hero-copy">
+        <div class="message bot"><div class="bubble"><div class="wf-welcome-text"><strong>Chào bạn!</strong><p>Mình có thể giải thích lý thuyết, cùng bạn giải bài tập hoặc tìm tài liệu học tập.</p><p>Hôm nay bạn muốn học điều gì?</p></div></div></div>
+      </div>
+      <div class="chat-hero-art" aria-hidden="true">
+        <span class="chat-hero-star chat-hero-star-one">✦</span>
+        <span class="chat-hero-star chat-hero-star-two">✳</span>
+        <div class="chat-hero-orbit">
+          <div class="chat-hero-book">
+            <span>TRI THỨC MỖI NGÀY</span>
+            <strong>Học vui.<br><em>Tỏa sáng!</em></strong>
+            <i></i>
+          </div>
+        </div>
+        <span class="chat-hero-chip">MỖI NGÀY MỘT BƯỚC TIẾN</span>
+      </div>
+    </div>
     <section class="wf-feature-picker" aria-label="Ba chức năng học tập">
       <div class="wf-feature-heading">
         <strong>Hôm nay bạn muốn học theo cách nào?</strong>

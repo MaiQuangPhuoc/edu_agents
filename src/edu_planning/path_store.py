@@ -217,6 +217,69 @@ def load_learning_path(student_id: str, plan_id: Optional[str] = None) -> Option
         return _read(path)
 
 
+def update_learning_path_metadata(student_id, plan_id, title):
+    student_id = _student(student_id)
+    plan_id = _plan_id(plan_id)
+    with _transaction():
+        path = _archive(student_id, plan_id)
+        if not path.is_file():
+            raise FileNotFoundError('Không tìm thấy lộ trình.')
+        data = _read(path)
+        if data.get('student_id') != student_id or data.get('plan_id') != plan_id:
+            raise FileNotFoundError('Không tìm thấy lộ trình của học sinh hiện tại.')
+        data['title'] = title
+        data['updated_at'] = _now()
+        _write(path, data)
+        _markdown(path, data)
+        latest = PATH_DIR / f'{student_id}.json'
+        if latest.is_file():
+            latest_data = _read(latest)
+            if latest_data.get('plan_id') == plan_id:
+                _write(latest, data)
+                _markdown(latest, data)
+        return data
+
+
+def delete_learning_path(student_id, plan_id):
+    student_id = _student(student_id)
+    plan_id = _plan_id(plan_id)
+    with _transaction():
+        path = _archive(student_id, plan_id)
+        if not path.is_file():
+            raise FileNotFoundError('Không tìm thấy lộ trình.')
+        data = _read(path)
+        if data.get('student_id') != student_id or data.get('plan_id') != plan_id:
+            raise FileNotFoundError('Không tìm thấy lộ trình của học sinh hiện tại.')
+        path.unlink()
+        path.with_suffix('.md').unlink(missing_ok=True)
+
+        latest = PATH_DIR / f'{student_id}.json'
+        if latest.is_file():
+            latest_data = _read(latest)
+            if latest_data.get('plan_id') == plan_id:
+                remaining = []
+                directory = PATH_DIR / 'library' / student_id
+                for candidate in directory.rglob('*.json') if directory.exists() else []:
+                    try:
+                        candidate_data = _read(candidate)
+                    except (OSError, ValueError):
+                        logger.warning('Cannot read archived path while refreshing latest mirror: %s', candidate)
+                        continue
+                    if candidate_data.get('student_id') == student_id:
+                        remaining.append(candidate_data)
+                if remaining:
+                    replacement = max(
+                        remaining,
+                        key=lambda item: item.get('updated_at') or item.get('created_at') or '',
+                    )
+                    _write(latest, replacement)
+                    _markdown(latest, replacement)
+                else:
+                    latest.unlink()
+                    latest.with_suffix('.md').unlink(missing_ok=True)
+        return plan_id
+
+
 def set_session_completed(student_id, plan_id, session_id, completed, expected_version):
     with _transaction():
         path = _archive(student_id, plan_id)

@@ -7,8 +7,8 @@
   const {element: el, rich} = F;
   const calendarMode = app.dataset.page === 'schedule';
   const dialog = document.querySelector('#rl-completion-dialog');
-  let planData = null, catalogData = null, completionTarget = null, loading = false, requestGeneration = 0;
-  const statusLabels = {not_started: 'Chưa bắt đầu', in_progress: 'Đang học', window_completed: 'Đã học hết phần đã soạn', completed: 'Hoàn thành lộ trình'};
+  let planData = null, catalogData = null, completionTarget = null, editTarget = null, deleteTarget = null, loading = false, requestGeneration = 0;
+  const statusLabels = {not_started: 'Chưa bắt đầu', in_progress: 'Đang học', window_completed: 'Đã học xong', completed: 'Hoàn thành lộ trình'};
   const typeLabels = {lesson: 'Học kiến thức', review: 'Ôn tập', assessment: 'Đánh giá'};
   const difficultyLabels = {easy: 'Cơ bản', medium: 'Trung bình', hard: 'Nâng cao'};
   const base = '/api/ui/roadmaps';
@@ -22,7 +22,13 @@
     try {
       const r = await fetch(url, {method, signal: controller.signal, headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
       const data = await r.json().catch(() => ({}));
-      if (!r.ok) {const e = new Error(typeof data.detail === 'string' ? data.detail : `Không xử lý được yêu cầu (${r.status})`); e.status = r.status; throw e;}
+      if (!r.ok) {
+        const staleMetadataRoute = method === 'PUT' && url.endsWith('/metadata') && [404, 405].includes(r.status);
+        const message = staleMetadataRoute
+          ? 'Server đang chạy chưa có chức năng sửa tên. Hãy khởi động lại ứng dụng rồi thử lại.'
+          : typeof data.detail === 'string' ? data.detail : `Không xử lý được yêu cầu (${r.status})`;
+        const e = new Error(message); e.status = r.status; throw e;
+      }
       return data;
     } catch (e) {if (e.name === 'AbortError') throw new Error('Server chưa phản hồi. Tải lại để kiểm tra trạng thái trước khi xác nhận tiếp.'); throw e;}
     finally {clearTimeout(timer);}
@@ -48,46 +54,212 @@
   function subject(data) {return data.subject || 'Chưa xác định môn';}
   function shortQuery(changes) {const p = params(); Object.entries(changes).forEach(([k,v]) => v === '' || v == null ? p.delete(k) : p.set(k, v)); return Object.fromEntries(p);}
   function pageHeader(kicker, title, description, actions = []) {
-    const header = el('header', 'rl-heading'), copy = el('div'); copy.append(el('p', 'rl-kicker', kicker), el('h1', '', title), el('p', 'rl-muted', description));
-    const right = el('div', 'rl-actions'); actions.forEach(a => right.append(a)); header.append(copy, right); root.append(header);
+    const header = el('header', 'rl-heading'), copy = el('div', 'rl-heading-copy'); copy.append(el('p', 'rl-kicker', kicker), el('h1', '', title), el('p', 'rl-muted', description));
+    const right = el('div', 'rl-actions rl-heading-actions'); actions.forEach(a => right.append(a)); header.append(copy, right); root.append(header);
   }
-  function filter(label, values, selected, onChange) {
-    const l = el('label', 'rl-filter'), select = el('select'); l.append(el('span', '', label));
+  function filter(label, values, selected, onChange, compact = false) {
+    const l = el('label', `rl-filter${compact ? ' rl-filter-compact' : ''}`), select = el('select'); l.append(el('span', '', label));
+    if (compact) select.setAttribute('aria-label', label);
     values.forEach(([value, text]) => {const o = el('option', '', text); o.value = value; select.append(o);}); select.value = selected || '';
     select.addEventListener('change', () => onChange(select.value)); l.append(select); return l;
   }
   function empty(text) {const box = el('div', 'rl-empty'); box.append(el('h3', '', 'Chưa có nội dung phù hợp'), el('p', '', text)); return box;}
-  function stats(entries) {const box = el('div', 'rl-stats'); entries.forEach(([value,label])=>{const item = el('div'); item.append(el('strong','',value),el('span','',label));box.append(item);}); return box;}
+  function statIcon(kind) {
+    const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true');
+    const shapes = {
+      calendar: [['rect', {x: 4, y: 5, width: 16, height: 15, rx: 2}], ['path', {d: 'M8 3v4m8-4v4M4 10h16'}]],
+      book: [['path', {d: 'M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17H7.5A2.5 2.5 0 0 0 5 21.5z'}], ['path', {d: 'M5 17.5A2.5 2.5 0 0 1 7.5 15H20'}]],
+      check: [['circle', {cx: 12, cy: 12, r: 9}], ['path', {d: 'm8 12 2.5 2.5L16 9'}]],
+    };
+    (shapes[kind] || []).forEach(([tag, attrs]) => {
+      const shape = document.createElementNS(ns, tag);
+      Object.entries(attrs).forEach(([key, value]) => shape.setAttribute(key, value));
+      svg.append(shape);
+    });
+    return svg;
+  }
+  function stats(data, info) {
+    const entries = [
+      [data.schedule?.total_weeks || '—', 'Tuần tổng quan', 'calendar'],
+      [info.session_count, 'Buổi đã soạn', 'book'],
+      [info.completed_count, 'Buổi đã học', 'check'],
+    ];
+    const box = el('div', 'rl-stats');
+    entries.forEach(([value, label, icon]) => {
+      const item = el('div', 'rl-stat'), badge = el('span', 'rl-stat-icon');
+      badge.append(statIcon(icon));
+      const copy = el('div', 'rl-stat-copy');
+      copy.append(el('strong', '', value), el('span', '', label));
+      item.append(badge, copy); box.append(item);
+    });
+    const item = el('div', 'rl-stat'), ring = el('div', 'rl-stat-ring');
+    ring.style.setProperty('--progress', `${info.progress_percent || 0}%`);
+    ring.append(el('span', '', `${info.progress_percent || 0}%`));
+    const copy = el('div', 'rl-stat-copy');
+    copy.append(el('strong', '', 'Tiến độ'), el('span', '', `${info.completed_count}/${info.session_count} buổi`));
+    item.append(ring, copy); box.append(item);
+    return box;
+  }
   function progress(info) {const outer=el('div','rl-progress'), bar=el('span');bar.style.width=`${info.progress_percent || 0}%`;outer.append(bar);outer.setAttribute('aria-label',`${info.completed_count}/${info.session_count} buổi chi tiết đã học`);return outer;}
+
+  function closePlanMenus() {
+    document.querySelectorAll('.rl-plan-menu-list:not([hidden])').forEach(menu => {
+      menu.hidden = true;
+      menu.parentElement.querySelector('.rl-plan-menu-trigger')?.setAttribute('aria-expanded', 'false');
+    });
+  }
+  function planMenu(plan) {
+    const wrapper = el('div', 'rl-plan-menu'), trigger = el('button', 'rl-plan-menu-trigger', '⋯');
+    trigger.type = 'button';
+    trigger.setAttribute('aria-label', `Thao tác với lộ trình ${plan.title || ''}`);
+    trigger.setAttribute('aria-haspopup', 'menu');
+    trigger.setAttribute('aria-expanded', 'false');
+    const menu = el('div', 'rl-plan-menu-list');
+    menu.setAttribute('role', 'menu'); menu.hidden = true;
+    const edit = button('Sửa tên lộ trình', () => {closePlanMenus(); openPlanEditor(plan);}, '');
+    edit.setAttribute('role', 'menuitem');
+    const remove = button('Xóa lộ trình', () => {closePlanMenus(); openPlanDeletion(plan);}, 'rl-menu-delete');
+    remove.setAttribute('role', 'menuitem');
+    menu.append(edit, remove);
+    trigger.addEventListener('click', event => {
+      event.stopPropagation();
+      const open = menu.hidden;
+      closePlanMenus();
+      menu.hidden = !open;
+      trigger.setAttribute('aria-expanded', String(open));
+    });
+    wrapper.append(trigger, menu);
+    return wrapper;
+  }
+
+  function openPlanEditor(plan) {
+    const editDialog = document.querySelector('#rl-edit-dialog');
+    if (!editDialog) return;
+    editTarget = plan;
+    document.querySelector('#rl-edit-name').value = plan.title || '';
+    document.querySelector('#rl-edit-error').textContent = '';
+    editDialog.showModal();
+    document.querySelector('#rl-edit-name').focus();
+  }
+
+  function openPlanDeletion(plan) {
+    const deleteDialog = document.querySelector('#rl-delete-dialog');
+    if (!deleteDialog) return;
+    deleteTarget = plan;
+    document.querySelector('#rl-delete-description').textContent = `“${plan.title || 'Lộ trình học'}” sẽ bị xóa cùng các buổi học và tiến độ đã lưu.`;
+    document.querySelector('#rl-delete-error').textContent = '';
+    deleteDialog.showModal();
+  }
+
+  const editForm = document.querySelector('#rl-edit-form');
+  if (editForm) editForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!editTarget || loading) return;
+    loading = true;
+    const saveButton = document.querySelector('#rl-save-edit'); saveButton.disabled = true;
+    document.querySelector('#rl-edit-error').textContent = '';
+    try {
+      await api(`${base}/${encodeURIComponent(editTarget.plan_id)}/metadata`, {
+        title: document.querySelector('#rl-edit-name').value,
+      }, 'PUT');
+      document.querySelector('#rl-edit-dialog').close();
+      editTarget = null;
+      await load();
+      notice('Đã lưu thông tin lộ trình.');
+    } catch (error) {
+      document.querySelector('#rl-edit-error').textContent = error.message;
+    } finally {loading = false; saveButton.disabled = false;}
+  });
+  document.querySelector('#rl-cancel-edit')?.addEventListener('click', () => {
+    editTarget = null; document.querySelector('#rl-edit-dialog')?.close();
+  });
+  document.querySelector('#rl-cancel-delete')?.addEventListener('click', () => {
+    deleteTarget = null; document.querySelector('#rl-delete-dialog')?.close();
+  });
+  document.querySelector('#rl-confirm-delete')?.addEventListener('click', async () => {
+    if (!deleteTarget || loading) return;
+    loading = true;
+    const deleteButton = document.querySelector('#rl-confirm-delete'); deleteButton.disabled = true;
+    document.querySelector('#rl-delete-error').textContent = '';
+    try {
+      const planId = deleteTarget.plan_id;
+      await api(`${base}/${encodeURIComponent(planId)}`, undefined, 'DELETE');
+      document.querySelector('#rl-delete-dialog').close();
+      deleteTarget = null;
+      if (params().get('plan') === planId) history.pushState({}, '', '/roadmap');
+      await load();
+      notice('Đã xóa lộ trình.');
+    } catch (error) {
+      document.querySelector('#rl-delete-error').textContent = error.message;
+    } finally {loading = false; deleteButton.disabled = false;}
+  });
+  document.addEventListener('click', event => {
+    if (event.target.closest('.rl-plan-menu')) return;
+    closePlanMenus();
+  });
+  document.addEventListener('keydown', event => {if (event.key === 'Escape') closePlanMenus();});
 
   async function library() {
     const p = params(), generation = ++requestGeneration;
     const data = await api(base + '?' + new URLSearchParams({subject:p.get('subject')||'',status:p.get('status')||'',q:p.get('q')||'',sort:p.get('sort')||'newest'}));
     if (generation !== requestGeneration) return; catalogData = data; root.replaceChildren();
-    pageHeader('THƯ VIỆN CỦA BẠN', 'Lộ trình học', 'Mỗi mục là một lộ trình riêng. Lọc theo môn, chọn một kế hoạch rồi mở từng buổi học.', [link('Lịch học & Buổi học', '/schedule'+(p.get('subject')?'?'+new URLSearchParams({subject:p.get('subject')}):'')), link('+ Tạo lộ trình', '/?mode=planning', 'rl-button')]);
+    pageHeader('THƯ VIỆN CỦA BẠN', 'Lộ trình học', 'Theo dõi tiến độ học tập và mở nhanh từng buổi trong kế hoạch của bạn.', [
+      link('+ Tạo lộ trình', '/?mode=planning', 'rl-button rl-library-create'),
+      link('Lịch học & Buổi học', '/schedule'+(p.get('subject')?'?'+new URLSearchParams({subject:p.get('subject')}):''), 'rl-button rl-library-calendar'),
+    ]);
     const toolbar = el('form','rl-toolbar');
-    toolbar.append(filter('Môn học', [['','Tất cả môn'],...data.subjects.map(s=>[s,s])],p.get('subject'), value=>go(shortQuery({subject:value}))));
-    toolbar.append(filter('Tiến độ', [['','Tất cả tiến độ'],...Object.entries(statusLabels)],p.get('status'),value=>go(shortQuery({status:value}))));
-    toolbar.append(filter('Sắp xếp', [['newest','Mới nhất'],['start_date','Ngày bắt đầu'],['progress','Tiến độ giảm dần']],p.get('sort')||'newest',value=>go(shortQuery({sort:value}))));
-    const search=el('label','rl-filter rl-search');search.append(el('span','','Tìm lộ trình'));const input=el('input');input.placeholder='Tên lộ trình hoặc môn học…';input.value=p.get('q')||'';search.append(input);toolbar.append(search,button('Tìm',()=>go(shortQuery({q:input.value.trim()})),'rl-button rl-quiet'));
+    toolbar.append(filter('Môn học', [['','Tất cả môn'],...data.subjects.map(s=>[s,s])],p.get('subject'), value=>go(shortQuery({subject:value})),true));
+    toolbar.append(filter('Tiến độ', [['','Tất cả tiến độ'],...Object.entries(statusLabels)],p.get('status'),value=>go(shortQuery({status:value})),true));
+    toolbar.append(filter('Sắp xếp', [['newest','Mới nhất'],['start_date','Ngày bắt đầu'],['progress','Tiến độ giảm dần']],p.get('sort')||'newest',value=>go(shortQuery({sort:value})),true));
+    const search=el('div','rl-filter rl-search'),searchField=el('div','rl-search-field'),input=el('input');
+    input.type='search';input.setAttribute('aria-label','Tìm lộ trình');input.placeholder='Tìm kiếm lộ trình';input.value=p.get('q')||'';
+    const searchButton=el('button','rl-search-button');searchButton.type='submit';searchButton.setAttribute('aria-label','Tìm kiếm lộ trình');searchButton.title='Tìm kiếm';
+    const searchIcon=document.createElementNS('http://www.w3.org/2000/svg','svg');searchIcon.setAttribute('viewBox','0 0 24 24');searchIcon.setAttribute('aria-hidden','true');
+    const searchCircle=document.createElementNS('http://www.w3.org/2000/svg','circle');searchCircle.setAttribute('cx','10.8');searchCircle.setAttribute('cy','10.8');searchCircle.setAttribute('r','6.3');
+    const searchHandle=document.createElementNS('http://www.w3.org/2000/svg','path');searchHandle.setAttribute('d','m15.5 15.5 4.2 4.2');searchIcon.append(searchCircle,searchHandle);searchButton.append(searchIcon);
+    searchField.append(input,searchButton);search.append(searchField);toolbar.append(search);
     toolbar.addEventListener('submit',e=>{e.preventDefault();go(shortQuery({q:input.value.trim()}));});root.append(toolbar);
-    const plans=data.roadmaps||[];root.append(el('p','rl-muted',`${plans.length} lộ trình đang hiển thị · học sinh ${data.student_id}`));
+    const plans=data.roadmaps||[];root.append(el('p','rl-muted',`${plans.length} lộ trình đang hiển thị`));
     if(!plans.length){root.append(empty('Bạn có thể tạo lộ trình từ trang Trợ lý AI, hoặc thay đổi bộ lọc.'));return;}
     for(const name of [...new Set(plans.map(subject))]){
       const group=el('section','rl-subject-group');const title=el('h2','',name);group.append(title);const grid=el('div','rl-plan-grid');
       plans.filter(x=>subject(x)===name).forEach(plan=>{
-        const card=el('article','rl-plan-card'), tag=el('span','rl-tag',statusLabels[plan.status]||'Chưa bắt đầu');
-        card.append(tag,el('h3','',plan.title||'Lộ trình học'),el('p','rl-muted',`${dateLabel(plan.schedule.start_date)} → ${dateLabel(plan.schedule.end_date)}`));
-        if(plan.goal)card.append(el('p','rl-muted',plan.goal.slice(0,130)+(plan.goal.length>130?'…':'')));
-        if(plan.created_at)card.append(el('p','rl-muted',`Tạo lúc ${completedLabel(plan.created_at)}`));
-        card.append(el('p','rl-plan-facts',`${plan.schedule.total_weeks||'—'} tuần tổng quan · ${plan.session_count} buổi đã soạn`),progress(plan),el('p','rl-muted',`${plan.completed_count}/${plan.session_count} buổi chi tiết đã học`));
-        const actions=el('div','rl-actions');actions.append(link('Mở lộ trình',`/roadmap?plan=${encodeURIComponent(plan.plan_id)}`,'rl-button'),link('Toàn thể',`/roadmap?plan=${encodeURIComponent(plan.plan_id)}&view=overview`));card.append(actions);grid.append(card);
+        const card=el('article','rl-plan-card');
+        const head=el('div','rl-plan-card-head'), title=el('h3','',plan.title||'Lộ trình học');
+        title.title=plan.title||'Lộ trình học';
+        const tag=el('span','rl-tag rl-status-tag',statusLabels[plan.status]||'Chưa bắt đầu');
+        if(plan.status==='completed'||plan.status==='window_completed')tag.classList.add('is-done');
+        head.append(title,planMenu(plan));card.append(head);
+        const date=el('p','rl-plan-date');date.append(statIcon('calendar'),el('span','',`${dateLabel(plan.schedule?.start_date)} → ${dateLabel(plan.schedule?.end_date)}`));card.append(date);
+        const progressCopy=el('div','rl-plan-progress-copy');
+        progressCopy.append(el('strong','',`${plan.progress_percent||0}%`),el('span','',`${plan.completed_count}/${plan.session_count} buổi`));
+        card.append(progressCopy,progress(plan));
+        const footer=el('div','rl-plan-card-footer');footer.append(link('Xem lộ trình →',`/roadmap?plan=${encodeURIComponent(plan.plan_id)}`,'rl-button'),tag);card.append(footer);grid.append(card);
       });group.append(grid);root.append(group);
     }
   }
 
   function completionButton(s, planId, version) {
-    const b=button(s.completed?'✓ Đã học':'○ Chưa học',()=>openCompletion(s,planId,version),'rl-mark'+(s.completed?' is-completed':''));b.setAttribute('aria-pressed',String(Boolean(s.completed)));b.title=s.completed?'Bấm để bỏ đánh dấu đã học':'Bấm để xác nhận đã học xong';return b;
+    const b=button(s.completed?'✓ Đã học xong':'Đánh dấu đã học xong',()=>openCompletion(s,planId,version),'rl-mark'+(s.completed?' is-completed':''));b.setAttribute('aria-pressed',String(Boolean(s.completed)));b.title=s.completed?'Bấm để bỏ đánh dấu đã học':'Bấm để xác nhận đã học xong';return b;
+  }
+  function sessionUrl(s) {
+    return `/roadmap?plan=${encodeURIComponent(s.plan_id)}&session=${encodeURIComponent(s.session_id)}&return=schedule&return_query=${encodeURIComponent(location.search.slice(1))}`;
+  }
+  function calendarSessionMenu(s) {
+    const wrapper=el('div','rl-plan-menu'),trigger=el('button','rl-plan-menu-trigger','⋯');
+    trigger.type='button';trigger.setAttribute('aria-label',`Thao tác với buổi học ${s.lesson||''}`);
+    trigger.setAttribute('aria-haspopup','menu');trigger.setAttribute('aria-expanded','false');
+    const menu=el('div','rl-plan-menu-list');menu.setAttribute('role','menu');menu.hidden=true;
+    const planLink=link('Đến lộ trình',`/roadmap?plan=${encodeURIComponent(s.plan_id)}`,'rl-menu-link');
+    planLink.setAttribute('role','menuitem');
+    const sessionLink=link('Mở buổi học',sessionUrl(s),'rl-menu-link');
+    sessionLink.setAttribute('role','menuitem');menu.append(planLink,sessionLink);
+    trigger.addEventListener('click',event=>{
+      event.stopPropagation();const open=menu.hidden;closePlanMenus();menu.hidden=!open;
+      trigger.setAttribute('aria-expanded',String(open));
+    });
+    wrapper.append(trigger,menu);return wrapper;
   }
   function openCompletion(s, planId, version) {
     completionTarget={s,planId,version,completed:!s.completed};
@@ -104,9 +276,14 @@
   });
 
   function planNavigation(data, info, view) {
-    const headerActions=[link('Tất cả lộ trình','/roadmap'),link('Lịch của lộ trình',`/schedule?plan=${data.plan_id}`)];
+    const meta={...data,goal:data.overview?.muc_tieu_tong||''};
+    const headerActions=[
+      button('Sửa tên lộ trình',()=>openPlanEditor(meta),'rl-button rl-quiet'),
+      link('Lịch của lộ trình',`/schedule?plan=${encodeURIComponent(data.plan_id)}`,'rl-button rl-quiet'),
+      planMenu(meta),
+    ];
     pageHeader(subject(data),data.title||'Lộ trình học',`${dateLabel(data.schedule?.start_date)} → ${dateLabel(data.schedule?.end_date)}`,headerActions);
-    root.append(stats([[data.schedule?.total_weeks||'—','Tuần tổng quan'],[info.session_count,'Buổi đã soạn'],[info.completed_count,'Buổi đã học'],[`${info.progress_percent}%`,'Tiến độ phần đã soạn']]));
+    root.append(stats(data,info));
     const nav=el('nav','rl-view-nav');nav.setAttribute('aria-label','Chế độ xem lộ trình');
     [['sessions','Các buổi học'],['overview','Lộ trình toàn thể']].forEach(([value,label])=>{const a=link(label,`/roadmap?plan=${data.plan_id}&view=${value}`,value===view?'rl-button':'rl-button rl-quiet');if(value===view)a.setAttribute('aria-current','page');nav.append(a);});
     nav.append(button('Tải PDF toàn thể',()=>printPlan(data),'rl-button rl-quiet'));root.append(nav);
@@ -146,15 +323,40 @@
   }
 
   function listBlock(title, values) {const box=el('section','rl-card');box.append(el('h3','',title));const ul=el('ul');(values||[]).forEach(x=>ul.append(rich('li','',x)));if(values?.length)box.append(ul);else box.append(el('p','rl-muted','Chưa có nội dung được lưu.'));return box;}
-  function resources(values) {
+  function viewedButton(key) {
+    const b=button(safeGet(key)?'✓ Đã xem':'Đánh dấu đã xem',()=>{},'rl-viewed-button'+(safeGet(key)?' is-viewed':''));
+    b.setAttribute('aria-pressed',String(Boolean(safeGet(key))));
+    b.addEventListener('click',()=>{
+      const viewed=!safeGet(key);safeSet(key,viewed);
+      b.textContent=viewed?'✓ Đã xem':'Đánh dấu đã xem';
+      b.classList.toggle('is-viewed',viewed);b.setAttribute('aria-pressed',String(viewed));
+    });
+    return b;
+  }
+  function resources(values, markPrefix = '') {
     const area=el('div','rl-resource-list');
-    (values||[]).forEach(r=>{
+    (values||[]).forEach((r,index)=>{
       const card=el('article','rl-resource');let url=null;try{const u=new URL(r.url);if(['http:','https:'].includes(u.protocol))url=u.href;}catch{}
-      const label=r.type==='video'?'Video':'Tài liệu';card.append(el('span','rl-tag',label),el('h3','',r.title||r.tieu_de||label));if(r.note||r.ghi_chu)card.append(rich('p','rl-muted',r.note||r.ghi_chu));
-      if(url){const actions=el('div','rl-actions');actions.append(link(`Mở ${label.toLowerCase()} ↗`,url,'rl-button rl-quiet'));
-        actions.querySelector('a').target='_blank';actions.querySelector('a').rel='noopener noreferrer';
-        actions.append(button('Sao chép link',async e=>{try{await navigator.clipboard.writeText(url);e.target.textContent='Đã sao chép';}catch{const input=el('input','rl-url');input.value=url;input.readOnly=true;actions.append(input);input.focus();input.select();}},'rl-button rl-quiet'));card.append(actions);
-      }else card.append(el('p','rl-muted','Tài nguyên chưa có liên kết hợp lệ.'));area.append(card);
+      const video=r.type==='video',label=video?'Video':'Tài liệu';
+      const copy=el('div','rl-resource-copy');copy.append(el('span','rl-tag',label),el('h3','',r.title||r.tieu_de||label));
+      if(r.note||r.ghi_chu)copy.append(rich('p','rl-muted',r.note||r.ghi_chu));
+      const side=el('div','rl-resource-side'),mark=el('span',`rl-resource-mark ${video?'is-video':'is-document'}`);
+      const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');
+      if(video){
+        const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');rect.setAttribute('x','2');rect.setAttribute('y','5');rect.setAttribute('width','20');rect.setAttribute('height','14');rect.setAttribute('rx','4');
+        const play=document.createElementNS('http://www.w3.org/2000/svg','path');play.setAttribute('d','m10 9 6 3-6 3z');icon.append(rect,play);
+      }else{
+        const page=document.createElementNS('http://www.w3.org/2000/svg','path');page.setAttribute('d','M6 3h8l4 4v14H6zM14 3v5h5M9 12h6m-6 4h6');icon.append(page);
+      }
+      mark.append(icon);side.append(mark);
+      if(markPrefix)side.append(viewedButton(`${markPrefix}:${r.url||r.title||index}`));
+      if(url){
+        const actions=el('div','rl-actions');
+        const open=link(video?'Xem video ↗':'Mở tài liệu ↗',url,'rl-button rl-quiet');open.target='_blank';open.rel='noopener noreferrer';actions.append(open);
+        actions.append(button('Sao chép link',async e=>{try{await navigator.clipboard.writeText(url);e.target.textContent='Đã sao chép';}catch{const input=el('input','rl-url');input.value=url;input.readOnly=true;actions.append(input);input.focus();input.select();}},'rl-button rl-quiet'));
+        side.append(actions);
+      }else copy.append(el('p','rl-muted','Tài nguyên chưa có liên kết hợp lệ.'));
+      card.append(copy,side);area.append(card);
     });if(!values?.length)area.append(empty('Buổi học này chưa có tài nguyên được lưu.'));return area;
   }
   function sessionPage(data, info, sessionId) {
@@ -169,7 +371,10 @@
     if(tab==='resources')content.append(resources(s.resources));
     else if(tab==='activities'){
       const list=el('div','rl-activity-list');let offset=0;
-      (s.activities||[]).forEach((a,index)=>{const item=el('article','rl-activity');item.append(el('span','rl-activity-time',`${offset}–${offset+(a.minutes||0)} phút`),el('div',''));const body=item.lastElementChild;body.append(el('p','rl-kicker',`HOẠT ĐỘNG ${index+1}`),rich('div','',a.content),el('p','rl-muted',`${a.minutes||0} phút · ${difficultyLabels[a.difficulty]||a.difficulty||''}`));offset+=a.minutes||0;list.append(item);});
+      (s.activities||[]).forEach((a,index)=>{const item=el('article','rl-activity'),head=el('div','rl-activity-head'),body=el('div','rl-activity-body');
+        head.append(el('p','rl-kicker',`Hoạt động ${index+1}`),el('span','rl-activity-time',`${offset}–${offset+(a.minutes||0)} phút`));
+        body.append(rich('div','',a.content),el('p','rl-activity-meta',`${a.minutes||0} phút · ${difficultyLabels[a.difficulty]||a.difficulty||''}`));
+        item.append(head,body);offset+=a.minutes||0;list.append(item);});
       content.append(list.children.length?list:empty('Chưa có hoạt động chi tiết.'));
     }else if(tab==='practice')renderPractice(content,data,s);
     else{const columns=el('div','rl-content-columns');columns.append(listBlock('Trọng tâm buổi học',s.key_points),listBlock('Cần nắm',s.must_know),listBlock('Cần hiểu',s.must_understand));content.append(columns);
@@ -182,8 +387,17 @@
     if(!data.subject){content.append(empty('Lộ trình cũ chưa xác định được môn học. Cần bổ sung trường subject trong JSON lộ trình trước khi tạo bài ôn tập.'));return;}
     if(!s.exam_enabled){content.append(empty('Buổi này chưa bật tạo bài kiểm tra. Bạn vẫn có thể học và luyện theo tài nguyên đã lưu.'));return;}
     const area=el('section','rl-card');area.append(el('h2','','Bài ôn tập theo buổi'),el('p','rl-muted','Tạo đề dựa trên đúng môn và bài học của buổi này.'));
-    const key=`eduagent-library-practice-${data.plan_id}-${s.session_id}`,saved=safeGet(key);
-    function showResult(result){if(typeof result.exam_url!=='string'||!/^\/exams\?/.test(result.exam_url))throw new Error('Liên kết bài kiểm tra không hợp lệ.');const a=link('Làm bài test',result.exam_url,'rl-button');area.append(a);if(Array.isArray(result.tests))area.append(resources(result.tests));}
+    const key=`eduagent-library-practice-${data.plan_id}-${s.session_id}`,saved=safeGet(key),viewKey=`eduagent-library-practice-viewed-${data.plan_id}-${s.session_id}`;
+    function showResult(result){
+      if(typeof result.exam_url!=='string'||!/^\/exams\?/.test(result.exam_url))throw new Error('Liên kết bài kiểm tra không hợp lệ.');
+      const row=el('div','rl-practice-card'),copy=el('div','rl-practice-copy');
+      copy.append(el('span','rl-practice-icon','✦'));
+      const copyText=el('div');copyText.append(el('h3','','Bài kiểm tra đã sẵn sàng'),el('p','rl-muted','Làm bài để củng cố nội dung của buổi học này.'));copy.append(copyText);
+      const actions=el('div','rl-practice-actions');
+      actions.append(viewedButton(viewKey),link('Làm bài kiểm tra →',result.exam_url,'rl-button'));
+      row.append(copy,actions);area.append(row);
+      if(Array.isArray(result.tests))area.append(resources(result.tests,`eduagent-library-practice-resource-${data.plan_id}-${s.session_id}`));
+    }
     if(saved?.result){showResult(saved.result);content.append(area);return;}
     const start=button(saved?.job_id?'Tiếp tục chờ bài kiểm tra':'Tạo bài ôn tập',async()=>{
       start.disabled=true;const progressNode=el('div');area.append(progressNode);
@@ -197,17 +411,41 @@
 
   async function calendar() {
     const p=params(),generation=++requestGeneration;
-    const [libraryData,data]=await Promise.all([api(base),api(`${base}/calendar?`+p.toString())]);if(generation!==requestGeneration)return;root.replaceChildren();
+    const libraryData=await api(base);
+    const selectedPlan=libraryData.roadmaps.find(plan=>plan.plan_id===(p.get('plan_id')||p.get('plan')));
+    const subjectValue=p.get('subject')||selectedPlan?.subject||libraryData.subjects[0]||'';
+    if(!p.get('subject')&&subjectValue){p.set('subject',subjectValue);history.replaceState({},'','/schedule?'+p.toString());}
+    const data=await api(`${base}/calendar?`+p.toString());if(generation!==requestGeneration)return;root.replaceChildren();
     pageHeader('LỊCH HỌC & BUỔI HỌC','Các buổi học của bạn','Ngày giờ dự kiến theo lộ trình. Dấu đã học và thời điểm xác nhận được lưu chung với thư viện lộ trình.',[link('Thư viện lộ trình','/roadmap')]);
-    const bar=el('form','rl-toolbar');bar.append(filter('Môn học',[['','Tất cả môn'],...libraryData.subjects.map(s=>[s,s])],p.get('subject'),v=>go(shortQuery({subject:v}))));
+    const bar=el('form','rl-toolbar');
+    const subjects=libraryData.subjects.length?libraryData.subjects.map(s=>[s,s]):[['','Chưa có môn học']];
+    const subjectFilter=filter('Môn học',subjects,p.get('subject'),v=>go(shortQuery({subject:v,plan_id:'',plan:null})));
+    if(!libraryData.subjects.length)subjectFilter.querySelector('select').disabled=true;
+    bar.append(subjectFilter);
     bar.append(filter('Lộ trình',[['','Tất cả lộ trình'],...libraryData.roadmaps.map(x=>[x.plan_id,x.title])],p.get('plan_id')||p.get('plan'),v=>go(shortQuery({plan_id:v,plan:null}))));
     bar.append(filter('Trạng thái',[['','Tất cả buổi'],['pending','Chưa học'],['completed','Đã học']],p.get('status'),v=>go(shortQuery({status:v}))));
     for(const [key,label] of [['date_from','Từ ngày'],['date_to','Đến ngày']]){const l=el('label','rl-filter');l.append(el('span','',label));const input=el('input');input.type='date';input.value=p.get(key)||'';input.addEventListener('change',()=>go(shortQuery({[key]:input.value})));l.append(input);bar.append(l);}bar.addEventListener('submit',e=>e.preventDefault());root.append(bar);
     root.append(el('p','rl-muted',`${data.sessions.length} buổi phù hợp`));
-    const groups=new Map();data.sessions.forEach(s=>{const key=s.date||'';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(s);});
-    groups.forEach((items,date)=>{const day=el('section','rl-calendar-day');day.append(el('h2','',dateLabel(date)));
-      items.forEach(s=>{const row=el('article','rl-calendar-row');row.append(el('div','rl-calendar-time',timeLabel(s)));const info=el('div','rl-calendar-copy');info.append(link(s.lesson,`/roadmap?plan=${s.plan_id}&session=${s.session_id}&return=schedule&return_query=${encodeURIComponent(location.search.slice(1))}`,'rl-session-link'),el('p','rl-muted',`${s.subject||'Chưa xác định môn'} · Tuần ${s.week_no}, buổi ${s.session_no} · ${s.minutes} phút`),el('p','rl-muted',s.plan_title||''));row.append(info,completionButton(s,s.plan_id,s.progress_version));if(s.completed)info.append(el('p','rl-completed-at',`Xác nhận lúc ${completedLabel(s.completed_at)}`));day.append(row);});root.append(day);
-    });if(!data.sessions.length)root.append(empty('Không có buổi học trong khoảng thời gian và bộ lọc đã chọn.'));
+    const groups=new Map();
+    data.sessions.forEach(s=>{const key=s.subject||'Chưa xác định môn';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(s);});
+    for(const [subjectName,items] of groups){
+      const section=el('section','rl-calendar-subject');
+      section.append(el('h2','',subjectName));
+      const grid=el('div','rl-calendar-grid');
+      items.forEach(s=>{
+        const card=el('article','rl-calendar-card'),head=el('div','rl-calendar-card-head');
+        head.append(el('span','rl-calendar-date',dateLabel(s.date)),calendarSessionMenu(s));
+        const title=link(s.lesson,sessionUrl(s),'rl-session-link');
+        const info=el('div','rl-calendar-card-info');
+        info.append(el('p','rl-calendar-time',timeLabel(s)),title,
+          el('p','rl-muted',`Tuần ${s.week_no}, buổi ${s.session_no} · ${s.minutes} phút`),
+          el('p','rl-muted rl-calendar-plan-title',s.plan_title||''));
+        if(s.completed)info.append(el('p','rl-completed-at',`Đã học · ${completedLabel(s.completed_at)}`));
+        card.append(head,info,completionButton(s,s.plan_id,s.progress_version));grid.append(card);
+      });
+      section.append(grid);root.append(section);
+    }
+    if(!data.sessions.length)root.append(empty('Không có buổi học trong môn và khoảng thời gian đã chọn.'));
   }
   function printPlan(data) {
     const copy=el('section','rl-print-document');copy.append(el('h1','',data.title||'Lộ trình học'),el('p','',`${subject(data)} · ${dateLabel(data.schedule?.start_date)} → ${dateLabel(data.schedule?.end_date)}`),overview(data));

@@ -673,3 +673,89 @@
 @media (hover: none) {
   .app-shell > .sidebar .history-more { opacity: 1; }
 }
+
+.app-shell > .sidebar .history-row {
+  position: relative;
+  flex-basis: 35px;
+  height: 35px;
+  min-height: 35px;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid color-mix(in srgb, var(--app-blue) 10%, var(--app-line));
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--app-panel) 84%, var(--app-blue-soft));
+  padding: 0 3px 0 0;
+  transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.app-shell > .sidebar .history-row .history-item {
+  display: block;
+  height: 100%;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 8px;
+  color: var(--app-text);
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 33px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-shell > .sidebar .history-row:hover {
+  transform: translateX(2px);
+  border-color: color-mix(in srgb, var(--app-blue) 38%, var(--app-line));
+  background: color-mix(in srgb, var(--app-blue-soft) 82%, var(--app-panel));
+  box-shadow: 0 5px 13px color-mix(in srgb, var(--app-blue) 10%, transparent);
+}
+
+.app-shell > .sidebar .history-row:hover .history-item {
+  background: transparent;
+  color: var(--app-blue);
+}
+
+.app-shell > .sidebar .history-row:has([aria-current="page"]) {
+  border-color: color-mix(in srgb, var(--app-green) 38%, var(--app-line));
+  background: linear-gradient(100deg, var(--app-green-soft), color-mix(in srgb, var(--app-blue-soft) 62%, var(--app-panel)));
+  box-shadow: inset 3px 0 0 var(--app-green);
+}
+
+.app-shell > .sidebar .history-row:has([aria-current="page"]) .history-item {
+  color: var(--app-green);
+  font-weight: 750;
+}
+
+.app-shell > .sidebar .history-more {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  align-self: center;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0;
+  font: 800 17px/1 "Segoe UI", sans-serif;
+}
+
+.app-shell > .sidebar .history-row:hover .history-more,
+.app-shell > .sidebar .history-more[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--app-blue) 12%, var(--app-panel));
+  color: var(--app-blue);
+}
+
+.app-shell > .sidebar .history-more:hover,
+.app-shell > .sidebar .history-more:focus-visible {
+  border-color: color-mix(in srgb, var(--app-blue) 35%, var(--app-line));
+  background: var(--app-blue);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell > .sidebar .history-row {
+    transition: none;
+  }
+}

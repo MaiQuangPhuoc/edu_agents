@@ -258,6 +258,38 @@ html[data-theme="dark"] .app-shell > .sidebar .new-chat-button {
   }
 }
 
+body:not(.chat-body) .topbar:not(.chat-header) {
+  position: static;
+  min-height: 0;
+  height: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+body:not(.chat-body) .topbar:not(.chat-header) .header-copy {
+  display: none !important;
+}
+
+body:not(.chat-body) .topbar:not(.chat-header) .header-actions {
+  display: contents;
+}
+
+body:not(.chat-body) .topbar:not(.chat-header) .header-actions > :not(.theme-toggle) {
+  display: none !important;
+}
+
+body:not(.chat-body) .topbar:not(.chat-header) .theme-toggle {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(18px, env(safe-area-inset-right));
+  z-index: 40;
+  pointer-events: auto;
+}
+
 @media (max-width: 900px) {
   body:not(.chat-body) .app-shell > .sidebar .sidebar-menu .navigation {
     display: grid;

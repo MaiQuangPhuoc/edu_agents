@@ -5,7 +5,14 @@ import unicodedata
 from datetime import date
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, StrictBool
-from src.edu_planning.path_store import list_learning_paths, load_learning_path, set_session_completed, ProgressConflict
+from src.edu_planning.path_store import (
+    ProgressConflict,
+    delete_learning_path,
+    list_learning_paths,
+    load_learning_path,
+    set_session_completed,
+    update_learning_path_metadata,
+)
 
 router = APIRouter(prefix='/api/ui/roadmaps', tags=['roadmap-library'])
 
@@ -109,6 +116,39 @@ def import_session(sid: str):
 def detail(plan_id: str):
     data = read(plan_id)
     return {'path': public_path(data), 'summary': summary(data)}
+
+
+class LearningPathMetadata(BaseModel):
+    title: str = Field(min_length=1, max_length=160)
+
+
+@router.put('/{plan_id}/metadata')
+def update_metadata(plan_id: str, body: LearningPathMetadata):
+    title = body.title.strip()
+    if not title:
+        raise HTTPException(422, 'Tên lộ trình không được để trống.')
+    try:
+        data = update_learning_path_metadata(student_id(), plan_id, title)
+    except FileNotFoundError as exc:
+        raise HTTPException(404, str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except OSError as exc:
+        raise HTTPException(500, 'Không lưu được thông tin lộ trình.') from exc
+    return {'path': public_path(data), 'summary': summary(data)}
+
+
+@router.delete('/{plan_id}')
+def remove(plan_id: str):
+    try:
+        deleted_id = delete_learning_path(student_id(), plan_id)
+    except FileNotFoundError as exc:
+        raise HTTPException(404, str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except OSError as exc:
+        raise HTTPException(500, 'Không xóa được lộ trình.') from exc
+    return {'plan_id': deleted_id, 'deleted': True}
 
 
 class Completion(BaseModel):

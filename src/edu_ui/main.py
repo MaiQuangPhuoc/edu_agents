@@ -54,7 +54,7 @@ async def legacy_chat(body: ChatInput):
 
 @app.get("/api/ui/health")
 def health():
-    return {"status": "ok", "ui_version": "student-ui-8",
+    return {"status": "ok", "ui_version": "student-ui-9",
             "workflow_api": "/api/ui/workflows", "project_root": str(BASE.parents[1])}
 
 @app.middleware("http")

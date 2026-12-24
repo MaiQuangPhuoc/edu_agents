@@ -1,17 +1,21 @@
 {% extends "base.html" %}
 {% block document_title %}EDUAGENT — Thư viện lộ trình{% endblock %}
 {% block page_styles %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="/ui-static/css/workflow.css?v=workflow-ui-8">
 <link rel="stylesheet" href="/ui-static/css/roadmap-library.css?v=workflow-ui-6">
 <link rel="stylesheet" href="/ui-static/css/schedule-page.css?v=2">
+<link rel="stylesheet" href="/ui-static/css/roadmap-creative.css?v=roadmap-ui-4">
 {% endblock %}
 {% block page_scripts %}
 <script async src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script async src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <script async src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
 <script defer src="/ui-static/js/workflow.js?v=workflow-ui-8"></script>
-<script defer src="/ui-static/js/roadmap-library.js?v=workflow-ui-5"></script>
+<script defer src="/ui-static/js/roadmap-library.js?v=roadmap-ui-4"></script>
 {% endblock %}
 {% block body_class %}schedule-page roadmap-library-page{% endblock %}
 {% block page_title %}Lộ trình học{% endblock %}
@@ -25,6 +29,32 @@
 <dialog id="rl-completion-dialog" class="rl-dialog">
   <form method="dialog"><h3 id="rl-dialog-title">Xác nhận đã học</h3><p id="rl-dialog-description"></p>
     <p id="rl-dialog-error" role="status"></p><div class="rl-actions"><button value="cancel" class="rl-button rl-quiet">Hủy</button><button id="rl-confirm-completion" type="button" class="rl-button">Xác nhận</button></div>
+  </form>
+</dialog>
+<dialog id="rl-edit-dialog" class="rl-dialog rl-edit-dialog" aria-labelledby="rl-edit-title">
+  <form id="rl-edit-form" method="dialog">
+    <span class="rl-dialog-kicker">CẬP NHẬT TÊN</span>
+    <h3 id="rl-edit-title">Sửa tên lộ trình</h3>
+    <label for="rl-edit-name">Tên lộ trình</label>
+    <input id="rl-edit-name" name="title" maxlength="160" required>
+    <p id="rl-edit-error" class="rl-dialog-error" role="alert"></p>
+    <div class="rl-actions">
+      <button id="rl-cancel-edit" type="button" class="rl-button rl-quiet">Hủy</button>
+      <button id="rl-save-edit" type="submit" class="rl-button">Lưu thay đổi</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="rl-delete-dialog" class="rl-dialog rl-delete-dialog" aria-labelledby="rl-delete-title">
+  <form method="dialog">
+    <span class="rl-dialog-kicker">XÁC NHẬN XÓA</span>
+    <h3 id="rl-delete-title">Xóa lộ trình này?</h3>
+    <p id="rl-delete-description"></p>
+    <p class="rl-delete-warning">Các buổi học và tiến độ đã lưu trong lộ trình này cũng sẽ bị xóa.</p>
+    <p id="rl-delete-error" class="rl-dialog-error" role="alert"></p>
+    <div class="rl-actions">
+      <button id="rl-cancel-delete" type="button" class="rl-button rl-quiet">Giữ lại</button>
+      <button id="rl-confirm-delete" type="button" class="rl-button rl-danger">Xóa lộ trình</button>
+    </div>
   </form>
 </dialog>
 {% endblock %}

@@ -238,8 +238,8 @@
           "assessment": null,
           "exam_enabled": true,
           "session_id": "e3797a66-9a19-5500-ad5a-4c0220d9f670",
-          "completed": false,
-          "completed_at": null
+          "completed": true,
+          "completed_at": "2026-12-24T15:34:34.796405+00:00"
         },
         {
           "date": "2026-11-02",
@@ -410,8 +410,8 @@
           },
           "exam_enabled": true,
           "session_id": "96eee0c7-f542-5014-a6a9-f736fea8e5fd",
-          "completed": false,
-          "completed_at": null
+          "completed": true,
+          "completed_at": "2026-12-24T15:34:38.303154+00:00"
         }
       ]
     }
@@ -695,7 +695,7 @@
   "plan_id": "afa450a9-c1d0-4c95-861b-c4900e41d9f2",
   "student_id": "hs_002",
   "created_at": "2026-10-30T23:23:08.894659+00:00",
-  "updated_at": "2026-10-30T23:23:08.894659+00:00",
-  "progress_version": 0,
-  "title": "Toán 10 · 2026-10-31"
+  "updated_at": "2026-12-24T16:35:29.208690+00:00",
+  "progress_version": 6,
+  "title": "Toán 10 · 2026-10-31sssss"
 }
