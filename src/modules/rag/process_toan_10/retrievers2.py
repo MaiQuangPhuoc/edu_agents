@@ -178,21 +178,6 @@ class VectorStoreRetriever:
         print(f" ========== search_sgk ({subject}, chương {chapter_id}, sub_type={sub_type}) : {len(results)} ========== ")
         return results
     
-    # def lesson_plan_search(self, subject: str, chapter_id: str | None = None, limit: int = 1) -> list[Document]:
-    #     """Lấy giáo án tóm tắt (content_type=summary) theo metadata, lọc ngay trên Qdrant, không dùng embedding."""
-    #     must = [
-    #         FieldCondition(key="metadata.document_type", match=MatchValue(value="lesson_plan")),
-    #         FieldCondition(key="metadata.content_type", match=MatchValue(value="summary")),
-    #         FieldCondition(key="metadata.subject", match=MatchValue(value=subject)),
-    #     ]
-    #     if chapter_id:
-    #         must.append(FieldCondition(key="metadata.chapter_id", match=MatchValue(value=chapter_id)))
-    #     points, _ = self._client.scroll(
-    #         collection_name=self._collection, scroll_filter=Filter(must=must),
-    #         limit=limit, with_payload=True, with_vectors=False,
-    #     )
-    #     return [Document(page_content=p.payload.get("page_content", ""), metadata=p.payload.get("metadata", {}))
-    #             for p in points]
 
     def lesson_plan_search(self, subject: str, chapter_id: str | None = None, limit: int = 2,
                            section_types: tuple = ("key_knowledge", "time_plan")) -> list[Document]:
@@ -306,21 +291,3 @@ class VectorStoreRetriever:
         return results
 
 
-    # def rerank(self, query: str, docs: list, top_k: int = 3) -> list[Document]:
-    #     """Rerank docs bằng cross-encoder, chỉ giữ top_k chính xác nhất."""
-    #     if not docs:
-    #         return []
-
-    #     pairs = [[query, doc.page_content] for doc in docs]
-    #     scores = self._reranker.predict(pairs)
-
-    #     ranked = sorted(zip(scores, docs), key=lambda x: x[0], reverse=True)
-
-    #     # logger.info(f"Rerank scores: {[round(float(s), 4) for s, _ in ranked]}")
-    #     print(f" ========== Rerank scores: {[round(float(s), 4) for s, _ in ranked]} ========== ")
-
-    #     top_docs = []
-    #     for score, doc in ranked[:top_k]:
-    #         doc.metadata["rerank_score"] = float(score)
-    #         top_docs.append(doc)
-    #     return top_docs

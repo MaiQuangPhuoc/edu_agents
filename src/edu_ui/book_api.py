@@ -116,8 +116,37 @@ def attach_book(body: AttachBook):
     return item
 
 
-def save_indexed_book(student_id, document_id, display_name, description, result, kind='book'):
+def _remove_unregistered_upload(result):
+    uploaded_path = result.get('uploaded_pdf_path')
+    if not uploaded_path:
+        return
+    resolved_path = Path(uploaded_path).resolve()
+    if not resolved_path.is_relative_to(UPLOAD_ROOT.resolve()):
+        raise HTTPException(500, 'Đường dẫn PDF không nằm trong thư mục tải lên an toàn.')
+    try:
+        if resolved_path.is_file():
+            resolved_path.unlink()
+    except OSError as exc:
+        raise HTTPException(500, f'Không thể dọn PDF của sách bị trùng: {exc}') from exc
+
+
+def save_indexed_book(student_id, document_id, display_name, description, result, kind='book',
+                      *, require_existing=False):
     """Only called after indexing succeeded; the PDF-derived result is authoritative."""
+    qdrant_result = result.get('qdrant') or {}
+    total_chunks = qdrant_result.get('total_chunks', result.get('total_chunks', 0))
+    all_chunks_exist = (
+        total_chunks > 0
+        and qdrant_result.get('uploaded_chunks') == 0
+        and qdrant_result.get('existing_chunks_skipped', 0) >= total_chunks
+    )
+    if kind == 'book' and not require_existing and all_chunks_exist:
+        _remove_unregistered_upload(result)
+        raise HTTPException(
+            409,
+            'Sách này đã có đầy đủ trong Qdrant; không thêm bản ghi trùng vào thư viện.',
+        )
+
     title = result['book_name']
     subject = re.sub(r'\s+10$', '', INDEXING_SUBJECTS[result['subject']][0])
     series = INDEXING_SERIES_TO_UI[result['textbook_series']]
@@ -128,11 +157,12 @@ def save_indexed_book(student_id, document_id, display_name, description, result
         index = next((i for i, item in enumerate(items)
                       if (item.get('document_id') == document_id if document_id else
                           item.get('title') == title and item.get('subject') == subject and item.get('series') == series)), None)
-        if document_id and index is None:
+        if require_existing and index is None:
             raise HTTPException(404, 'Sách đã bị gỡ trong khi xử lý; dữ liệu đã indexing vẫn được giữ.')
         previous = items[index] if index is not None else {}
         item = {
-            **previous, 'kind': kind, 'server_saved': True, 'document_id': previous.get('document_id') or str(uuid.uuid4()),
+            **previous, 'kind': kind, 'server_saved': True,
+            'document_id': previous.get('document_id') or document_id or str(uuid.uuid4()),
             'book_id': previous.get('book_id') or str(uuid.uuid4()), 'grade': 10,
             'title': title, 'subject': subject, 'series': series,
             'display_name': display_name.strip() or title, 'description': description.strip(),
@@ -142,6 +172,8 @@ def save_indexed_book(student_id, document_id, display_name, description, result
             'file': ({'name': result['uploaded_filename'], 'size': Path(result['uploaded_pdf_path']).stat().st_size, 'type': 'application/pdf'} if result.get('uploaded_pdf_path') else None),
             'indexing': {'job_id': result['job_id'], 'report_path': result['report_path'],
                          'total_chunks': result['total_chunks'], 'source_mode': result['source_mode'],
+                         'uploaded_chunks': result['qdrant'].get('uploaded_chunks', 0),
+                         'existing_chunks_skipped': result['qdrant'].get('existing_chunks_skipped', 0),
                          'lesson_plan_name': result['lesson_plan_name'], 'lesson_plan_id': result['lesson_plan_id']},
         }
         item['file_url'] = (f"/api/ui/books/mine/{item['document_id']}/file?student_id={student_id}" if result.get('uploaded_pdf_path') else None)
@@ -162,7 +194,8 @@ async def upload_and_index_book(file: UploadFile | None = File(None), student_id
                                 document_id: str | None = Form(None), stream: bool = False):
     # Validate the student/document before costly extraction or collection creation.
     path = storage(student_id)
-    if document_id:
+    require_existing = bool(document_id)
+    if require_existing:
         with LOCK:
             if not any(item.get('document_id') == document_id for item in read_items(path)):
                 raise HTTPException(404, 'Không thấy tài liệu')
@@ -173,13 +206,37 @@ async def upload_and_index_book(file: UploadFile | None = File(None), student_id
     source_series = {'chan_troi': 'chan_troi_sang_tao', 'ket_noi': 'ket_noi_tri_thuc', 'canh_dieu': 'canh_dieu'}.get(series)
     if file is None and (subject not in SUBJECTS or not source_series):
         raise HTTPException(422, 'Chọn môn học và bộ sách hợp lệ khi không tải PDF.')
+    if not require_existing and subject and series:
+        with LOCK:
+            duplicate = any(
+                item.get('kind') != 'private'
+                and item.get('title', '').strip().casefold() == name.casefold()
+                and item.get('subject') == subject
+                and item.get('series') == series
+                for item in read_items(path)
+            )
+        if duplicate:
+            raise HTTPException(409, 'Sách này đã có trong thư viện; không thêm bản ghi trùng.')
+    document_id = document_id or str(uuid.uuid4())
     if stream:
-        return await stream_pdf_upload(file, book_name=name, source_subject=subject, source_series=source_series,
-            complete=lambda result: save_indexed_book(student_id, document_id, display_name, description, result))
-    result = await process_pdf_upload(file, book_name=name, source_subject=subject, source_series=source_series)
+        return await stream_pdf_upload(
+            file, book_name=name, source_subject=subject, source_series=source_series,
+            document_id=document_id,
+            complete=lambda result: save_indexed_book(
+                student_id, document_id, display_name, description, result,
+                require_existing=require_existing,
+            ),
+        )
+    result = await process_pdf_upload(
+        file, book_name=name, source_subject=subject, source_series=source_series,
+        document_id=document_id,
+    )
     if result.get('status') != 'completed':
         raise HTTPException(502, 'Indexing chưa hoàn thành; chưa đánh dấu tài liệu sẵn sàng.')
-    return await run_in_threadpool(save_indexed_book, student_id, document_id, display_name, description, result)
+    return await run_in_threadpool(
+        save_indexed_book, student_id, document_id, display_name, description, result,
+        require_existing=require_existing,
+    )
 
 @router.post('/private/upload', status_code=201)
 async def upload_private_pdf(file: UploadFile = File(...), student_id: str = Form(...),
@@ -191,13 +248,21 @@ async def upload_private_pdf(file: UploadFile = File(...), student_id: str = For
         name = validate_lesson_plan_name(name)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
+    document_id = str(uuid.uuid4())
     if stream:
-        return await stream_pdf_upload(file, book_name=name, source_subject=subject,
-            complete=lambda result: save_indexed_book(student_id, None, name, description, result, 'private'))
-    result = await process_pdf_upload(file, book_name=name, source_subject=subject)
+        return await stream_pdf_upload(
+            file, book_name=name, source_subject=subject, document_id=document_id,
+            complete=lambda result: save_indexed_book(
+                student_id, document_id, name, description, result, 'private',
+            ),
+        )
+    result = await process_pdf_upload(file, book_name=name, source_subject=subject,
+                                     document_id=document_id)
     if result.get('status') != 'completed':
         raise HTTPException(502, 'Indexing chưa hoàn thành.')
-    return await run_in_threadpool(save_indexed_book, student_id, None, name, description, result, 'private')
+    return await run_in_threadpool(
+        save_indexed_book, student_id, document_id, name, description, result, 'private',
+    )
 
 
 @router.get('/mine/{document_id}/file')
@@ -265,7 +330,7 @@ def update_book(document_id: str, body: AttachBook):
             updated['rag_ready'] = previous.get('rag_ready', False)
         else:
             updated['rag_ready'] = False
-            for key in ('collection_name', 'indexing', 'uploaded_filename', 'indexing_status'):
+            for key in ('indexing', 'uploaded_filename', 'indexing_status'):
                 updated.pop(key, None)
         items[index] = updated
         write_items(path, items)
@@ -276,9 +341,71 @@ def delete_book(document_id: str, student_id: str):
     path = storage(student_id)
     with LOCK:
         items = read_items(path)
+        record = next((item for item in items if item.get('document_id') == document_id), None)
+        if record is None:
+            raise HTTPException(404, 'Không thấy tài liệu')
+
+    deleted_points = 0
+    if record.get('rag_ready') or record.get('collection_name'):
+        client = None
+        try:
+            from qdrant_client import QdrantClient, models
+            from src.modules.rag.auto_indexing.collections import validate_qdrant_configuration
+
+            url, api_key, default_collection = validate_qdrant_configuration()
+            collection_name = record.get('collection_name') or default_collection
+            client = QdrantClient(url=url, api_key=api_key, check_compatibility=False)
+            if client.collection_exists(collection_name):
+                document_filter = models.Filter(must=[
+                    models.FieldCondition(
+                        key='metadata.document_id',
+                        match=models.MatchValue(value=document_id),
+                    )
+                ])
+                offset = None
+                while True:
+                    points, next_offset = client.scroll(
+                        collection_name=collection_name,
+                        scroll_filter=document_filter,
+                        limit=256,
+                        offset=offset,
+                        with_payload=False,
+                        with_vectors=False,
+                    )
+                    deleted_points += len(points)
+                    if next_offset is None:
+                        break
+                    offset = next_offset
+                if deleted_points:
+                    client.delete(
+                        collection_name=collection_name,
+                        points_selector=models.FilterSelector(filter=document_filter),
+                        wait=True,
+                    )
+        except Exception as exc:
+            raise HTTPException(
+                502, f'Không thể xóa các đoạn tài liệu khỏi Qdrant: {exc}'
+            ) from exc
+        finally:
+            if client is not None:
+                client.close()
+
+    uploaded_path = record.get('uploaded_pdf_path')
+    if uploaded_path:
+        resolved_path = Path(uploaded_path).resolve()
+        if not resolved_path.is_relative_to(UPLOAD_ROOT.resolve()):
+            raise HTTPException(500, 'Đường dẫn PDF không nằm trong thư mục tải lên an toàn.')
+        try:
+            if resolved_path.is_file():
+                resolved_path.unlink()
+        except OSError as exc:
+            raise HTTPException(500, f'Không thể xóa file PDF đã tải lên: {exc}') from exc
+
+    with LOCK:
+        items = read_items(path)
         updated = [item for item in items if item.get('document_id') != document_id]
         if len(items) == len(updated):
-            raise HTTPException(404, 'Không thấy tài liệu')
+            raise HTTPException(404, 'Tài liệu đã bị xóa trong lúc xử lý')
         write_items(path, updated)
-    return {'removed': True}
+    return {'removed': True, 'deleted_qdrant_points': deleted_points}
 

@@ -29,7 +29,8 @@ class AutoIndexingError(RuntimeError):
 
 def run_auto_indexing(pdf_path, *, book_name, original_filename=None, source_root=None,
                       output_root=None, upload=True, batch_size=16,
-                      source_subject=None, source_series=None, on_progress=None):
+                      source_subject=None, source_series=None, document_id=None,
+                      on_progress=None):
     name = validate_lesson_plan_name(book_name)
     lesson_plan_id = str(uuid.uuid5(uuid.NAMESPACE_URL, 'eduagent:lesson-plan:' + name.casefold()))
     pdf_path = Path(pdf_path).resolve() if pdf_path is not None else None
@@ -63,6 +64,7 @@ def run_auto_indexing(pdf_path, *, book_name, original_filename=None, source_roo
     report = {'job_id': job_id, 'uploaded_filename': filename, 'uploaded_pdf_path': str(pdf_path) if pdf_path else None,
               'pdf_sha256': pdf_hash, 'pdf_extracted': False, 'source_mode': 'prepared_markdown',
               'book_name': name, 'lesson_plan_name': name, 'lesson_plan_id': lesson_plan_id,
+              'document_id': document_id,
               'target_collection': DEFAULT_COLLECTION_NAME, 'report_path': str(report_path),
               'warnings': [], 'status': 'created'}
     def save(status):
@@ -89,7 +91,12 @@ def run_auto_indexing(pdf_path, *, book_name, original_filename=None, source_roo
         save('chunking_prepared_markdown')
         chunks = build_all_chunks(files=files, on_progress=on_progress)
         for chunk in chunks:
-            chunk['metadata'] = {**chunk['metadata'], 'lesson_plan_name': name, 'lesson_plan_id': lesson_plan_id}
+            chunk['metadata'] = {
+                **chunk['metadata'],
+                **({'document_id': document_id} if document_id else {}),
+                'lesson_plan_name': name,
+                'lesson_plan_id': lesson_plan_id,
+            }
         ids = [point_id(chunk) for chunk in chunks]
         if not chunks or len(ids) != len(set(ids)):
             raise ValueError('Không có chunks hoặc bị trùng chunk ID.')

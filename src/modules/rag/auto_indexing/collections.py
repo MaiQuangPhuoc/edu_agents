@@ -26,7 +26,7 @@ def ensure_collection(client, collection_name, embeddings=None):
     vectors = info.config.params.vectors
     if not isinstance(vectors, dict) or 'dense' not in vectors or 'sparse' not in (info.config.params.sparse_vectors or {}):
         raise ValueError("Collection phải có named vectors 'dense' và 'sparse'; không tự ghi đè cấu trúc đang có.")
-    for field in ('document_id', 'document_type', 'subject', 'chapter_id', 'textbook_series',
+    for field in ('document_id', 'document_type', 'subject', 'chapter_id', 'chunk_id', 'textbook_series',
                   'section_types', 'content_type', 'sub_type', 'lesson_plan_name', 'lesson_plan_id'):
         key = f'metadata.{field}'
         existing = (info.payload_schema or {}).get(key)

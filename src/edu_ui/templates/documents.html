@@ -1,11 +1,33 @@
 {% extends "base.html" %}
 {% block document_title %}EDUAGENT — Nạp tài liệu{% endblock %}
-{% block page_styles %}<link rel="stylesheet" href="/ui-static/css/documents.css?v=covers5"><link rel="stylesheet" href="/ui-static/css/documents-page.css?v=3">{% endblock %}
-{% block page_scripts %}<script defer src="/ui-static/js/documents.js?v=covers4"></script>{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="/ui-static/css/documents.css?v=creative-ui3"><link rel="stylesheet" href="/ui-static/css/documents-page.css?v=creative-ui3">{% endblock %}
+{% block page_scripts %}<script defer src="/ui-static/js/documents.js?v=doc-library3"></script>{% endblock %}
 {% block body_class %}documents-page{% endblock %}
 {% block page_title %}Nạp tài liệu{% endblock %}
 {% block page_description %}Thêm sách giáo khoa hoặc chọn tài liệu học tập của riêng bạn.{% endblock %}
 {% block content %}
+<section class="documents-hero" aria-labelledby="documents-hero-title">
+  <div class="documents-hero-copy">
+    <span class="hero-kicker"><span aria-hidden="true"></span>GÓC HỌC TẬP CỦA BẠN</span>
+    <h1 id="documents-hero-title">Nạp tài liệu,<br><em>bật ý tưởng.</em></h1>
+    <p>Gom sách và tài liệu vào một nơi để học tập, đọc lại và tra cứu dễ dàng hơn.</p>
+    <div class="hero-quick-links" aria-label="Các loại tài liệu">
+      <span><b>01</b> Sách giáo khoa</span>
+      <span><b>02</b> Tài liệu riêng</span>
+      <span><b>03</b> Đọc PDF</span>
+    </div>
+  </div>
+  <div class="documents-hero-art" aria-hidden="true">
+    <span class="hero-star hero-star-one">✦</span>
+    <span class="hero-star hero-star-two">✳</span>
+    <div class="hero-book-card">
+      <span class="hero-book-label">SỔ TAY TRI THỨC</span>
+      <strong>Học hôm nay,<br>giỏi ngày mai.</strong>
+      <span class="hero-book-lines"></span>
+    </div>
+    <span class="hero-float-chip">PDF <b>→</b> KIẾN THỨC</span>
+  </div>
+</section>
 <div class="tabs" role="tablist" aria-label="Loại tài liệu">
   <button class="active" id="tab-book" type="button" role="tab" aria-selected="true">Sách giáo khoa</button>
   <button id="tab-private" type="button" role="tab" aria-selected="false">Tài liệu riêng</button>
@@ -121,4 +143,19 @@
   <div id="my-books">Đang tải...</div>
 </section>
 <p id="status" role="status" aria-live="polite"></p>
+<dialog id="delete-dialog" class="delete-dialog" aria-labelledby="delete-dialog-title" aria-describedby="delete-dialog-description">
+  <div class="delete-dialog-content">
+    <span class="delete-dialog-icon" aria-hidden="true">!</span>
+    <span class="delete-dialog-kicker">XÁC NHẬN THAO TÁC</span>
+    <h2 id="delete-dialog-title">Xóa tài liệu?</h2>
+    <p id="delete-dialog-description"></p>
+    <p id="delete-dialog-qdrant" class="delete-dialog-warning" hidden>
+      File PDF và các đoạn đã lập chỉ mục trong Qdrant cũng sẽ bị xóa.
+    </p>
+    <div class="delete-dialog-actions">
+      <button id="cancel-delete" class="delete-dialog-cancel" type="button">Giữ lại</button>
+      <button id="confirm-delete" class="delete-dialog-confirm" type="button">Xóa tài liệu</button>
+    </div>
+  </div>
+</dialog>
 {% endblock %}

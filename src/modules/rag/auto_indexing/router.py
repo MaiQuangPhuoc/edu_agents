@@ -54,17 +54,20 @@ async def upload_pdf(file: UploadFile = File(...), book_name: str = Form(...)):
     return await process_pdf_upload(file, book_name=book_name)
 
 
-async def process_pdf_upload(file, *, book_name, source_subject=None, source_series=None):
+async def process_pdf_upload(file, *, book_name, source_subject=None, source_series=None,
+                             document_id=None):
     path, filename = await save_pdf_upload(file) if file is not None else (None, None)
     try:
         async with _processing_slot:
             return await run_in_threadpool(run_auto_indexing, path, book_name=book_name,
-                original_filename=filename, source_subject=source_subject, source_series=source_series)
+                original_filename=filename, source_subject=source_subject, source_series=source_series,
+                document_id=document_id)
     except (AutoIndexingError, ValueError, FileNotFoundError) as exc:
         raise indexing_http_error(exc) from exc
 
 
-async def stream_pdf_upload(file, *, book_name, complete, source_subject=None, source_series=None):
+async def stream_pdf_upload(file, *, book_name, complete, source_subject=None, source_series=None,
+                            document_id=None):
     # Persist/close UploadFile BEFORE returning a StreamingResponse. This also
     # works with FastAPI versions that close request files when the route returns.
     path, filename = await save_pdf_upload(file) if file is not None else (None, None)
@@ -95,7 +98,7 @@ async def stream_pdf_upload(file, *, book_name, complete, source_subject=None, s
             async with _processing_slot:
                 result = await run_in_threadpool(run_auto_indexing, path, book_name=book_name,
                     original_filename=filename, source_subject=source_subject,
-                    source_series=source_series, on_progress=progress)
+                    source_series=source_series, document_id=document_id, on_progress=progress)
                 if result.get('status') != 'completed':
                     raise RuntimeError('Indexing chưa hoàn thành.')
                 progress({'stage': 'saving_document', 'message': 'Đang lưu thông tin sách và kết quả indexing.'})

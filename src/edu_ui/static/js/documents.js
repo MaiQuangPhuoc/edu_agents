@@ -13,6 +13,8 @@
   let books = [];
   let privateDocuments = [];
   let selectedPrivateDocumentId = null;
+  let selectedBookDocumentId = null;
+  let deleteDialogResolver = null;
   let previewObjectUrl = null;
   let bookObjectUrl = null;
   const status = (message, error=false) => { $('status').textContent = message; $('status').className = error ? 'error' : 'success'; };
@@ -27,7 +29,7 @@
     ['Đọc giáo án','Tìm các file Markdown theo môn và bộ sách.'],
     ['Chia nội dung','Tạo các chunk và giữ metadata giáo án.'],
     ['Chuẩn bị chỉ mục','Kiểm tra Qdrant, collection và mô hình embedding.'],
-    ['Embedding và upload','Xử lý và ghi từng lô chunk vào Qdrant.'],
+    ['Embedding và upload','Embedding và ghi từng chunk; tiến độ cập nhật theo dữ liệu đã ghi.'],
     ['Lưu kết quả','Lưu thông tin tài liệu để xem và tìm lại.'],
   ];
   const INDEX_STAGE={file_saved:0,queued:0,selecting_prepared_markdown:1,
@@ -97,7 +99,9 @@
       finish(document){
         finished=true;clearInterval(timer);time();draw();panel.classList.remove('is-running');panel.classList.add('is-complete');
         left.firstElementChild.textContent='HOÀN TẤT';
-        note.textContent=`Đã lập chỉ mục ${document.indexing?.total_chunks||0} chunk. Tài liệu đã có trong thư viện.`;
+        const total=document.indexing?.total_chunks||0;
+        const skipped=document.indexing?.existing_chunks_skipped||0;
+        note.textContent=`Đã xử lý ${total} chunk; bỏ qua ${skipped} chunk đã có. Tài liệu đã có trong thư viện.`;
         log('Đã lưu kết quả và thông tin tài liệu.');
       },
       fail(message){
@@ -230,6 +234,7 @@
   }));
   ['book-name','display-name'].forEach(id=>$(id).addEventListener('input',previewBookSelection));
   function showPreview(book, file=null){
+    selectedBookDocumentId=book.pending?null:book.document_id||null;
     $('confirmed-book').hidden=false; $('book-preview').hidden=true;
     $('preview-title').textContent=book.display_name;
     $('preview-meta').textContent=`${book.subject} · ${seriesLabels[book.series]||book.series}`;
@@ -307,6 +312,142 @@
       });
     }
   }
+  function resolveDeleteDialog(confirmed){
+    if(!deleteDialogResolver)return;
+    const resolve=deleteDialogResolver;
+    deleteDialogResolver=null;
+    $('delete-dialog').close();
+    resolve(confirmed);
+  }
+  function confirmLibraryDeletion(record,kind){
+    const dialog=$('delete-dialog');
+    if(deleteDialogResolver)return Promise.resolve(false);
+    const label=record.display_name||record.title||'tài liệu';
+    const hasIndexedData=Boolean(record.rag_ready||record.collection_name||record.server_saved);
+    $('delete-dialog-title').textContent=kind==='book'?'Xóa sách này?':'Xóa tài liệu này?';
+    $('delete-dialog-description').textContent=`“${label}” sẽ bị xóa khỏi thư viện cá nhân.`;
+    $('delete-dialog-qdrant').hidden=!hasIndexedData;
+    $('confirm-delete').textContent=kind==='book'?'Xóa sách':'Xóa tài liệu';
+    return new Promise(resolve=>{
+      deleteDialogResolver=resolve;
+      dialog.showModal();
+      $('cancel-delete').focus();
+    });
+  }
+  $('cancel-delete').addEventListener('click',()=>resolveDeleteDialog(false));
+  $('confirm-delete').addEventListener('click',()=>resolveDeleteDialog(true));
+  $('delete-dialog').addEventListener('cancel',event=>{
+    event.preventDefault();
+    resolveDeleteDialog(false);
+  });
+  $('delete-dialog').addEventListener('click',event=>{
+    if(event.target===$('delete-dialog'))resolveDeleteDialog(false);
+  });
+  async function removeLibraryRecord(record, kind){
+    const id=record.document_id;
+    if(!await confirmLibraryDeletion(record,kind))return;
+    if(kind==='private'&&!record.server_saved){
+      const previous=privateDocuments;
+      privateDocuments=privateDocuments.filter(item=>item.document_id!==id);
+      try{
+        savePrivateDocuments();
+        selectedPrivateFilesById.delete(id);
+        if(selectedPrivateDocumentId===id){
+          selectedPrivateDocumentId=null;
+          showPrivateDetailEmpty();
+        }
+        renderLibrary();
+        status('Đã xóa tài liệu khỏi danh sách trên trình duyệt.');
+      }catch(error){
+        privateDocuments=previous;
+        status(error.message,true);
+      }
+      return;
+    }
+    try{
+      const result=await api(
+        `/api/ui/books/mine/${encodeURIComponent(id)}?student_id=${encodeURIComponent(STUDENT_ID)}`,
+        {method:'DELETE'},
+      );
+      if(selectedPrivateDocumentId===id){
+        selectedPrivateDocumentId=null;
+        showPrivateDetailEmpty();
+      }
+      if(selectedBookDocumentId===id){
+        selectedBookDocumentId=null;
+        $('confirmed-book').hidden=true;
+        $('book-preview').hidden=false;
+        $('book-file-viewer').hidden=true;
+        $('book-file-frame').removeAttribute('src');
+      }
+      await loadMine();
+      status(kind==='book'
+        ?`Đã xóa sách và ${result.deleted_qdrant_points||0} đoạn khỏi Qdrant.`
+        :`Đã xóa tài liệu và ${result.deleted_qdrant_points||0} đoạn khỏi Qdrant.`);
+    }catch(error){
+      status(error.message,true);
+    }
+  }
+  function makeCardMenu(record, kind, open){
+    const wrapper=element('div',undefined,'document-card-menu');
+    const trigger=element('button','⋯','document-menu-trigger');
+    trigger.type='button';
+    trigger.setAttribute('aria-label',`Tùy chọn ${record.display_name||record.title}`);
+    trigger.setAttribute('aria-haspopup','menu');
+    trigger.setAttribute('aria-expanded','false');
+    const panel=element('div',undefined,'document-menu-panel');
+    panel.hidden=true;
+    panel.setAttribute('role','menu');
+    const addAction=(label,action,destructive=false)=>{
+      const button=element('button',label,`document-menu-item${destructive?' is-destructive':''}`);
+      button.type='button';
+      button.setAttribute('role','menuitem');
+      button.addEventListener('click',event=>{
+        event.stopPropagation();
+        panel.hidden=true;
+        trigger.setAttribute('aria-expanded','false');
+        action();
+      });
+      panel.append(button);
+    };
+    trigger.addEventListener('click',event=>{
+      event.stopPropagation();
+      const shouldOpen=panel.hidden;
+      document.querySelectorAll('.document-menu-panel').forEach(menu=>{menu.hidden=true;});
+      document.querySelectorAll('.document-menu-trigger').forEach(button=>button.setAttribute('aria-expanded','false'));
+      panel.hidden=!shouldOpen;
+      trigger.setAttribute('aria-expanded',String(shouldOpen));
+    });
+    addAction(kind==='book'?'Xem sách':'Xem tài liệu',()=>{
+      if(kind==='book'){
+        open();
+        if(!record.file_url)status('Sách này chưa có PDF để xem; đang hiển thị thông tin sách.');
+      }else{
+        open();
+      }
+    });
+    if(kind==='book'){
+      addAction('Sửa thông tin',()=>editBook(record).catch(error=>status(error.message,true)));
+    }
+    addAction(kind==='book'?'Xóa sách':'Xóa tài liệu',
+      ()=>removeLibraryRecord(record,kind),true);
+    wrapper.append(trigger,panel);
+    return wrapper;
+  }
+  document.addEventListener('click',event=>{
+    if(event.target instanceof Element&&event.target.closest('.document-card-menu'))return;
+    document.querySelectorAll('.document-menu-panel').forEach(menu=>{menu.hidden=true;});
+    document.querySelectorAll('.document-menu-trigger').forEach(button=>button.setAttribute('aria-expanded','false'));
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='Escape')return;
+    document.querySelectorAll('.document-menu-panel').forEach(menu=>{menu.hidden=true;});
+    document.querySelectorAll('.document-menu-trigger').forEach(button=>{
+      const wasOpen=button.getAttribute('aria-expanded')==='true';
+      button.setAttribute('aria-expanded','false');
+      if(wasOpen)button.focus();
+    });
+  });
   function getPrivateDocuments(){
     let stored;
     try{
@@ -456,13 +597,29 @@
       ...books.map(book=>({record:book,kind:'book'})),
       ...privateDocuments.map(document=>({record:document,kind:'private'})),
     ];
-    for(const {record,kind} of records){
+    const seenDocumentIds=new Set();
+    const seenBookIdentities=new Set();
+    const uniqueRecords=records.filter(({record,kind})=>{
+      if(record.document_id&&seenDocumentIds.has(record.document_id))return false;
+      if(record.document_id)seenDocumentIds.add(record.document_id);
+      if(kind!=='book')return true;
+      const identity=[record.title,record.subject,record.series]
+        .map(value=>String(value||'').trim().replace(/\s+/g,' ').toLocaleLowerCase('vi'))
+        .join('|');
+      if(seenBookIdentities.has(identity))return false;
+      seenBookIdentities.add(identity);
+      return true;
+    });
+    for(const {record,kind} of uniqueRecords){
       const id=record.document_id;
-      const card=element('article',undefined,`document-card${selectedPrivateDocumentId===id?' is-selected':''}`);
+      const selected=kind==='book'
+        ?selectedBookDocumentId===id
+        :selectedPrivateDocumentId===id;
+      const card=element('article',undefined,`document-card${selected?' is-selected':''}`);
       const open=element('button',undefined,'document-card-open');
       open.type='button';
       open.setAttribute('aria-label',`Xem ${record.display_name||record.title}`);
-      open.setAttribute('aria-pressed',String(selectedPrivateDocumentId===id));
+      open.setAttribute('aria-pressed',String(selected));
       open.append(createCover(record.display_name||record.title,kind,
         kind==='private'?record.subject:`LỚP ${record.grade||10} · ${record.subject}`,record));
       const copy=element('span',undefined,'document-card-copy');
@@ -480,56 +637,23 @@
           setTab('book');
           showPreview(record);
           status(`Đang xem ${record.display_name||record.title}.`);
+          renderLibrary();
         }
       });
       card.append(open);
       if(kind==='book'){
-        const actions=element('div',undefined,'document-card-actions');
-        const edit=element('button','Sửa');
-        edit.type='button';
-        edit.addEventListener('click',()=>editBook(record).catch(error=>status(error.message,true)));
-        const remove=element('button','Gỡ');
-        remove.type='button';
-        remove.addEventListener('click',async()=>{
-          if(!confirm(`Gỡ sách "${record.display_name}"?`))return;
-          try{
-            await api(`/api/ui/books/mine/${encodeURIComponent(id)}?student_id=${encodeURIComponent(STUDENT_ID)}`,{method:'DELETE'});
-            await loadMine();
-            status('Đã gỡ sách.');
-          }catch(error){status(error.message,true);}
+        const menu=makeCardMenu(record,kind,()=>{
+          setTab('book');
+          showPreview(record);
+          status(`Đang xem ${record.display_name||record.title}.`);
+          renderLibrary();
         });
-        actions.append(edit,remove);
-        card.append(actions);
+        card.append(menu);
       }else{
         const actions=element('div',undefined,'document-card-actions');
-        const remove=element('button','Gỡ tài liệu');
+        const remove=element('button','Xóa tài liệu');
         remove.type='button';
-        remove.addEventListener('click',async()=>{
-          if(!confirm(`Gỡ tài liệu "${record.display_name}"?`))return;
-          if(record.server_saved){
-            try{
-              await api(`/api/ui/books/mine/${encodeURIComponent(id)}?student_id=${encodeURIComponent(STUDENT_ID)}`,{method:'DELETE'});
-              if(selectedPrivateDocumentId===id){selectedPrivateDocumentId=null;showPrivateDetailEmpty();}
-              await loadMine();status('Đã gỡ tài liệu khỏi danh sách.');
-            }catch(error){status(error.message,true);}
-            return;
-          }
-          const previous=privateDocuments;
-          privateDocuments=privateDocuments.filter(item=>item.document_id!==id);
-          try{
-            savePrivateDocuments();
-            selectedPrivateFilesById.delete(id);
-            if(selectedPrivateDocumentId===id){
-              selectedPrivateDocumentId=null;
-              showPrivateDetailEmpty();
-            }
-            renderLibrary();
-            status('Đã gỡ tài liệu khỏi danh sách trên trình duyệt.');
-          }catch(error){
-            privateDocuments=previous;
-            status(error.message,true);
-          }
-        });
+        remove.addEventListener('click',()=>removeLibraryRecord(record,kind));
         actions.append(remove);
         card.append(actions);
       }
