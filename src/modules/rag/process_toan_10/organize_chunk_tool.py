@@ -6,7 +6,6 @@ import sys , os
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..","..","..")))
 from src.modules.rag.vectorstores2 import VectorStoreManager
 from langchain_core.documents import Document
-from docx import Document
 from src.clients.embedding import embeddings_qa
 from src.configs import env_config
 import time
@@ -125,3 +124,6 @@ base_path = r"D:\VKU\Nam_3\thuc_tap_doanh_nghiep_he_eSTI\EDUAGENT\src\modules\do
 input_path = Path(base_path)
 print(f"Uploading: {input_path}")
 upload_file_to_qdrant(input_path, embeddings_qa)
+
+
+#  python -m src.modules.rag.process_toan_10.organize_chunk_tool

@@ -374,3 +374,6 @@ for mon in subjects:
     input_path = Path(base_path) / mon / f"{mon}_10_all_chunks_final_updated.md"
     print(f"Uploading: {input_path}")
     upload_file_to_qdrant(input_path, embeddings_qa)
+
+
+#  python -m src.modules.rag.process_toan_10.organize_chunk

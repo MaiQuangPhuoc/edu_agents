@@ -27,55 +27,30 @@
 
 {
   "question": "Vì sao nhận thức lịch sử về cùng một sự kiện có thể khác nhau giữa các nhà nghiên cứu?",
-  "gold_chunks": [
-    "ls_5"
-  ],
+  "gold_chunks": ["ls_5"],
   "subject_id": "Lịch sử 10",
   "chapter_id": "1",
   "reasoning": "Chunk ls_5 nêu các nguyên nhân làm xuất hiện sự khác nhau trong nhận thức lịch sử như mục đích nghiên cứu, nguồn sử liệu, quan điểm tiếp cận và phương pháp nghiên cứu.",
   "question_id": "lich_su_00002",
   "completed": 1,
-  "result": [
-    "ls_5"
-  ],
-  "hit": [
-    1,
-    1,
-    1
-  ],
-  "recall": [
-    1.0,
-    1.0,
-    1.0
-  ]
+  "result": ["ls_5"],
+  "hit": [1,1,1],
+  "recall": [1.0,1.0,1.0]
 }
 
 ---
 
 {
   "question": "Đối tượng nghiên cứu của Sử học bao gồm những nội dung nào trong đời sống con người?",
-  "gold_chunks": [
-    "ls_7"
-  ],
+  "gold_chunks": ["ls_7"],
   "subject_id": "Lịch sử 10",
   "chapter_id": "1",
   "reasoning": "Chunk ls_7 mô tả trực tiếp đối tượng nghiên cứu của Sử học và phạm vi các lĩnh vực được nghiên cứu.",
   "question_id": "lich_su_00003",
   "completed": 1,
-  "result": [
-    "ls_7",
-    "ls_50"
-  ],
-  "hit": [
-    1,
-    1,
-    1
-  ],
-  "recall": [
-    1.0,
-    1.0,
-    1.0
-  ]
+  "result": ["ls_7","ls_50"],
+  "hit": [1,1,1],
+  "recall": [1.0,1.0,1.0]
 }
 
 ---
