@@ -1,6 +1,6 @@
 import os
 import requests
-API_KEY="x
+API_KEY=""
 
 # API_KEY = os.getenv("OPENROUTER_API_KEY")
 if not API_KEY:
@@ -12,7 +12,7 @@ r = requests.post(
     json={
         "model": "deepseek/deepseek-v4.1-flash-1214",
         # "model": "openai/gpt-6-luna",
-        "messages": [{"role": "user", "content": " hello tiếng việt là gì"}],
+        "messages": [{"role": "user", "content": "mệnh đề toán học nghĩa là sao , có các dạng nào , ví dụ rõ ràng"}],
         "max_tokens": 1000,
     },
     timeout=60,
