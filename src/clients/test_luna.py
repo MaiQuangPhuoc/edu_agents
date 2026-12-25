@@ -78,11 +78,16 @@ def t_cache():
     print("Hai dòng log gần nhất (cột Cached của lần 2 > 0 nghĩa là trúng cache):")
     last_rows(2)
 
+def t_president():
+    r = client._llm.invoke("Ai là tổng thống Mỹ năm 2022? Trả lời ngắn gọn.")
+    print("Trả lời:", r.content)
+    print("Kết quả:", "ĐÚNG" if "biden" in str(r.content).lower() else "CẦN KIỂM TRA")
 
 # step("1. structured schema nhỏ", t_mini)
 # step("2. structured BatchPlan (schema thật)", t_batch)
 # step("3. gọi tool trực tiếp (bind_tools)", t_tools)
 # step("4. thử prompt cache (2 lần cùng system dài)", t_cache)
+step("5. hỏi đáp đơn giản", t_president)
 # print()
 # print_usage_summary()
 # print("\nCác dòng log gần nhất:")
