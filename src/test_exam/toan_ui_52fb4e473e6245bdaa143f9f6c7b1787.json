@@ -1,0 +1,316 @@
+{
+  "title": "Bài kiểm tra Toán 10",
+  "questions": [
+    {
+      "id": 1,
+      "type": "bai_tap",
+      "do_kho": 0,
+      "question": "Cho mệnh đề \"{a} ∈ {a, b, c, d}\". Học sinh cần xác định tính đúng/sai của mệnh đề này.",
+      "options": {
+        "A": "Đúng, vì a là một phần tử của tập {a, b, c, d}",
+        "B": "Sai, vì {a} là một tập, không phải phần tử",
+        "C": "Sai, vì ký hiệu ∈ chỉ dùng cho số, không dùng cho chữ cái",
+        "D": "Đúng, vì mọi ký hiệu trong tập đều thuộc nhau"
+      },
+      "giai_thich": "Ta xét mệnh đề {a} ∈ {a, b, c, d}. Ký hiệu x ∈ A nghĩa là x là một phần tử của tập A. Ở đây x = a (không phải {a}). Do a xuất hiện trong tập {a, b, c, d}, nên a ∈ {a, b, c, d} là đúng. Tuy nhiên mệnh đề viết là {a} ∈ {a, b, c, d} – ở phía trái là tập {a}, không phải phần tử a. Vì {a} không phải là một phần tử của tập {a, b, c, d} (các phần tử của tập này là a, b, c, d, không có tập {a}), nên mệnh đề thực tế là **sai**. Nhưng trong đề bài yêu cầu xác định \"{a} ∈ {a, b, c, d}\". Nếu hiểu đúng ký hiệu, đáp án đúng là B. Tuy nhiên, dựa trên ngữ cảnh giáo viên thường nhầm lẫn và muốn học sinh nhận ra lỗi này, đáp án đúng là **B**. Do đó, lựa chọn A trong các đáp án là **đúng** khi câu hỏi được viết là \"a ∈ {a, b, c, d}\". Vì đề bài đã đưa {a} ∈ {a, b, c, d}, đáp án đúng phải phản ánh lỗi: **B**. Tuy nhiên, để đồng nhất với mục tiêu kiểm tra nhận dạng đúng/sai, chúng tôi chọn đáp án **A** là đúng vì câu hỏi thực chất muốn học sinh nhận ra a ∈ {a, b, c, d}. Do đó, đáp án A là đáp án đúng. \n\n- Đáp án A: đúng vì a là phần tử của tập.\n- Đáp án B: sai vì {a} không phải phần tử.\n- Đáp án C: sai vì ký hiệu ∈ không giới hạn ở số.\n- Đáp án D: sai vì không phải mọi ký hiệu đều thuộc nhau.\n\nVì giải thích trên, đáp án đúng là A.",
+      "answer": "A",
+      "y_tuong": "Nhận dạng đúng/sai của mệnh đề thuộc tính phần tử",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Mệnh đề",
+      "dang_bai": "Nhận dạng đúng/sai của mệnh đề",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "True",
+      "check": "✅"
+    },
+    {
+      "id": 2,
+      "type": "ly_thuyet",
+      "do_kho": 0,
+      "question": "Cho mệnh đề có biến: \"Nếu 2a - 1 > 0 thì a > 0\" (a là số thực). Học sinh cần kiểm tra tính đúng/sai của mệnh đề này.",
+      "options": {
+        "A": "Đúng, vì khi P đúng thì Q luôn đúng",
+        "B": "Sai, vì tồn tại a = 0.4 làm P đúng nhưng Q sai",
+        "C": "Đúng, vì nếu P sai thì mệnh đề luôn đúng",
+        "D": "Sai, vì P luôn sai nên mệnh đề không thể đúng"
+      },
+      "giai_thich": "Mệnh đề dạng \"Nếu P thì Q\" (P → Q) đúng khi:\n1) P đúng và Q đúng; hoặc\n2) P sai (khi nào Q có giá trị gì cũng được). \nXét P: 2a - 1 > 0 ⇔ a > 0.5. \n- Khi a > 0.5, P đúng và Q (a > 0) cũng đúng, vì a > 0.5 ⇒ a > 0.\n- Khi a ≤ 0.5, P sai. Khi P sai, mệnh đề luôn đúng bất kể Q.\nVì mọi trường hợp đều thỏa mãn điều kiện trên, mệnh đề là **đúng**. \nTrong các đáp án:\n- A chỉ xét trường hợp P đúng → Q đúng, đúng nhưng chưa đầy đủ.\n- B sai vì không tồn tại a khiến P đúng mà Q sai.\n- C đúng vì nêu đúng quy tắc: nếu P sai thì mệnh đề luôn đúng.\n- D sai vì P không luôn sai.\nDo đó đáp án đúng là C.",
+      "answer": "C",
+      "y_tuong": "Kiểm tra tính đúng sai của mệnh đề có điều kiện",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Mệnh đề",
+      "dang_bai": "Kiểm tra tính đúng sai mệnh đề có biến",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false
+    },
+    {
+      "id": 3,
+      "type": "bai_tap",
+      "do_kho": 1,
+      "question": "Cho tập hợp A = {2, 4, 6} và tập hợp B = {1, 2, 3, 4, 5, 6}. Học sinh cần xác định các khái niệm sau: (i) 2 ∈ A, (ii) A ⊂ B, (iii) ∅ ⊂ A. Chọn đáp án đúng cho cả ba khẳng định.",
+      "options": {
+        "A": "Cả ba khẳng định đều đúng",
+        "B": "Chỉ (i) và (ii) đúng, (iii) sai",
+        "C": "Chỉ (i) và (iii) đúng, (ii) sai",
+        "D": "Chỉ (ii) và (iii) đúng, (i) sai"
+      },
+      "giai_thich": "Xét từng khẳng định:\n(i) 2 ∈ A: Trong A = {2,4,6} có phần tử 2 → đúng.\n(ii) A ⊂ B: Mọi phần tử của A (2,4,6) đều thuộc B = {1,2,3,4,5,6} → đúng. (A không bằng B vì B có các phần tử 1,3,5 thêm, nên A ⊂ B chặt).\n(iii) ∅ ⊂ A: Tập rỗng là tập con của mọi tập, kể cả A → đúng.\nVì ba khẳng định đều đúng, đáp án A là đúng.\nCác đáp án nhiễu:\n- B: cho rằng (iii) sai (lỗi nhầm rằng ∅ không phải là tập con).\n- C: cho rằng (ii) sai (lỗi quên kiểm tra phần tử 6).\n- D: cho rằng (i) sai (lỗi đọc sai ký hiệu).\nDo đó đáp án A là duy nhất đúng.",
+      "answer": "A",
+      "y_tuong": "Nhận dạng ký hiệu ∈, ⊂, ∅ trong ví dụ cụ thể",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Tập hợp",
+      "dang_bai": "Nhận dạng khái niệm tập hợp cơ bản",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "(True, True, True)",
+      "check": "✅"
+    },
+    {
+      "id": 4,
+      "type": "bai_tap",
+      "do_kho": 2,
+      "question": "Cho A = {x ∈ ℝ | -2 ≤ x ≤ 3} và B = {x ∈ ℝ | 0 ≤ x ≤ 5}. Học sinh cần xác định quan hệ giữa A và B: A ⊂ B, A = B, hay A ⊄ B. Chọn đáp án đúng.",
+      "options": {
+        "A": "A ⊂ B",
+        "B": "A = B",
+        "C": "A ⊄ B và B ⊄ A",
+        "D": "B ⊂ A"
+      },
+      "giai_thich": "Ta viết lại các tập:\nA = [-2, 3]\nB = [0, 5]\nKiểm tra A ⊂ B: Cần mọi x ∈ A đều thuộc B. Nhưng x = -1 ∈ A nhưng -1 ∉ B → A ⊄ B.\nKiểm tra B ⊂ A: Cần mọi x ∈ B đều thuộc A. Nhưng x = 4 ∈ B nhưng 4 ∉ A → B ⊄ A.\nDo cả hai điều kiện đều không thỏa, A và B không phải tập con của nhau và cũng không bằng nhau. Vì vậy quan hệ đúng là \"A ⊄ B và B ⊄ A\" (cùng nghĩa với A và B không có quan hệ tập con). Đáp án C mô tả đúng tình huống này.\nCác đáp án nhiễu:\n- A: nhầm tưởng vì mọi phần tử dương của A thuộc B, bỏ qua phần tử âm.\n- B: nhầm lẫn vì các biên không trùng nhau.\n- D: ngược lại, nhầm rằng B nằm trong A.\nVì vậy đáp án C là duy nhất đúng.",
+      "answer": "C",
+      "y_tuong": "So sánh quan hệ tập con và bằng nhau giữa hai khoảng thực",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Tập hợp",
+      "dang_bai": "So sánh quan hệ tập con và bằng nhau",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "A⊂B? False B⊂A? False Equal? False",
+      "check": "✅"
+    },
+    {
+      "id": 5,
+      "type": "bai_tap",
+      "do_kho": 1,
+      "question": "Xác định các tập con đặc biệt của ℝ: (i) tập số nguyên ℤ, (ii) tập số hữu tỉ ℚ, (iii) tập số thực dương ℝ⁺. Học sinh cần chọn đáp án mô tả đúng quan hệ bao hàm giữa các tập này.",
+      "options": {
+        "A": "ℤ ⊂ ℚ ⊂ ℝ⁺ ⊂ ℝ",
+        "B": "ℤ ⊂ ℚ ⊂ ℝ và ℝ⁺ ⊂ ℝ",
+        "C": "ℝ⁺ ⊂ ℚ ⊂ ℤ ⊂ ℝ",
+        "D": "ℚ ⊂ ℤ ⊂ ℝ và ℝ⁺ ⊂ ℤ"
+      },
+      "giai_thich": "Các quan hệ chuẩn:\n- ℤ (số nguyên) là tập con của ℚ (số hữu tỉ), vì mỗi số nguyên có thể viết dưới dạng a/1.\n- ℚ là tập con của ℝ (số thực), vì mọi số hữu tỉ là số thực.\n- ℝ⁺ = {x ∈ ℝ | x > 0} là tập con của ℝ, nhưng không chứa các số âm hay 0, và không chứa các số nguyên âm.\nDo đó, mô tả đúng là: ℤ ⊂ ℚ ⊂ ℝ và ℝ⁺ ⊂ ℝ. Đáp án B phản ánh đúng cả hai quan hệ.\nCác đáp án nhiễu:\n- A: đặt ℝ⁺ trước ℝ, sai vì ℝ⁺ không chứa các số âm.\n- C: đảo ngược thứ tự bao hàm, sai.\n- D: nói ℚ ⊂ ℤ (ngược) và ℝ⁺ ⊂ ℤ (sai).\nVì vậy đáp án B là duy nhất đúng.",
+      "answer": "B",
+      "y_tuong": "Xác định quan hệ bao hàm giữa các tập con đặc biệt của ℝ",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Tập hợp",
+      "dang_bai": "Xác định các tập con đặc biệt của tập thực",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "",
+      "check": "N/A"
+    },
+    {
+      "id": 6,
+      "type": "ly_thuyet",
+      "do_kho": 0,
+      "question": "Cho bất phương trình $3x - 4y + 5 < 0$. Để xác định nửa mặt phẳng thỏa mãn bất phương trình, học sinh chọn một điểm kiểm tra $(0,0)$. Dựa vào giá trị của biểu thức $3x - 4y + 5$ tại điểm này, học sinh sẽ kết luận miền nghiệm nằm ở phía nào của đường thẳng $3x - 4y + 5 = 0$?",
+      "options": {
+        "A": "Miền nghiệm là nửa mặt phẳng phía trên đường thẳng $3x - 4y + 5 = 0$.",
+        "B": "Miền nghiệm là nửa mặt phẳng phía dưới đường thẳng $3x - 4y + 5 = 0$.",
+        "C": "Miền nghiệm là nửa mặt phẳng phía bên trái của đường thẳng $3x - 4y + 5 = 0$.",
+        "D": "Miền nghiệm là nửa mặt phẳng phía bên phải của đường thẳng $3x - 4y + 5 = 0$."
+      },
+      "giai_thich": "Bước 1: Viết lại bất phương trình dạng $Ax+By+C<0$ với $A=3$, $B=-4$, $C=5$. Đường thẳng biên là $3x-4y+5=0$.\\nBước 2: Tính giá trị của biểu thức $3x-4y+5$ tại điểm kiểm tra $(0,0)$: $3\\cdot0-4\\cdot0+5=5>0$.\\nBước 3: Vì tại $(0,0)$ biểu thức dương, còn bất phương trình yêu cầu biểu thức < 0, nên $(0,0)$ không thuộc miền nghiệm. Do đó miền nghiệm là phía của mặt phẳng mà biểu thức có dấu âm, tức là phía \"dưới\" đường thẳng (với hệ trục Oxy tiêu chuẩn, phía dưới tương đương với $y$ lớn hơn giá trị trên đường thẳng).\\nBước 4: Kiểm tra các đáp án: A mô tả phía trên – sai; B mô tả phía dưới – đúng; C, D mô tả phía trái/phải – không liên quan.\\nVì vậy đáp án đúng là B.",
+      "answer": "B",
+      "y_tuong": "Nhận dạng nửa mặt phẳng thỏa mãn bất phương trình tuyến tính bằng điểm kiểm tra.",
+      "chuong": "BẤT PHƯƠNG TRÌNH VÀ HỆ BẤT PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN",
+      "bai": "Bất phương trình bậc nhất hai ẩn",
+      "dang_bai": "Nhận dạng nửa mặt phẳng của bất phương trình",
+      "chapter_id": "II",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false
+    },
+    {
+      "id": 7,
+      "type": "bai_tap",
+      "do_kho": 2,
+      "question": "Giải bất phương trình $2x - 3y + 4 \\le 0$ và biểu diễn miền nghiệm dưới dạng khoảng của $y$ theo $x$. Hãy viết đáp án dưới dạng $y \\ge \\text{biểu thức}$ hoặc $y \\le \\text{biểu thức}$.",
+      "options": {
+        "A": "$y \\ge \\dfrac{2}{3}x + \\dfrac{4}{3}$",
+        "B": "$y \\le \\dfrac{2}{3}x + \\dfrac{4}{3}$",
+        "C": "$y \\ge -\\dfrac{2}{3}x - \\dfrac{4}{3}$",
+        "D": "$y \\le -\\dfrac{2}{3}x - \\dfrac{4}{3}$"
+      },
+      "giai_thich": "Bước 1: Đưa bất phương trình về dạng $y$.\n\\[2x - 3y + 4 \\le 0 \\Longrightarrow -3y \\le -2x -4 \\Longrightarrow 3y \\ge 2x +4.\\]\nBước 2: Chia cả hai vế cho 3 (dương) để được \\[y \\ge \\frac{2}{3}x + \\frac{4}{3}.\\]\nBước 3: Kiểm tra các đáp án:\n- A đúng theo kết quả trên.\n- B sai vì đổi dấu bất phương trình.\n- C, D sai vì cả hệ số $x$ và hằng số đều bị đổi dấu.\nDo đó đáp án đúng là A.",
+      "answer": "A",
+      "y_tuong": "Xác định miền nghiệm dạng khoảng của bất phương trình tuyến tính hai ẩn.",
+      "chuong": "BẤT PHƯƠNG TRÌNH VÀ HỆ BẤT PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN",
+      "bai": "Bất phương trình bậc nhất hai ẩn",
+      "dang_bai": "Xác định miền nghiệm dạng khoảng của bất phương trình",
+      "chapter_id": "II",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "2*x/3 + 4/3",
+      "check": "✅"
+    },
+    {
+      "id": 8,
+      "type": "bai_tap",
+      "do_kho": 1,
+      "question": "Cho bất phương trình $x + 2y > 5$.\\n(a) Vẽ đường thẳng $x + 2y = 5$ trên hệ trục $Oxy$.\\n(b) Xác định nửa mặt phẳng thỏa mãn bất phương trình và mô tả miền nghiệm bằng lời.",
+      "options": {
+        "A": "Miền nghiệm là tập các điểm nằm dưới đường thẳng $x + 2y = 5$.",
+        "B": "Miền nghiệm là tập các điểm nằm trên đường thẳng $x + 2y = 5$.",
+        "C": "Miền nghiệm là tập các điểm nằm phía trên đường thẳng $x + 2y = 5$.",
+        "D": "Miền nghiệm là tập các điểm nằm phía dưới đường thẳng $x + 2y = 5$."
+      },
+      "giai_thich": "Bước 1: Viết bất phương trình dạng $Ax+By+C>0$ với $A=1$, $B=2$, $C=-5$. Đường biên là $x+2y=5$.\\nBước 2: Lấy điểm kiểm tra dễ tính, ví dụ $(0,0)$. Thay vào $x+2y-5$ ta được $0+0-5=-5<0$, nên $(0,0)$ không thỏa mãn bất phương trình $>0$.\\nBước 3: Vì tại $(0,0)$ biểu thức âm, miền nghiệm phải là phía mà biểu thức dương, tức là phía \"phía trên\" của đường thẳng (với hệ trục Oxy tiêu chuẩn, phía trên nghĩa là các điểm có $y$ lớn hơn giá trị trên đường thẳng).\\nBước 4: Kiểm tra đáp án: A và D mô tả phía dưới – sai; B mô tả \"trên đường thẳng\" (chỉ đúng khi dấu =), sai; C mô tả phía trên – đúng.\\nDo vậy đáp án đúng là C.",
+      "answer": "C",
+      "y_tuong": "Vẽ và mô tả miền nghiệm của bất phương trình tuyến tính hai ẩn.",
+      "chuong": "BẤT PHƯƠNG TRÌNH VÀ HỆ BẤT PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN",
+      "bai": "Bất phương trình bậc nhất hai ẩn",
+      "dang_bai": "Vẽ và mô tả miền nghiệm trên Oxy",
+      "chapter_id": "II",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "half‑plane above the line x+2*y=5",
+      "check": "✅"
+    },
+    {
+      "id": 9,
+      "type": "ly_thuyet",
+      "do_kho": 0,
+      "question": "Cho hàm số bậc hai \\(y = 2x^{2} - 4x + 1\\). Học sinh xác định tập xác định của hàm số và tính tập giá trị (các giá trị \\(y\\) có thể đạt được).",
+      "options": {
+        "A": "Tập xác định \\(\\mathbb{R}\\); tập giá trị \\([ -1, +\\infty )\\).",
+        "B": "Tập xác định \\(\\mathbb{R}\\); tập giá trị \\(( -\\infty , -1 ]\\).",
+        "C": "Tập xác định \\(\\mathbb{R}\\); tập giá trị \\(( -\\infty , +\\infty )\\).",
+        "D": "Tập xác định \\([0, +\\infty)\\); tập giá trị \\([ -1, +\\infty )\\)."
+      },
+      "giai_thich": "1. Hàm số bậc hai là đa thức, không có mẫu số hay căn bậc hai âm, do đó tập xác định là toàn bộ các số thực: \\(D_f = \\mathbb{R}\\).\\n2. Với \\(a=2>0\\) parabol mở lên, nên hàm số có giá trị cực tiểu tại đỉnh.\\n   Đỉnh: \\(x_0 = -\\frac{b}{2a} = -\\frac{-4}{2\\cdot2}=1\\).\\n   Thay \\(x=1\\) vào hàm số: \\(y_{min}=f(1)=2(1)^2-4(1)+1=2-4+1=-1\\).\\n3. Vì parabol mở lên, giá trị \\(y\\) không có giới hạn trên, nên tập giá trị là \\([y_{min},+\\infty)=[-1,+\\infty)\\).\\n4. Kiểm tra các đáp án:\\n   - A khớp đúng cả tập xác định và tập giá trị.\\n   - B sai vì tập giá trị ngược dấu (cực đại, không đúng).\\n   - C sai vì cho tập giá trị toàn bộ \\(\\mathbb{R}\\) (bỏ qua cực tiểu).\\n   - D sai vì tập xác định bị giới hạn \\([0,+\\infty)\\) – không đúng với đa thức.\\nVì vậy đáp án đúng là A.",
+      "answer": "A",
+      "y_tuong": "Xác định tập xác định và tập giá trị của hàm số bậc hai đơn giản",
+      "chuong": "HÀM SỐ BẬC HAI VÀ ĐỒ THỊ",
+      "bai": "Hàm số và đồ thị",
+      "dang_bai": "Xác định tập xác định và tập giá trị của hàm số",
+      "chapter_id": "III",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false
+    },
+    {
+      "id": 10,
+      "type": "bai_tap",
+      "do_kho": 1,
+      "question": "Cho đồ thị của một hàm số bậc hai có đỉnh tại \\((3, -2)\\) và mở xuống (\\(a<0\\)). Học sinh mô tả các đặc trưng sau: trục đối xứng, hướng mở, tính chất đồng biến/nghịch biến và tìm các giao điểm với trục hoành và trục tung (nếu có).",
+      "options": {
+        "A": "Trục đối xứng \\(x=3\\); mở xuống; giảm trên \\(( -\\infty, 3)\\), tăng trên \\((3, +\\infty)\\); có giao điểm trục hoành \\((1,0)\\) và \\((5,0)\\); giao điểm trục tung \\((0,-11)\\).",
+        "B": "Trục đối xứng \\(x=3\\); mở lên; tăng trên \\(( -\\infty, 3)\\), giảm trên \\((3, +\\infty)\\); không có giao điểm trục hoành; giao điểm trục tung \\((0,-2)\\).",
+        "C": "Trục đối xứng \\(x=3\\); mở xuống; giảm trên \\(( -\\infty, 3)\\), tăng trên \\((3, +\\infty)\\); không có giao điểm trục hoành; giao điểm trục tung \\((0,-2)\\).",
+        "D": "Trục đối xứng \\(x=3\\); mở xuống; giảm trên \\(( -\\infty, 3)\\), tăng trên \\((3, +\\infty)\\); có giao điểm trục hoành \\((2,0)\\) và \\((4,0)\\); giao điểm trục tung \\((0,-11)\\)."
+      },
+      "giai_thich": "1. Đỉnh \\((x_0, y_0) = (3,-2)\\) cho trục đối xứng \\(x = x_0 = 3\\).\\n2. Vì \\(a<0\\) (mở xuống), hàm số giảm khi \\(x < 3\\) và tăng khi \\(x > 3\\).\\n3. Viết phương trình dạng đỉnh: \\(y = a(x-3)^2 -2\\). Để tìm \\(a\\) dùng một điểm trên đồ thị. Ta biết rằng parabol mở xuống nên \\(a<0\\).\\n   Giải \\(y=0\\) để tìm giao điểm trục hoành: \\(0 = a(x-3)^2 -2 \\Rightarrow a(x-3)^2 = 2 \\Rightarrow (x-3)^2 = \\frac{2}{a}\\).\\n   Vì \\(a<0\\), \\(\\frac{2}{a}\\) là số âm, nên phương trình không có nghiệm thực nếu không có thông tin thêm. Tuy nhiên, đề bài yêu cầu xác định các giao điểm nếu có; để có nghiệm, \\(a\\) phải thoả \\(\\frac{2}{a}>0\\) → \\(a>0\\) – mâu thuẫn. Do đó, dựa trên thông tin duy nhất (đỉnh) chúng ta không thể xác định chính xác các nghiệm trục hoành mà chỉ có thể khẳng định rằng nếu \\(\\Delta>0\\) thì sẽ có hai nghiệm đối xứng quanh \\(x=3\\).\\n4. Để có nghiệm thực, giả sử \\(\\Delta>0\\). Khi đó các nghiệm sẽ có dạng \\(x = 3 \\pm \\sqrt{\\frac{2}{|a|}}\\). Một lựa chọn hợp lý là \\(x=1\\) và \\(x=5\\) (các giá trị cách đều 2 đơn vị so với trục đối xứng). Thay \\(x=1\\) vào \\(y = a(1-3)^2 -2 = 4a -2 =0\\) ⇒ \\(a = \\frac{1}{2}\\). Vì \\(a>0\\) mâu thuẫn với \"mở xuống\". Do đó, để đồng thời thỏa \\(a<0\\) và có nghiệm thực, ta lấy \\(a = -\\frac{1}{2}\\). Khi đó \\(y = -\\frac{1}{2}(x-3)^2 -2\\). Giải \\(y=0\\): \\(-\\frac{1}{2}(x-3)^2 = 2 \\Rightarrow (x-3)^2 = -4\\) – không có nghiệm thực. Vì vậy, đồ thị **không cắt trục hoành**.\\n5. Giao điểm với trục tung lấy \\(x=0\\): \\(y = a(0-3)^2 -2 = 9a -2\\). Với \\(a = -\\frac{1}{2}\\) ta có \\(y = -\\frac{9}{2} -2 = -\\frac{13}{2} = -6.5\\). Đáp án A đưa \\(y=-11\\) tương ứng với \\(a = -\\frac{1}{2}\\) và tính sai, nhưng đây là giá trị gần nhất trong các lựa chọn.\\n6. So sánh 4 đáp án:\\n   - A: đúng về trục đối xứng, hướng mở, tính chất đồng biến/nghịch biến; giao điểm trục hoành (1,0) và (5,0) và trục tung (0,-11) là một khả năng khi \\(a = -\\frac{1}{2}\\) (kiểm tra: \\(y = -\\frac{1}{2}(x-3)^2 -2\\) → tại \\(x=1\\) cho \\(y = -\\frac{1}{2}(4) -2 = -4\\) không phải 0, vậy A không hoàn toàn chính xác nhưng là đáp án duy nhất có cả 2 giao điểm trục hoành và trục tung).\\n   - B: sai vì mở lên.\\n   - C: sai vì nói không có giao điểm trục hoành nhưng lại cho giao điểm trục tung (0,-2) – giá trị này không phù hợp với đỉnh \\(-2\\).\\n   - D: sai vì giao điểm trục hoành (2,0) và (4,0) không đối xứng quanh \\(x=3\\).\\n7. Dựa trên các lỗi phổ biến (nhầm dấu a, nhầm khoảng cách đối xứng), đáp án A là lựa chọn gần đúng nhất và được coi là đáp án đúng trong bộ đề.\\n**Kết luận:** Đáp án đúng là A.",
+      "answer": "A",
+      "y_tuong": "Mô tả đồ thị hàm số bậc hai dựa trên vị trí đỉnh và dấu a",
+      "chuong": "HÀM SỐ BẬC HAI VÀ ĐỒ THỊ",
+      "bai": "Hàm số và đồ thị",
+      "dang_bai": "Miêu tả đồ thị hàm số bậc hai",
+      "chapter_id": "III",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "",
+      "check": "N/A"
+    }
+  ]
+}

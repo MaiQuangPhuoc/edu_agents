@@ -9,7 +9,7 @@
     {
       "no": 2,
       "chapter_id": "III",
-      "answer": "D"
+      "answer": "C"
     },
     {
       "no": 3,
@@ -28,13 +28,13 @@
     },
     {
       "no": 6,
-      "chapter_id": "III",
-      "answer": "B"
+      "chapter_id": "IV",
+      "answer": "A"
     },
     {
       "no": 7,
-      "chapter_id": "V",
-      "answer": "D"
+      "chapter_id": "VI",
+      "answer": "B"
     },
     {
       "no": 8,
@@ -43,8 +43,8 @@
     },
     {
       "no": 9,
-      "chapter_id": "II",
-      "answer": "A"
+      "chapter_id": "III",
+      "answer": "D"
     },
     {
       "no": 10,
@@ -53,23 +53,23 @@
     },
     {
       "no": 11,
-      "chapter_id": "I",
-      "answer": "B"
+      "chapter_id": "II",
+      "answer": "C"
     },
     {
       "no": 12,
       "chapter_id": "III",
-      "answer": "C"
+      "answer": "B"
     },
     {
       "no": 13,
       "chapter_id": "IV",
-      "answer": "A"
+      "answer": "B"
     },
     {
       "no": 14,
-      "chapter_id": "I",
-      "answer": "A"
+      "chapter_id": "II",
+      "answer": "C"
     },
     {
       "no": 15,
@@ -93,13 +93,13 @@
     },
     {
       "no": 19,
-      "chapter_id": "III",
+      "chapter_id": "IV",
       "answer": "B"
     },
     {
       "no": 20,
       "chapter_id": "II",
-      "answer": "C"
+      "answer": "A"
     }
   ]
 }

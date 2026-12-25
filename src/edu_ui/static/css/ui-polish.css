@@ -76,15 +76,6 @@ body {
   background: var(--app-panel);
 }
 
-.brand-symbol {
-  background: linear-gradient(145deg, #14765e, #36a17b);
-  box-shadow: 0 7px 16px rgb(23 131 101 / 17%);
-}
-
-.brand-symbol span {
-  color: #ffd2e1;
-}
-
 .app-shell > .sidebar .sidebar-menu .navigation a {
   min-height: 42px;
   border: 1px solid transparent;

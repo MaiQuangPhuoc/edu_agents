@@ -25,10 +25,30 @@ window.EduFlow = (() => {
     return body
       .replace(/\\\\([A-Za-z]+)/g, '\\$1')
       .replace(/;[ \t]*,[ \t]*/g, '; ')
+      .replace(/[,;]\s*[,;]/g, ', ')
+      .replace(/[∀∃∈∉≤≥≠≈±×÷·Δπ]/g, symbol => ({
+        '∀': '\\forall ', '∃': '\\exists ', '∈': '\\in ', '∉': '\\notin ',
+        '≤': '\\le ', '≥': '\\ge ', '≠': '\\ne ', '≈': '\\approx ',
+        '±': '\\pm ', '×': '\\times ', '÷': '\\div ', '·': '\\cdot ',
+        'Δ': '\\Delta ', 'π': '\\pi '
+      })[symbol])
       .replace(/(?<!\\)%/g, '\\%')
       .replace(/([0-9A-Za-z)}])\s*\/\/\s*([0-9A-Za-z({])/g, '$1 \\div $2')
       .replace(/(?<!\*)\*(?!\*)/g, '\\cdot ');
   }
+  function isBareMathLine(line) {
+    if (!line || /`/.test(line)) return false;
+    if (/[^\x00-\x7F∀∃∈∉≤≥≠≈±×÷·Δπ√∑∏∫∞−→↔]/u.test(line)) return false;
+    const commands = line.match(/\\[A-Za-z]+/g) || [];
+    const functions = new Set(['sin', 'cos', 'tan', 'cot', 'sec', 'csc', 'ln', 'log', 'lim', 'max', 'min']);
+    const words = line.replace(/\\[A-Za-z]+/g, '').match(/[A-Za-z]+/g) || [];
+    const hasMathSignal = commands.some(command =>
+      /\\(?:frac|dfrac|tfrac|sqrt|mathbb|mathcal|mathrm|text|cdot|times|div|pi|alpha|beta|gamma|Delta|theta|sum|prod|int|in|notin|forall|exists|le|ge|neq|ne|approx|pm|to|left|right|begin|end|sin|cos|tan|ln|log|lim)\b/.test(command)
+    ) || /[∀∃∈∉≤≥≠≈±×÷·Δπ=<>^_+\-]/u.test(line);
+    return hasMathSignal && words.every(word => word.length === 1 || functions.has(word.toLowerCase()));
+  }
+  const bareMathToken = String.raw`\\[A-Za-z]+(?:\{[^{}\n]*\})?|(?:sin|cos|tan|cot|sec|csc|ln|log|lim|max|min)(?!\p{L})|[A-Za-z](?!\p{L})|\d+(?:\.\d+)?|[∀∃∈∉≤≥≠≈±×÷·Δπ√∑∏∫∞−→↔]|[{}()[\]_^=+*/<>.,;:|%-]`;
+  const bareMathPattern = new RegExp(String.raw`(?<![\p{L}\d])((?:${bareMathToken})(?:[ \t]*(?:${bareMathToken}))+)`, 'gu');
   function rich(tag, cls, value) {
     const node = element(tag, `${cls || ''} rich-text`.trim());
     const text = normalizeText(value);
@@ -52,6 +72,17 @@ window.EduFlow = (() => {
     });
     protectedText = protectedText.replace(/(^|[^\w\\])([A-Za-z]?)\\left\([^\n]*?\\right\)/g,
       (match, prefix) => `${prefix}${stashMath(match.slice(prefix.length))}`);
+    let inCodeFence = false;
+    protectedText = protectedText.split('\n').map(line => {
+      if (/^\s*```/.test(line)) {inCodeFence = !inCodeFence; return line;}
+      if (inCodeFence || /^\s*(?:\||#{1,6}\s)/.test(line)) return line;
+      const match = line.match(/^([ \t]*(?:(?:[-*+]|\d+[.)])\s+)?)(.+)$/);
+      if (match && isBareMathLine(match[2].trim())) return `${match[1]}${stashMath(match[2].trim(), true)}`;
+      if (/`/.test(line)) return line;
+      return line.replace(bareMathPattern, candidate =>
+        isBareMathLine(candidate.trim()) ? stashMath(candidate.trim()) : candidate
+      );
+    }).join('\n');
     node.innerHTML = DOMPurify.sanitize(marked.parse(protectedText, {gfm: true, breaks: true}), {
       USE_PROFILES: {html: true},
       FORBID_TAGS: ['img', 'style', 'input', 'button', 'iframe', 'form'],

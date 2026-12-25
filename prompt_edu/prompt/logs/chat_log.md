@@ -610,3 +610,33 @@ Hệ thống: Xác suất là một khái niệm đo mức độ chắc chắn c
 
 ---
 
+Người dùng: vì sao mệnh đề lại khong thể vừa đúng vừa sai (09:44:45 25/12/2026)
+
+Hệ thống: Mệnh đề trong toán học là một khẳng định mà chỉ có thể có một trong hai trạng thái: đúng hoặc sai. Khi một mệnh đề đúng, nó luôn đúng; khi sai, nó luôn sai. Vì vậy, không thể có một mệnh đề nào vừa đúng vừa sai cùng một lúc, vì điều này sẽ vi phạm định nghĩa cơ bản của mệnh đề. Các ký hiệu thường dùng là các chữ cái in hoa như P, Q, R để biểu thị các mệnh đề. (09:45:12 25/12/2026) - Chênh lệch: 26s
+
+---
+
+Người dùng: ví dụ mệnh đề đúng và mệnh đề sai (09:46:56 25/12/2026)
+
+Hệ thống: Một mệnh đề là một câu khẳng định luôn đúng hoặc luôn sai. Ví dụ, nếu lấy x = \(\frac12\) thì câu "2·\frac12 = 1" là một mệnh đề đúng, trong khi câu "2·1 = 1" (với x = 1) lại là một mệnh đề sai. Cũng có thể dùng các mệnh đề có chứa dấu lượng. Ví dụ, mệnh đề "∀x∈\mathbb{R},\;x^2+2x+2>0" là đúng vì với mọi số thực x, biểu thức luôn dương; còn mệnh đề "∃x∈\mathbb{R},\;x^2+3x+4=0" là sai vì phương trình không có nghiệm thực. Như vậy, một mệnh đề đúng luôn cho kết quả đúng cho mọi giá trị thỏa mãn, còn mệnh đề sai không thỏa mãn điều kiện nào. (09:47:15 25/12/2026) - Chênh lệch: 18s
+
+---
+
+Người dùng: toán 10 có các chương học nào , và mỗi chương bao nhiêu bài (09:58:57 25/12/2026)
+
+Hệ thống: Theo thông tin từ internet, sách Toán lớp 10 (tập 1 – Chân trời sáng tạo) gồm 6 phần chính: 
+
+**PHẦN I – ĐẠI SỐ**
+- Chương I: Mệnh đề & Tập hợp – 3 bài (Bài 1: Mệnh đề, Bài 2: Tập hợp, Bài 3: Các phép toán trên tập hợp)
+- Chương II: Bất phương trình & Hệ bất phương trình bậc nhất hai ẩn – 2 bài (Bài 1: Bất phương trình bậc nhất hai ẩn, Bài 2: Hệ bất phương trình bậc nhất hai ẩn)
+- Chương III: Hàm số bậc hai & Đồ thị – 2 bài (Bài 1: Hàm số và đồ thị, Bài 2: Hàm số bậc hai)
+- Chương IV: Hệ thức lượng trong tam giác – 3 bài (Bài 1: Giá trị lượng giác, Bài 2: Định lí côsin và sin, Bài 3: Giải tam giác và ứng dụng)
+- Chương V: Vectơ – 4 bài (Bài 1: Khái niệm vectơ, Bài 2: Tổng và hiệu, Bài 3: Tích của một số với vectơ, Bài 4: Tích vô hướng)
+
+**PHẦN II – THỐNG KÊ & XÁC SUẤT**
+- Chương VI: Thống kê – 4 bài (Bài 1: Số gần đúng và sai số, Bài 2: Mô tả và biểu diễn dữ liệu, Bài 3: Các số đặc trưng đo xu thế trung tâm, Bài 4: Các số đặc trưng đo mức độ phân tán)
+
+Như vậy, mỗi chương có số lượng bài như trên, tổng cộng 18 bài trong sách Toán lớp 10 (tập 1). (10:00:12 25/12/2026) - Chênh lệch: 1p15s
+
+---
+
