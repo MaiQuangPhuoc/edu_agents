@@ -6,7 +6,7 @@ class Engine:
     def __init__(self):
         self.graphs = {}
         self.lock = asyncio.Lock()
-        self.llm = self.retriever = None
+        self.llm = self.llm_deep = self.retriever = None
         self.warm_status = "idle"
 
     async def warmup(self):
@@ -25,17 +25,23 @@ class Engine:
     def _build(self, mode):
         from src.configs import env_config
         from src.clients.llm import LLMClient
-        if self.llm is None:
+        if self.llm is None or self.llm_deep is None or self.retriever is None:
             from src.clients.embedding import embeddings_qa
             from src.modules.rag.process_toan_10.retrievers2 import VectorStoreRetriever
             llm = LLMClient(model=env_config.model, api_provider=env_config.api_provider)
+            llm_deep = LLMClient(model=env_config.model_edu_exam, api_provider="openrouter")
+
             retriever = VectorStoreRetriever(
                 url=env_config.qdrant_url, api_key=env_config.qdrant_api_key,
                 embeddings=embeddings_qa, collection_name="doc_final", tools_collection_name="tools", top_k=10)
-            self.llm, self.retriever = llm, retriever
+            self.llm, self.llm_deep, self.retriever = llm, llm_deep, retriever
         if mode == "qa":
             from src.edu_qa.graph import build_graph
-            graph = build_graph(llm_client=self.llm, retriever=self.retriever)
+            graph = build_graph(
+                retriever=self.retriever,
+                llm_client=self.llm,
+                llm_client_deep=self.llm_deep,
+            )
         elif mode == "exam":
             from src.edu_exam.graph_exam_v2 import create_graph
             graph = create_graph(self.llm, self.retriever)

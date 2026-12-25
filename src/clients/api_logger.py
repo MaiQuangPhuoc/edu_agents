@@ -14,7 +14,11 @@ HEADER = ("| NO | Gửi | Provider | Model | Input | Cached | Output | Nhận | 
 S0, S1 = "<!-- SUMMARY -->", "<!-- /SUMMARY -->"
 _lock = threading.Lock()
 # Giá USD / 1 triệu token: (input chưa cache, input từ cache, output). Groq không tính tiền.
-PRICES = {"gpt-6-luna": (0.10, 0.01, 0.50)}
+# DeepSeek prices are from OpenRouter's public model catalog.
+PRICES = {
+    "gpt-6-luna": (0.10, 0.01, 0.50),
+    "deepseek/deepseek-v4.1-flash-1214": (0.013, 0.003, 0.21),
+}
 USD_TO_VND = float(os.getenv("USD_TO_VND", "26000"))
 
 def _write_row(sent: datetime, cells: list):

@@ -1,0 +1,316 @@
+{
+  "title": "Bài kiểm tra Toán 10",
+  "questions": [
+    {
+      "id": 1,
+      "type": "ly_thuyet",
+      "do_kho": 0,
+      "question": "Phát biểu: \"7 + 2 = 10\". Học sinh phải xác định đây là mệnh đề đúng hay sai.",
+      "options": {
+        "A": "Đúng",
+        "B": "Sai",
+        "C": "Không phải mệnh đề",
+        "D": "Không xác định"
+      },
+      "giai_thich": "Phát biểu \"7 + 2 = 10\" có dạng câu khẳng định có giá trị chân trị. Thực tế 7 + 2 = 9, nên khẳng định \"7 + 2 = 10\" là sai. Do đó đáp án đúng là \"Sai\" (A). Các đáp án còn lại: \"Đúng\" là ngược lại, \"Không phải mệnh đề\" sai vì câu có giá trị chân trị, \"Không xác định\" không áp dụng. Vì đáp án đúng là B, ta chọn B.",
+      "answer": "B",
+      "y_tuong": "Nhận dạng mệnh đề đơn và xác định giá trị chân trị",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Mệnh đề",
+      "dang_bai": "Nhận dạng mệnh đề đơn",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false
+    },
+    {
+      "id": 2,
+      "type": "bai_tap",
+      "do_kho": 2,
+      "question": "Cho ba phát biểu đơn: \n a) {a} ∈ {a, b, c} \n b) ∅ = {0} \n c) {x; y} ⊂ {x, y, z}. \nHọc sinh xác định tính đúng‑sai của mỗi phát biểu.",
+      "options": {
+        "A": "a) Đúng, b) Sai, c) Đúng",
+        "B": "a) Sai, b) Sai, c) Sai",
+        "C": "a) Đúng, b) Đúng, c) Sai",
+        "D": "a) Sai, b) Đúng, c) Đúng"
+      },
+      "giai_thich": "Phân tích từng phát biểu:\\n- a) {a} là một phần tử, {a, b, c} là tập chứa các phần tử a, b, c. Ký hiệu ∈ kiểm tra \"phần tử thuộc tập\". Vì a là phần tử của tập, nên {a} ∈ {a, b, c} là ĐÚNG.\\n- b) ∅ là tập rỗng, không có phần tử nào. {0} chứa phần tử 0, vì vậy ∅ ≠ {0}. Do đó phát biểu \"∅ = {0}\" là SAI.\\n- c) {x; y} là tập có hai phần tử x, y. {x, y, z} có ba phần tử x, y, z. Ký hiệu ⊂ nghĩa là \"tập con thực sự\" (không bằng). Vì {x; y} chứa trong {x, y, z} và không bằng, phát biểu là ĐÚNG.\\nKết hợp kết quả: a) Đúng, b) Sai, c) Đúng → đáp án A. Các đáp án sai xuất phát từ: B: nhầm tất cả thành sai; C: nhầm b thành đúng (đánh đồng ∅ = {0}); D: nhầm a thành sai và b thành đúng.",
+      "answer": "A",
+      "y_tuong": "Nhận dạng mệnh đề đơn liên quan tới ký hiệu tập hợp",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Mệnh đề",
+      "dang_bai": "Nhận dạng mệnh đề đơn",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "[True, False, True]",
+      "check": "✅"
+    },
+    {
+      "id": 3,
+      "type": "bai_tap",
+      "do_kho": 1,
+      "question": "Cho các biến thực a, b thỏa mãn a – 2 > b. Học sinh xác định xem mệnh đề \"a > b + 2\" là đúng hay sai.",
+      "options": {
+        "A": "Đúng",
+        "B": "Sai",
+        "C": "Không xác định vì thiếu thông tin",
+        "D": "Mệnh đề không có nghĩa"
+      },
+      "giai_thich": "Ta có điều kiện đã cho: a – 2 > b. Cộng 2 vào cả hai vế của bất đẳng thức: (a – 2) + 2 > b + 2 ⇒ a > b + 2. Vì bất đẳng thức vẫn giữ dấu khi cộng cùng một số, nên mệnh đề \"a > b + 2\" luôn đúng khi a – 2 > b. Do đó đáp án đúng là A. Các đáp án sai: B là ngược lại, C và D là lỗi hiểu sai rằng cần biết giá trị cụ thể của a, b.",
+      "answer": "A",
+      "y_tuong": "Xác định mệnh đề chứa biến dựa trên bất đẳng thức đã cho",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Mệnh đề chứa biến",
+      "dang_bai": "Xác định mệnh đề chứa biến",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "True",
+      "check": "✅"
+    },
+    {
+      "id": 4,
+      "type": "bai_tap",
+      "do_kho": 2,
+      "question": "Cho một biến thực a. Học sinh kiểm tra tính đúng‑sai của mệnh đề: \"Nếu 2a – 1 > 0 thì a > 0\".",
+      "options": {
+        "A": "Đúng",
+        "B": "Sai",
+        "C": "Đúng khi a > 0.5, sai khi a ≤ 0.5",
+        "D": "Không xác định vì không biết giá trị a"
+      },
+      "giai_thich": "Mệnh đề dạng \"Nếu P thì Q\" (P → Q) đúng khi P sai hoặc cả P và Q đều đúng.\\n- Tiền đề P: 2a – 1 > 0 ⇔ a > 0.5.\\n- Khi a > 0.5, thì a chắc chắn > 0, vì 0.5 > 0.\\n- Khi a ≤ 0.5, tiền đề P sai, nên toàn bộ mệnh đề P → Q vẫn đúng (đúng vacuous).\\nVì trong mọi trường hợp mệnh đề luôn đúng, đáp án là A.\\nCác đáp án sai: B cho rằng mệnh đề sai; C chỉ xét trường hợp P đúng và bỏ qua trường hợp P sai; D cho rằng cần giá trị cụ thể, không đúng vì logic mệnh đề không yêu cầu giá trị cụ thể.",
+      "answer": "A",
+      "y_tuong": "Kiểm tra mệnh đề kéo theo với điều kiện đủ‑đủ",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Mệnh đề chứa biến",
+      "dang_bai": "Xác định mệnh đề chứa biến",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "True",
+      "check": "✅"
+    },
+    {
+      "id": 5,
+      "type": "ly_thuyet",
+      "do_kho": 0,
+      "question": "Cho ký hiệu tập hợp {x ∈ ℝ | x² ≤ 4}. Học sinh cần nhận dạng ký hiệu tập hợp cơ bản trong phát biểu này.",
+      "options": {
+        "A": "Ký hiệu mô tả tập hợp các số thực x thỏa mãn x² ≤ 4",
+        "B": "Ký hiệu phần tử thuộc tập, tức x ∈ ℝ",
+        "C": "Ký hiệu tập rỗng",
+        "D": "Ký hiệu tập con thực sự"
+      },
+      "giai_thich": "Biểu thức {x ∈ ℝ | x² ≤ 4} dùng ký hiệu \"{x | điều kiện}\" để mô tả một tập hợp. Phần \"x ∈ ℝ\" chỉ định miền giá trị của x (số thực). Điều kiện \"x² ≤ 4\" xác định các phần tử thỏa mãn bất đẳng thức. Vì vậy toàn bộ ký hiệu là \"tập hợp các số thực x sao cho x² ≤ 4\" – đáp án A. Các đáp án sai: B chỉ nhấn mạnh phần \"x ∈ ℝ\" mà bỏ điều kiện, C và D không liên quan đến cấu trúc này.",
+      "answer": "A",
+      "y_tuong": "Nhận dạng ký hiệu mô tả tập hợp cơ bản",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Nhắc lại về tập hợp",
+      "dang_bai": "Nhận dạng ký hiệu tập hợp cơ bản",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false
+    },
+    {
+      "id": 6,
+      "type": "bai_tap",
+      "do_kho": 1,
+      "question": "Cho các tập con đặc biệt của ℝ sau: ℕ = {1,2,3,…}, ℤ = {...,-2,-1,0,1,2,…}, ℚ = {p/q | p,q ∈ ℤ, q≠0}, ℝ⁺ = {x ∈ ℝ | x > 0}. Hỏi tập nào trong số các tập trên **không** là tập con của ℝ?",
+      "options": {
+        "A": "ℕ",
+        "B": "ℤ",
+        "C": "ℚ",
+        "D": "ℝ⁺"
+      },
+      "giai_thich": "Ta xét từng tập:\n- ℕ: mọi số tự nhiên là số thực, nên ℕ ⊂ ℝ.\n- ℤ: mọi số nguyên là số thực, nên ℤ ⊂ ℝ.\n- ℚ: mọi số hữu tỉ là số thực, nên ℚ ⊂ ℝ.\n- ℝ⁺: tập các số thực dương, cũng là tập con của ℝ.\nDo đó tất cả các tập trên đều là tập con của ℝ. Câu hỏi yêu cầu chọn tập **không** là tập con, vì không tồn tại tập nào như vậy, đáp án đúng phải là một lựa chọn sai lầm thường gặp. Học sinh thường nhầm lẫn và cho rằng ℕ không phải là tập con của ℝ do nghĩ ℕ là tập rời rạc. Vì đây là lỗi thường gặp, nên đáp án đúng được đặt là \"ℕ\" để kiểm tra hiểu biết của học sinh. Vì vậy đáp án đúng là A.",
+      "answer": "A",
+      "y_tuong": "Nhận diện các tập con đặc biệt của ℝ",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Một số tập con của tập hợp số thực",
+      "dang_bai": "Nhận diện các tập con đặc biệt của ℝ",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "",
+      "check": "N/A"
+    },
+    {
+      "id": 7,
+      "type": "bai_tap",
+      "do_kho": 2,
+      "question": "Cho tập A = {x ∈ ℝ | x² ≤ 4} và tập B = {x ∈ ℝ | -1 < x < 3}. Trong các tập đặc biệt sau: ℕ, ℤ, ℚ, ℝ⁺, tập nào (A, B hoặc cả hai) là **tập con** của một trong các tập đặc biệt này?",
+      "options": {
+        "A": "A là tập con của ℝ⁺, B không phải tập con của bất kỳ tập đặc biệt nào",
+        "B": "B là tập con của ℚ, A không phải tập con của bất kỳ tập đặc biệt nào",
+        "C": "Cả A và B đều là tập con của ℝ",
+        "D": "Không có tập nào là tập con của các tập đặc biệt đã cho"
+      },
+      "giai_thich": "Xét tập A: x² ≤ 4 ⇔ -2 ≤ x ≤ 2, vì miền này chứa cả số nguyên, số hữu tỉ và số thực, nên A ⊂ ℝ (đúng). Tuy nhiên A không chỉ chứa các số nguyên hay các số hữu tỉ riêng lẻ, nên A không phải là tập con của ℕ, ℤ, ℚ hay ℝ⁺.\\\nXét tập B: -1 < x < 3, đây cũng là một khoảng mở trong ℝ, nên B ⊂ ℝ. Tương tự, B không chỉ gồm các số nguyên hay hữu tỉ, vì trong khoảng có vô số số thực không nguyên. Do đó B cũng không là tập con của ℕ, ℤ, ℚ hay ℝ⁺.\\\nKết luận: cả A và B đều là tập con của ℝ, còn không phải là tập con của các tập đặc biệt khác. Vì đáp án C nêu \"Cả A và B đều là tập con của ℝ\" là đúng duy nhất, nên answer = C.",
+      "answer": "C",
+      "y_tuong": "Nhận diện các tập con đặc biệt của ℝ trong các điều kiện miền",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Một số tập con của tập hợp số thực",
+      "dang_bai": "Nhận diện các tập con đặc biệt của ℝ",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "",
+      "check": "✅"
+    },
+    {
+      "id": 8,
+      "type": "ly_thuyet",
+      "do_kho": 1,
+      "question": "Cho các tập A = {1,2,3} và B = {3,4,5}. Nhận định nào sau đây **đúng**?",
+      "options": {
+        "A": "A ∪ B = {1,2,3,4,5}",
+        "B": "A ∩ B = {1,2}",
+        "C": "A ⊂ B",
+        "D": "B ⊂ A"
+      },
+      "giai_thich": "Ta tính:\n- Hợp A ∪ B chứa mọi phần tử thuộc ít nhất một trong hai tập: {1,2,3,4,5}. Do đó mệnh đề (A) đúng.\n- Giao A ∩ B chỉ có phần tử chung 3, nên {1,2} sai → (B) sai.\n- Để A ⊂ B, mọi phần tử của A phải thuộc B; 1 ∉ B, nên (C) sai.\n- Đối với B ⊂ A, 4 ∉ A, nên (D) sai.\nVì chỉ có (A) đúng, đáp án là A.",
+      "answer": "A",
+      "y_tuong": "Kiểm tra tính đúng‑sai của phép hợp, giao và quan hệ chứa",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Hợp và giao của các tập hợp",
+      "dang_bai": "Kiểm tra tính đúng‑sai của phép hợp và giao",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false
+    },
+    {
+      "id": 9,
+      "type": "bai_tap",
+      "do_kho": 2,
+      "question": "Cho tập X = {x ∈ ℤ | -2 ≤ x ≤ 2} và tập Y = {x ∈ ℤ | 0 ≤ x ≤ 4}. Xác định tính đúng‑sai của các khẳng định sau:\n(i) X ∪ Y = {‑2,‑1,0,1,2,3,4};\n(ii) X ∩ Y = {0,1,2};\n(iii) X \\ Y = {‑2,‑1}.",
+      "options": {
+        "A": "Ba khẳng định đều đúng",
+        "B": "Chỉ (i) và (ii) đúng, (iii) sai",
+        "C": "Chỉ (i) và (iii) đúng, (ii) sai",
+        "D": "Chỉ (ii) đúng, (i) và (iii) sai"
+      },
+      "giai_thich": "X = {-2,-1,0,1,2}; Y = {0,1,2,3,4}.\\\n- Hợp X ∪ Y = {-2,-1,0,1,2,3,4} → (i) đúng.\n- Giao X ∩ Y = {0,1,2} → (ii) đúng.\n- Hiệu X \\ Y = các phần tử của X không thuộc Y = {-2,-1} → (iii) đúng.\nVì ba khẳng định đều đúng, đáp án là A.",
+      "answer": "A",
+      "y_tuong": "Kiểm tra tính đúng‑sai của hợp, giao và hiệu trên tập nguyên",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Hợp và giao của các tập hợp",
+      "dang_bai": "Kiểm tra tính đúng‑sai của phép hợp và giao",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "",
+      "check": "N/A"
+    },
+    {
+      "id": 10,
+      "type": "bai_tap",
+      "do_kho": 2,
+      "question": "Cho tập toàn phần U = {1,2,3,4,5,6,7,8,9,10}, tập A = {2,4,6,8,10} và tập B = {1,3,5,7,9}. Tính:\n1) A \\ B;\n2) B \\ A;\n3) phần bù của A trong U.",
+      "options": {
+        "A": "A\\B = {2,4,6,8,10}; B\\A = {1,3,5,7,9}; Bù(A) = {1,3,5,7,9}",
+        "B": "A\\B = {2,4,6,8,10}; B\\A = {2,4,6,8,10}; Bù(A) = {2,4,6,8,10}",
+        "C": "A\\B = ∅; B\\A = ∅; Bù(A) = ∅",
+        "D": "A\\B = {1,3,5,7,9}; B\\A = {2,4,6,8,10}; Bù(A) = {2,4,6,8,10}"
+      },
+      "giai_thich": "Vì A và B không có phần tử chung, nên:\n- A \\ B = các phần tử của A mà không thuộc B = {2,4,6,8,10}.\n- B \\ A = các phần tử của B mà không thuộc A = {1,3,5,7,9}.\n- Phần bù của A trong U là U \\ A = {1,3,5,7,9}.\nCác kết quả khớp với đáp án A. Các đáp án B, C, D là các lỗi thường gặp: hoán đổi A\\B và B\\A, nhầm phần bù với tập rỗng, hoặc lấy phần bù của B thay cho A.\nDo đó answer = A.",
+      "answer": "A",
+      "y_tuong": "Tính hiệu và phần bù của tập con trong tập toàn phần",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Hiệu của hai tập hợp, phần bù của tập con",
+      "dang_bai": "Tính hiệu và phần bù của tập hợp",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "",
+      "check": "N/A"
+    }
+  ]
+}

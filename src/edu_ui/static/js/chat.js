@@ -794,6 +794,7 @@
   restoreConversationFromUrl();
   const requestedMode = new URLSearchParams(location.search).get('mode');
   if (!activeConversationId && ['qa', 'exam', 'planning'].includes(requestedMode)) chooseMode(requestedMode);
+  input.focus();
   async function readiness() {
     try {
       const data = await F.api('/api/ui/workflows/readiness');

@@ -112,7 +112,7 @@ def outline_node(state: PlanState, retriever, llm_client: LLMClient) -> dict:
             "time_facts": time_facts,
             "issues": "\n".join(f"- {i}" for i in issues) or "(không có)"})
         try:
-            plan = llm_client.invoke_structured(OutlinePlan, messages, max_tokens=6000)
+            plan = llm_client.invoke_structured(OutlinePlan, messages, max_tokens=60000)
         except Exception as e:
             print(f"[lp_outline] lỗi: {e}")
             plan = None

@@ -32,6 +32,7 @@ async def run():
     print("Gõ 'q' để thoát\n")
 
     llm_client = LLMClient(model=env_config.model, api_provider=env_config.api_provider)
+    llm_client_deep = LLMClient(model=env_config.model_edu_exam, api_provider="openrouter")
 
     retriever = VectorStoreRetriever(
         url=env_config.qdrant_url,
@@ -44,7 +45,7 @@ async def run():
         colbert_model="colbert-ir/colbertv2.0",
     )
 
-    graph = build_graph(retriever, llm_client)
+    graph = build_graph(retriever, llm_client, llm_client_deep)
 
     # state được giữ nguyên xuyên suốt phiên chat, chat_history tự ghi bên trong graph
     state = QAState(user_query="")

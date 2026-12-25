@@ -24,16 +24,223 @@
 }
 
 .study-page .page-content {
-  width: min(100%, 1380px);
+  width: min(100%, 1540px);
   margin-inline: auto;
 }
 
 .study-page .study-shell {
   width: 100%;
-  max-width: 1160px;
+  max-width: 1440px;
   margin-inline: auto;
   padding: 4px 0 48px;
   color: var(--app-text);
+}
+
+.study-page .study-exam-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  align-items: start;
+  gap: 20px;
+}
+
+.study-page .study-exam-questions {
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+}
+
+.study-page .study-exam-questions .study-card {
+  scroll-margin-top: 24px;
+  margin: 0;
+  border: 1px solid color-mix(in srgb, #6268dc 19%, var(--app-line));
+  border-radius: 20px;
+  background: linear-gradient(145deg, color-mix(in srgb, #eef0ff 38%, var(--app-panel)), var(--app-panel) 42%);
+  box-shadow: 0 9px 26px rgb(49 55 130 / 7%);
+  padding: clamp(18px, 2.4vw, 28px);
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.study-page .study-exam-questions .study-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, #6268dc 42%, var(--app-line));
+  box-shadow: 0 14px 30px rgb(49 55 130 / 10%);
+}
+
+.study-page .study-exam-questions .study-card h3 {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  margin: 0 0 14px;
+  border-radius: 9px;
+  background: color-mix(in srgb, #6268dc 10%, var(--app-panel));
+  color: #565bc1;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.study-page .study-exam-questions .study-card > .rich-text {
+  margin-bottom: 20px;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.study-page .study-exam-layout .study-answers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.study-page .study-exam-layout .study-option {
+  min-width: 0;
+  min-height: 58px;
+  align-items: flex-start;
+  border: 1px solid var(--app-line);
+  border-radius: 13px;
+  background: var(--app-panel);
+  padding: 13px 14px;
+  line-height: 1.75;
+  transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.study-page .study-exam-layout .study-option:hover {
+  border-color: #8589e6;
+  background: color-mix(in srgb, #eef0ff 55%, var(--app-panel));
+}
+
+.study-page .study-exam-layout .study-option:has(input:checked) {
+  border-color: #6268dc;
+  background: color-mix(in srgb, #eef0ff 72%, var(--app-panel));
+  box-shadow: inset 0 0 0 1px #6268dc;
+}
+
+.study-page .study-exam-aside {
+  position: sticky;
+  top: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.study-page .study-exam-nav-card {
+  border: 1px solid color-mix(in srgb, #6268dc 23%, var(--app-line));
+  border-radius: 19px;
+  background:
+    radial-gradient(ellipse at 100% 0, rgb(255 135 88 / 10%), transparent 48%),
+    var(--app-panel);
+  box-shadow: 0 10px 28px rgb(49 55 130 / 8%);
+  padding: 18px;
+}
+
+.study-page .study-exam-nav-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.study-page .study-exam-nav-heading h2 {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: -.03em;
+}
+
+.study-page .study-exam-nav-heading .study-muted {
+  margin: 0;
+  color: var(--app-muted);
+  font-size: 10px;
+  text-align: right;
+}
+
+.study-page .study-exam-layout .study-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.study-page .study-exam-layout .study-nav-button {
+  aspect-ratio: 1;
+  min-width: 0;
+  border: 1px solid var(--app-line);
+  border-radius: 10px;
+  background: var(--app-bg);
+  color: var(--app-text);
+  font: 700 12px/1 "Be Vietnam Pro", "Segoe UI", sans-serif;
+  cursor: pointer;
+  transition: transform 150ms ease, border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+
+.study-page .study-exam-layout .study-nav-button:hover {
+  transform: translateY(-2px);
+  border-color: #6268dc;
+  color: #565bc1;
+}
+
+.study-page .study-exam-layout .study-nav-button.answered {
+  border-color: #6268dc;
+  background: linear-gradient(145deg, #6268dc, #8589e6);
+  color: #fff;
+}
+
+.study-page .study-submit-hint {
+  margin: 0;
+  border: 1px solid color-mix(in srgb, #ff8758 23%, var(--app-line));
+  border-radius: 12px;
+  background: color-mix(in srgb, #fff0e7 65%, var(--app-panel));
+  color: var(--app-muted);
+  padding: 11px 12px;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.study-page .study-submit-button {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #575fd6, #7777e8 65%, #fa895c);
+  box-shadow: 0 8px 18px rgb(87 95 214 / 23%);
+  color: #fff;
+  font-weight: 750;
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+.study-page .study-submit-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 23px rgb(87 95 214 / 29%);
+  filter: saturate(1.08);
+}
+
+.study-page .study-submit-button:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
+html[data-theme="dark"] .study-page .study-exam-questions .study-card {
+  border-color: color-mix(in srgb, #a4a8ff 20%, var(--app-line));
+  background: linear-gradient(145deg, color-mix(in srgb, #333552 40%, var(--app-panel)), var(--app-panel) 48%);
+}
+
+html[data-theme="dark"] .study-page .study-exam-questions .study-card h3 {
+  background: #343653;
+  color: #c1c3ff;
+}
+
+html[data-theme="dark"] .study-page .study-exam-layout .study-option:has(input:checked) {
+  border-color: #a4a8ff;
+  background: #30324e;
+  box-shadow: inset 0 0 0 1px #a4a8ff;
+}
+
+html[data-theme="dark"] .study-page .study-exam-layout .study-nav-button.answered {
+  border-color: #9da2ff;
+  background: linear-gradient(145deg, #6268dc, #7777e8);
+}
+
+html[data-theme="dark"] .study-page .study-submit-hint {
+  border-color: #654538;
+  background: #332b31;
+  color: var(--app-muted);
 }
 
 .study-page #study-message,
@@ -119,7 +326,35 @@
     padding-bottom: 28px;
   }
 
+  .study-page .study-exam-layout .study-answers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .study-page #study-root .wf-table {
     min-width: 480px;
+  }
+}
+
+@media (max-width: 850px) {
+  .study-page .study-exam-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .study-page .study-exam-aside {
+    position: static;
+    grid-row: 1;
+  }
+
+  .study-page .study-exam-questions {
+    grid-row: 2;
+  }
+
+  .study-page .study-exam-layout .study-nav {
+    grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+  }
+
+  .study-page .study-exam-layout .study-nav-button {
+    max-width: 48px;
   }
 }

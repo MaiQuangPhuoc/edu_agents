@@ -19,15 +19,17 @@ from src.edu_qa.graph import build_graph as build_qa_graph
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     llm_client = LLMClient(model=env_config.model, api_provider=env_config.api_provider)
+    llm_client_deep = LLMClient(model=env_config.model_edu_exam, api_provider="openrouter")
     retriever  = VectorStoreRetriever(
         url=env_config.qdrant_url, api_key=env_config.qdrant_api_key,
         embeddings=embeddings_qa, collection_name="doc_final",
         tools_collection_name="tools", top_k=10,
     )
     app.state.llm_client  = llm_client
+    app.state.llm_client_deep = llm_client_deep
     app.state.retriever   = retriever
     app.state.exam_graph  = create_exam_graph(llm_client, retriever)
-    app.state.qa_graph    = build_qa_graph(retriever, llm_client)
+    app.state.qa_graph    = build_qa_graph(retriever, llm_client, llm_client_deep)
     print(">>> đã khởi tạo llm_client, retriever, exam_graph, qa_graph")
     yield
 

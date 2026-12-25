@@ -7,7 +7,7 @@ from src.configs import env_config
 from src.clients.embedding import embeddings_qa
 from src.modules.rag.process_toan_10.retrievers2 import VectorStoreRetriever
 from src.edu_qa.state import QAState, ChatTurn
-from src.edu_qa.graph import build_qa_graph
+from src.edu_qa.graph import build_graph
 
 load_dotenv()
 
@@ -19,6 +19,7 @@ async def run():
     print("Gõ 'quit' để thoát\n")
 
     llm_client = LLMClient(model=env_config.model, api_provider=env_config.api_provider)
+    llm_client_deep = LLMClient(model=env_config.model_edu_exam, api_provider="openrouter")
 
     retriever = VectorStoreRetriever(
         url=env_config.qdrant_url,
@@ -28,7 +29,7 @@ async def run():
         top_k=10,
     )
 
-    graph = build_qa_graph(llm_client, retriever)
+    graph = build_graph(retriever, llm_client, llm_client_deep)
     chat_history: list[ChatTurn] = []
 
     while True:

@@ -37,26 +37,46 @@
     header('KIỂM TRA ĐẦU VÀO', data.subject || 'Bài kiểm tra đầu vào', `${data.questions.length} câu · Kết quả dùng để điều chỉnh lộ trình học của bạn.`);
     const draftKey = `eduagent-entry-${sid}-${revision}`;
     let answers = {}; try {answers = JSON.parse(localStorage.getItem(draftKey) || '{}');} catch {}
-    const nav = el('nav', 'study-nav'), form = el('form'); root.append(nav, form);
+    const form = el('form', 'study-exam-form');
+    const layout = el('div', 'study-exam-layout');
+    const questionList = el('div', 'study-exam-questions');
+    const aside = el('aside', 'study-exam-aside');
+    const navCard = el('section', 'study-exam-nav-card');
+    const navHeading = el('div', 'study-exam-nav-heading');
     const counts = el('span', 'study-muted');
+    const nav = el('nav', 'study-nav');
+    nav.setAttribute('aria-label', 'Điều hướng câu hỏi');
+    navHeading.append(el('h2', '', 'Câu hỏi'), counts);
+    navCard.append(navHeading, nav);
+    const submit = el('button', 'wf-primary study-submit-button', 'Nộp bài & xây dựng lộ trình');
+    submit.type = 'submit';
+    const submitHint = el('p', 'study-muted study-submit-hint', 'Hoàn thành tất cả câu hỏi để tiếp tục xây dựng lộ trình.');
+    aside.append(navCard, submitHint, submit);
+    layout.append(questionList, aside);
+    form.append(layout);
+    root.append(form);
     function update() {
       const n = data.questions.filter(q => q.options[answers[String(q.no)]] !== undefined).length;
       counts.textContent = `Đã trả lời ${n}/${data.questions.length} câu`;
-      nav.querySelectorAll('button').forEach(b => b.classList.toggle('answered', Boolean(answers[b.dataset.no])));
+      nav.querySelectorAll('button').forEach(b => {
+        const answered = Boolean(answers[b.dataset.no]);
+        b.classList.toggle('answered', answered);
+        b.setAttribute('aria-label', `Câu ${b.dataset.no}${answered ? ', đã trả lời' : ', chưa trả lời'}`);
+      });
       try {localStorage.setItem(draftKey, JSON.stringify(answers));} catch {}
     }
     data.questions.forEach(q => {
       const card = el('section', 'study-card'); card.id = `question-${q.no}`;
-      const jump = button(String(q.no), () => card.scrollIntoView({behavior: 'smooth', block: 'center'}), ''); jump.dataset.no = q.no; nav.append(jump);
+      const jump = button(String(q.no), () => card.scrollIntoView({behavior: 'smooth', block: 'center'}), 'study-nav-button'); jump.dataset.no = q.no; nav.append(jump);
       card.append(el('h3', '', `Câu ${q.no}`), rich('div', '', q.question));
       const choices = el('div', 'study-answers');
       Object.entries(q.options).forEach(([key, value]) => {
         const l = el('label', 'study-option'), input = el('input'); input.type = 'radio'; input.name = `q-${q.no}`; input.value = key; input.checked = answers[String(q.no)] === key;
         input.addEventListener('change', () => {answers[String(q.no)] = key; status(''); update();});
         l.append(input, rich('span', '', `**${key}.** ${value}`)); choices.append(l);
-      }); card.append(choices); form.append(card);
+      }); card.append(choices); questionList.append(card);
     });
-    const bar = el('div', 'study-submit'), submit = el('button', 'wf-primary', 'Nộp bài & xây dựng lộ trình'); submit.type = 'submit'; bar.append(submit, counts); form.append(bar); update();
+    update();
     form.addEventListener('submit', async e => {
       e.preventDefault(); if (busy) return;
       const missing = data.questions.find(q => !Object.hasOwn(q.options, answers[String(q.no)]));
@@ -68,7 +88,7 @@
         const job = await F.api(url('entry-test'), {answers, revision, request_id: F.id()});
         try {localStorage.setItem(`eduagent-entry-job-${sid}`, job.job_id);} catch {}
         rememberAnswer('Đã nộp bài kiểm tra đầu vào: ' + data.questions.map(q => `${q.no}-${answers[String(q.no)]}`).join(', '));
-        await finishEntry(job.job_id, bar);
+        await finishEntry(job.job_id, aside);
         localStorage.removeItem(draftKey);
       } catch (e) {status(e.message, true); submit.disabled = false; form.querySelectorAll('input').forEach(x => x.disabled = false);}
       finally {busy = false;}

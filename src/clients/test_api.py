@@ -1,13 +1,44 @@
-import os, sys
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
-from src.configs import env_config
-from src.clients.llm import LLMClient
+import os
+import requests
+API_KEY="x
 
-client = LLMClient(model=env_config.plan_model, api_provider=env_config.plan_provider)
-print("Client:", env_config.plan_provider, env_config.plan_model)
+# API_KEY = os.getenv("OPENROUTER_API_KEY")
+if not API_KEY:
+    raise SystemExit("Chưa có biến OPENROUTER_API_KEY")
 
-try:
-    r = client._llm.invoke("Ai là tổng thống Mỹ năm 2022? Trả lời ngắn gọn.")
-    print("Trả lời:", r.content)
-except Exception as e:
-    print("LỖI:", type(e).__name__, str(e)[:300])
+r = requests.post(
+    "https://openrouter.ai/api/v1/chat/completions",
+    headers={"Authorization": f"Bearer {API_KEY}"},
+    json={
+        "model": "deepseek/deepseek-v4.1-flash-1214",
+        # "model": "openai/gpt-6-luna",
+        "messages": [{"role": "user", "content": " hello tiếng việt là gì"}],
+        "max_tokens": 1000,
+    },
+    timeout=60,
+)
+
+if r.ok:
+    data = r.json()
+    print("Trả lời:", data["choices"][0]["message"]["content"])
+    print("Token:", data.get("usage"))
+else:
+    print("LỖI:", r.status_code, r.text)
+
+
+
+# import os
+
+# from openai import OpenAI
+# SUBQ_API_KEY = "sxx
+# client = OpenAI(
+#     api_key=SUBQ_API_KEY,
+#     base_url="https://api.subq.ai/v1",
+# )
+
+# response = client.responses.create(
+#     model="subq-savant-1.5",
+#     input="ai là tổng thống mỹ năm 2022?",
+# )
+
+# print(response.output_text)
