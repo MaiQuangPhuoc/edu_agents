@@ -12,54 +12,29 @@
       "diem_hien_tai": 6.0,
       "diem_manh": [],
       "diem_yeu": [
-        "I",
         "IV",
-        "II",
+        "III",
         "VI",
-        "V",
-        "III"
+        "II",
+        "I"
       ],
       "da_test_dau_vao": true,
       "chu_de": [
         {
-          "chapter_id": "I",
-          "lesson": "",
-          "muc_nam": 0.33,
-          "do_tin_cay": 1,
-          "nguon": "bai_kiem_tra",
-          "cap_nhat": "2026-12-25T21:23:27.546285"
-        },
-        {
           "chapter_id": "IV",
           "lesson": "",
-          "muc_nam": 0.2,
+          "muc_nam": 0.4,
           "do_tin_cay": 1.0,
           "nguon": "bai_kiem_tra",
-          "cap_nhat": "2026-12-25T21:23:27.546285"
-        },
-        {
-          "chapter_id": "II",
-          "lesson": "",
-          "muc_nam": 0.0,
-          "do_tin_cay": 0.4,
-          "nguon": "bai_kiem_tra",
-          "cap_nhat": "2026-12-25T21:23:27.546285"
-        },
-        {
-          "chapter_id": "VI",
-          "lesson": "",
-          "muc_nam": 0.0,
-          "do_tin_cay": 0.6,
-          "nguon": "bai_kiem_tra",
-          "cap_nhat": "2026-12-25T21:23:27.546285"
+          "cap_nhat": "2026-12-26T17:17:49.198578"
         },
         {
           "chapter_id": "V",
           "lesson": "",
-          "muc_nam": 0.0,
+          "muc_nam": 0.5,
           "do_tin_cay": 0.4,
           "nguon": "bai_kiem_tra",
-          "cap_nhat": "2026-12-25T21:23:27.546285"
+          "cap_nhat": "2026-12-26T17:17:49.198578"
         },
         {
           "chapter_id": "III",
@@ -67,7 +42,31 @@
           "muc_nam": 0.0,
           "do_tin_cay": 0.4,
           "nguon": "bai_kiem_tra",
-          "cap_nhat": "2026-12-25T21:23:27.546285"
+          "cap_nhat": "2026-12-26T17:17:49.198578"
+        },
+        {
+          "chapter_id": "VI",
+          "lesson": "",
+          "muc_nam": 0.0,
+          "do_tin_cay": 0.6,
+          "nguon": "bai_kiem_tra",
+          "cap_nhat": "2026-12-26T17:17:49.198578"
+        },
+        {
+          "chapter_id": "II",
+          "lesson": "",
+          "muc_nam": 0.25,
+          "do_tin_cay": 0.8,
+          "nguon": "bai_kiem_tra",
+          "cap_nhat": "2026-12-26T17:17:49.198578"
+        },
+        {
+          "chapter_id": "I",
+          "lesson": "",
+          "muc_nam": 0.25,
+          "do_tin_cay": 0.8,
+          "nguon": "bai_kiem_tra",
+          "cap_nhat": "2026-12-26T17:17:49.198578"
         }
       ]
     }
@@ -76,10 +75,10 @@
     {
       "mon_hoc": "Toán 10",
       "muc_tieu_diem": 8.0,
-      "han_chot": "5 tuần",
-      "ngay_ket_thuc": null,
-      "so_tuan_con_lai": null,
-      "uu_tien": "diem_so",
+      "han_chot": null,
+      "ngay_ket_thuc": "2027-01-30",
+      "so_tuan_con_lai": 5,
+      "uu_tien": "hieu_ban_chat",
       "dang_bai_can_giu": []
     }
   ],
@@ -88,19 +87,19 @@
     "dung_video": true,
     "bai_tap_sau_buoi": null,
     "tom_tat_cuoi_buoi": null,
-    "thoi_luong_buoi_phut": 40
+    "thoi_luong_buoi_phut": 30
   },
   "lich_hoc": {
     "so_buoi_tuan": 3,
     "khung_gio_ranh": {
       "Mon": [
-        "07:00-07:40"
-      ],
-      "Thu": [
-        "19:00-19:40"
+        "07:00-07:30"
       ],
       "Tue": [
-        "14:00-14:40"
+        "14:00-14:30"
+      ],
+      "Wed": [
+        "19:00-19:30"
       ]
     },
     "lich_ban": []
@@ -112,5 +111,5 @@
     "tin_hieu_dong_luc": null
   },
   "version": 1,
-  "updated_at": "2026-12-25T21:23:27.546285"
+  "updated_at": "2026-12-26T17:17:49.198578"
 }

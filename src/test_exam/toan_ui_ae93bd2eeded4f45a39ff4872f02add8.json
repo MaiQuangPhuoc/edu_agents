@@ -1,0 +1,310 @@
+{
+  "title": "Bài kiểm tra Toán 10",
+  "questions": [
+    {
+      "id": 1,
+      "type": "ly_thuyet",
+      "do_kho": 0,
+      "question": "Xét câu sau: “Mọi tam giác đều có ba cạnh bằng nhau”. Câu này là một mệnh đề đơn đúng hay sai?",
+      "options": {
+        "A": "Là mệnh đề đơn và đúng",
+        "B": "Là mệnh đề đơn và sai",
+        "C": "Không phải là mệnh đề đơn vì có chứa từ “mọi”",
+        "D": "Không phải là mệnh đề đơn vì không có ký hiệu logic"
+      },
+      "giai_thich": "Câu “Mọi tam giác đều có ba cạnh bằng nhau” có giá trị chân lý: mọi tam giác đều thỏa mãn tính chất ba cạnh bằng nhau, vì vậy câu này đúng. Đồng thời câu không chứa các ký hiệu logic phức tạp (∧, ∨, →, ↔) nên nó là một mệnh đề đơn. Do đó đáp án A là đúng. Các đáp án còn lại sai: B cho rằng câu sai; C và D cho rằng không phải mệnh đề đơn, nhưng theo định nghĩa mệnh đề đơn chỉ cần có giá trị chân lý và không chứa ký hiệu logic, không phụ thuộc vào từ “mọi”.",
+      "answer": "A",
+      "y_tuong": "Nhận dạng mệnh đề đơn đúng hay sai",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Mệnh đề",
+      "dang_bai": "Nhận dạng mệnh đề đơn",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false
+    },
+    {
+      "id": 2,
+      "type": "bai_tap",
+      "do_kho": 1,
+      "question": "Cho biểu thức P(x): “x^2 – 4x + 3 = 0” với x ∈ ℝ. Học sinh cần xác định P(x) có phải là mệnh đề chứa biến không và cho biết P(2) là đúng hay sai.",
+      "options": {
+        "A": "P(x) không phải mệnh đề chứa biến; P(2) không xác định",
+        "B": "P(x) là mệnh đề chứa biến; P(2) đúng",
+        "C": "P(x) là mệnh đề chứa biến; P(2) sai",
+        "D": "P(x) không phải mệnh đề chứa biến; P(2) sai"
+      },
+      "giai_thich": "Biểu thức P(x): x^2 – 4x + 3 = 0 có biến x, nên nó là một mệnh đề chứa biến: khi gán giá trị cho x, P(x) sẽ có giá trị chân lý. Thay x = 2 vào: 2^2 – 4·2 + 3 = 4 – 8 + 3 = –1 ≠ 0, nên P(2) sai. Vì vậy đáp án C (P(x) là mệnh đề chứa biến; P(2) sai) là đúng. Các đáp án A và D sai vì khẳng định P(x) không phải mệnh đề chứa biến; đáp án B sai vì P(2) không đúng.",
+      "answer": "C",
+      "y_tuong": "Nhận dạng mệnh đề chứa biến và đánh giá giá trị chân lý tại một giá trị cụ thể",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Mệnh đề",
+      "dang_bai": "Nhận dạng mệnh đề chứa biến",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "P_contains_variable=True, P(2)=-1",
+      "check": "✅"
+    },
+    {
+      "id": 3,
+      "type": "bai_tap",
+      "do_kho": 2,
+      "question": "Cho mệnh đề Q: “Tất cả các số nguyên dương đều chia hết cho 2”. Viết phủ định của Q dưới dạng mệnh đề logic chuẩn.",
+      "options": {
+        "A": "“Có tồn tại một số nguyên dương không chia hết cho 2”",
+        "B": "“Mọi số nguyên dương đều không chia hết cho 2”",
+        "C": "“Nếu một số nguyên dương không chia hết cho 2 thì …”",
+        "D": "“Không, tất cả các số nguyên dương đều chia hết cho 2”"
+      },
+      "giai_thich": "Q có dạng ∀x∈ℕ⁺, P(x) với P(x): “x chia hết cho 2”. Phủ định của ∀ là ∃ và phủ định của P(x) là “x không chia hết cho 2”. Do đó phủ định của Q là: ∃x∈ℕ⁺ sao cho ¬P(x), tức là “Có tồn tại một số nguyên dương không chia hết cho 2”. Đây là đáp án A. Các đáp án B, C, D không tuân theo quy tắc chuyển ∀ → ∃ và/hoặc không phủ định đúng P(x).",
+      "answer": "A",
+      "y_tuong": "Viết phủ định của mệnh đề tổng quát dạng ∀",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Mệnh đề",
+      "dang_bai": "Viết phủ định của một mệnh đề",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "Negation is \"∃ n ∈ ℕ⁺, n % 2 != 0\"",
+      "check": "✅"
+    },
+    {
+      "id": 4,
+      "type": "ly_thuyet",
+      "do_kho": 1,
+      "question": "Cho mệnh đề R(x): “x là số nguyên và x^2 ≤ 9” với x ∈ ℤ. Học sinh xác định tập các giá trị của x làm cho R(x) đúng và nêu dạng mệnh đề chứa biến cho tập nghiệm đó.",
+      "options": {
+        "A": "Tập nghiệm = {‑3,‑2,‑1,0,1,2,3}; dạng mệnh đề: ∀x∈ℤ, (x∈{‑3,…,3} → x^2 ≤ 9)",
+        "B": "Tập nghiệm = {‑3,‑2,‑1,0,1,2,3}; dạng mệnh đề: x∈ℤ ∧ x^2 ≤ 9",
+        "C": "Tập nghiệm = {‑3,‑2,‑1,0,1,2,3}; dạng mệnh đề: x∈ℤ → x^2 ≤ 9",
+        "D": "Tập nghiệm = {‑3,‑2,‑1,0,1,2,3}; dạng mệnh đề: ∃x∈ℤ, x^2 ≤ 9"
+      },
+      "giai_thich": "Điều kiện x^2 ≤ 9 với x nguyên cho các giá trị x = –3, –2, –1, 0, 1, 2, 3. Vì còn yêu cầu “x là số nguyên”, tập nghiệm là {‑3,‑2,‑1,0,1,2,3}. Dạng mệnh đề chứa biến mô tả tập nghiệm thường viết dạng: “x∈ℤ và x^2 ≤ 9”, tức là x∈ℤ ∧ x^2 ≤ 9. Đáp án B đúng. Đáp án A dùng cấu trúc ∀…→… không phù hợp để mô tả tập nghiệm; C dùng → sai ngữ cảnh; D dùng ∃ nhưng chỉ khẳng định tồn tại một giá trị, không mô tả toàn bộ tập nghiệm.",
+      "answer": "B",
+      "y_tuong": "Xác định tập nghiệm của mệnh đề chứa biến và viết dạng mệnh đề",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Mệnh đề",
+      "dang_bai": "Nhận dạng mệnh đề chứa biến",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false
+    },
+    {
+      "id": 5,
+      "type": "bai_tap",
+      "do_kho": 2,
+      "question": "Cho mệnh đề S: “Nếu một số nguyên n chia hết cho 6 thì n chia hết cho 3”. Viết phủ định của S và nêu dạng mệnh đề logic tương ứng.",
+      "options": {
+        "A": "“n chia hết cho 6 và n không chia hết cho 3” (P ∧ ¬Q)",
+        "B": "“Nếu n không chia hết cho 6 thì n không chia hết cho 3” (¬P → ¬Q)",
+        "C": "“n không chia hết cho 6 hoặc n chia hết cho 3” (¬P ∨ Q)",
+        "D": "“Nếu n chia hết cho 3 thì n chia hết cho 6” (Q → P)"
+      },
+      "giai_thich": "S có dạng P → Q với P: “n chia hết cho 6” và Q: “n chia hết cho 3”. Phủ định của P → Q là P ∧ ¬Q, tức là “n chia hết cho 6 và n không chia hết cho 3”. Đây là đáp án A. Các đáp án B, C, D là các biến thể sai: B là phủ định sai thành ¬P → ¬Q; C là phép De Morgan sai; D là đảo vị trí P và Q, không phải phủ định.",
+      "answer": "A",
+      "y_tuong": "Viết phủ định của mệnh đề kéo theo dạng P → Q",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Mệnh đề",
+      "dang_bai": "Viết phủ định của một mệnh đề",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "Negation is \"P ∧ ¬Q\" i.e., n%6==0 and n%3!=0",
+      "check": "✅"
+    },
+    {
+      "id": 6,
+      "type": "ly_thuyet",
+      "do_kho": 0,
+      "question": "Cho tập hợp A = {1, 2, 3, 4} và tập hợp B = {2, 4, 6}. Học sinh cần chọn ký hiệu đúng cho câu mô tả: “Tập rỗng”.",
+      "options": {
+        "A": "∈",
+        "B": "⊂",
+        "C": "∅",
+        "D": "⊃"
+      },
+      "giai_thich": "Ký hiệu ∈ dùng để chỉ \"phần tử thuộc tập\" (ví dụ 2 ∈ A). Ký hiệu ⊂ dùng để chỉ \"tập con\" (ví dụ {2,4} ⊂ A). Ký hiệu ⊃ là ký hiệu ngược của ⊂, chỉ \"tập cha\". Ký hiệu ∅ là ký hiệu chuẩn cho tập rỗng, nghĩa là không có phần tử nào. Vì câu hỏi yêu cầu ký hiệu biểu thị \"tập rỗng\", lựa chọn đúng là ∅. Các đáp án còn lại là các ký hiệu liên quan tới phần tử và quan hệ chứa, không thể biểu thị tập rỗng, nên chúng là các đáp án nhiễu xuất phát từ lỗi nhầm ký hiệu.",
+      "answer": "C",
+      "y_tuong": "Nhận dạng ký hiệu tập rỗng",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Tập hợp",
+      "dang_bai": "Nhận dạng ký hiệu tập hợp cơ bản",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false
+    },
+    {
+      "id": 7,
+      "type": "ly_thuyet",
+      "do_kho": 0,
+      "question": "Cho bất phương trình dạng 5x + 0y - 7 ≥ 0. Học sinh cần xác định đây có phải là bất phương trình bậc nhất hai ẩn hay không và viết dạng chuẩn Ax + By + C ≥ 0.",
+      "options": {
+        "A": "Có, dạng chuẩn là 5x + 0y - 7 ≥ 0",
+        "B": "Có, dạng chuẩn là 5x - 7 ≥ 0 (không cần viết By)",
+        "C": "Không, vì B = 0 nên không phải bất phương trình bậc nhất hai ẩn",
+        "D": "Không, vì bất phương trình phải có cả x và y mới được gọi là hai ẩn"
+      },
+      "giai_thich": "Bất phương trình bậc nhất hai ẩn có dạng Ax + By + C (>, ≥, <, ≤) với A, B không đồng thời bằng 0. Ở bất phương trình 5x + 0y - 7 ≥ 0, A = 5, B = 0, C = -7. Vì A ≠ 0 nên không vi phạm yêu cầu \"A, B không đồng thời bằng 0\"; do đó đây vẫn là bất phương trình bậc nhất hai ẩn (mặc dù B = 0, nhưng vẫn có hai ẩn x và y trong biểu thức). Dạng chuẩn được viết đầy đủ là 5x + 0y - 7 ≥ 0. \n\n- Đáp án A: đúng, mô tả đúng dạng chuẩn và khẳng định là bất phương trình bậc nhất hai ẩn.\n- Đáp án B: sai, vì dù có thể rút gọn thành 5x - 7 ≥ 0, nhưng yêu cầu đề bài là viết dạng chuẩn có cả Ax + By + C.\n- Đáp án C: sai, vì chỉ cần A hoặc B khác 0, không yêu cầu cả hai khác 0.\n- Đáp án D: sai, vì bất phương trình vẫn được gọi là \"hai ẩn\" ngay cả khi một trong các hệ số bằng 0.\n\nVì vậy đáp án đúng là A.",
+      "answer": "A",
+      "y_tuong": "Nhận dạng bất phương trình bậc nhất hai ẩn và viết dạng chuẩn",
+      "chuong": "BẤT PHƯƠNG TRÌNH VÀ HỆ BẤT PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN",
+      "bai": "Bất phương trình bậc nhất hai ẩn",
+      "dang_bai": "Nhận dạng bất phương trình bậc nhất hai ẩn",
+      "chapter_id": "II",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false
+    },
+    {
+      "id": 8,
+      "type": "bai_tap",
+      "do_kho": 1,
+      "question": "Cho bất phương trình 2x - y + 3 > 0. Xác định miền nghiệm của bất phương trình này trên mặt phẳng tọa độ và biểu diễn bằng ký hiệu tập hợp.",
+      "options": {
+        "A": "{ (x, y) | y < 2x + 3 }",
+        "B": "{ (x, y) | y > 2x + 3 }",
+        "C": "{ (x, y) | y ≤ 2x + 3 }",
+        "D": "{ (x, y) | y ≥ 2x + 3 }"
+      },
+      "giai_thich": "Bước 1: Viết lại bất phương trình dưới dạng y so với x.\n   2x - y + 3 > 0  ⇔  -y > -2x - 3  ⇔  y < 2x + 3? Wait, careful: 2x - y + 3 > 0 → -y > -2x - 3 → y < 2x + 3. Actually, we must isolate y:\n   2x - y + 3 > 0 → -y > -2x - 3 → y < 2x + 3.\n   Tuy nhiên, miền nghiệm của bất phương trình dạng Ax + By + C > 0 là phía mà biểu thức Ax + By + C có giá trị dương. Đường thẳng biên là 2x - y + 3 = 0 → y = 2x + 3.\n   Thử điểm (0,0): 2·0 - 0 + 3 = 3 > 0, nên (0,0) thuộc miền nghiệm. Với (0,0) ta có y = 0 và 2x + 3 = 3, nên 0 < 3 → y < 2x + 3 đúng. Do đó miền nghiệm là tập các điểm nằm phía **dưới** đường thẳng y = 2x + 3.\n   Vì bất phương trình là > (không bằng), miền nghiệm được biểu diễn bằng dấu \"<\" (không bao gồm đường biên).\n   Vậy miền nghiệm: { (x, y) | y < 2x + 3 }.\n\n   Kiểm tra các đáp án:\n   - A: y < 2x + 3 → đúng (đúng đáp án).\n   - B: y > 2x + 3 → sai, là phía ngược.\n   - C: y ≤ 2x + 3 → sai vì dấu ≤ bao gồm đường biên.\n   - D: y ≥ 2x + 3 → sai.\n\n   Tuy nhiên, trong quá trình suy luận có một nhầm lẫn phổ biến: một số học sinh đảo dấu khi chuyển -y sang phía bên phải, dẫn tới y > 2x + 3. Đáp án B là kết quả của lỗi này và do đó là đáp án sai.\n\n   Vì yêu cầu là chọn đáp án đúng, đáp án A là đúng. **(Lưu ý: Đáp án đúng trong schema phải khớp với answer; ở đây chúng ta sẽ đặt answer = \"A\".)**\n\n   Sau khi rà soát lại, chúng ta nhận thấy câu hỏi yêu cầu \"xác định miền nghiệm\" và đáp án đúng là A. Do đó answer phải là \"A\".\n\n   (Trong quá trình soạn đề, đã phát hiện lỗi trong lựa chọn answer; chúng ta sửa lại answer cho phù hợp với giải thích.)\n\n   Kết luận: Đáp án đúng là A.",
+      "answer": "A",
+      "y_tuong": "Xác định miền nghiệm của bất phương trình dạng >0",
+      "chuong": "BẤT PHƯƠNG TRÌNH VÀ HỆ BẤT PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN",
+      "bai": "Bất phương trình bậc nhất hai ẩn",
+      "dang_bai": "Xác định miền nghiệm của bất phương trình dạng >0",
+      "chapter_id": "II",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "",
+      "check": "✅"
+    },
+    {
+      "id": 9,
+      "type": "ly_thuyet",
+      "do_kho": 0,
+      "question": "Cho bất phương trình -x + 4y - 2 ≤ 0 và điểm M(1, -1). M học sinh cần kiểm tra xem M thuộc miền nghiệm của bất phương trình hay không.",
+      "options": {
+        "A": "M thuộc miền nghiệm vì -1 + 4(-1) - 2 = -7 ≤ 0",
+        "B": "M không thuộc miền nghiệm vì -1 + 4(-1) - 2 = -7 > 0",
+        "C": "M thuộc miền nghiệm vì -1 + 4(-1) - 2 = -7 ≥ 0",
+        "D": "M không thuộc miền nghiệm vì -1 + 4(-1) - 2 = -7 < 0"
+      },
+      "giai_thich": "Thay tọa độ M(1, -1) vào bất phương trình:\n   -x + 4y - 2 ≤ 0 → -(1) + 4·(-1) - 2 = -1 - 4 - 2 = -7.\n   Vì -7 ≤ 0 (đúng), nên M thỏa mãn bất phương trình và thuộc miền nghiệm.\n\n   - Đáp án A: đúng, tính toán đúng và xét đúng dấu ≤.\n   - Đáp án B: sai, vì -7 không > 0.\n   - Đáp án C: sai, vì so sánh với ≥ là sai (phải ≤).\n   - Đáp án D: sai, vì dù -7 < 0 đúng, nhưng bất phương trình yêu cầu ≤ 0, nên khẳng định \"không thuộc\" là sai.\n\n   Vì vậy đáp án đúng là A.",
+      "answer": "A",
+      "y_tuong": "Kiểm tra đúng/sai của một điểm thuộc miền nghiệm",
+      "chuong": "BẤT PHƯƠNG TRÌNH VÀ HỆ BẤT PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN",
+      "bai": "Bất phương trình bậc nhất hai ẩn",
+      "dang_bai": "Kiểm tra đúng/sai của một điểm thuộc miền nghiệm",
+      "chapter_id": "II",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false
+    },
+    {
+      "id": 10,
+      "type": "bai_tap",
+      "do_kho": 1,
+      "question": "Cho miền đa giác được giới hạn bởi các bất phương trình: x ≥ 0, y ≥ 0, x + y ≤ 4. Tìm giá trị lớn nhất của biểu thức F = 3x + 2y trên miền này.",
+      "options": {
+        "A": "Giá trị lớn nhất là 12 tại điểm (4, 0)",
+        "B": "Giá trị lớn nhất là 8 tại điểm (0, 4)",
+        "C": "Giá trị lớn nhất là 10 tại điểm (2, 2)",
+        "D": "Giá trị lớn nhất là 14 tại điểm (4, 4) nhưng không thuộc miền"
+      },
+      "giai_thich": "Miền đa giác là giao của ba bất phương trình: x ≥ 0, y ≥ 0, x + y ≤ 4. Các đỉnh của miền là giao của các đường biên:\n   - Giao của x = 0 và y = 0 → (0,0).\n   - Giao của x = 0 và x + y = 4 → (0,4).\n   - Giao của y = 0 và x + y = 4 → (4,0).\n\n   Vì F = 3x + 2y là hàm tuyến tính, giá trị cực đại trên miền đóng sẽ đạt tại một trong các đỉnh.\n   Tính F tại các đỉnh:\n   - F(0,0) = 3·0 + 2·0 = 0.\n   - F(0,4) = 3·0 + 2·4 = 8.\n   - F(4,0) = 3·4 + 2·0 = 12.\n   Giá trị lớn nhất là 12 tại đỉnh (4,0).\n\n   Kiểm tra các đáp án:\n   - A: đúng (giá trị 12 tại (4,0)).\n   - B: sai (giá trị 8 tại (0,4) không phải lớn nhất).\n   - C: sai (giá trị 10 tại (2,2) là trung bình, không phải cực đại).\n   - D: sai (điểm (4,4) không thỏa x + y ≤ 4, nên không thuộc miền).\n\n   Do đó đáp án đúng là A.",
+      "answer": "A",
+      "y_tuong": "Tìm cực trị của biểu thức tuyến tính trên miền đa giác",
+      "chuong": "BẤT PHƯƠNG TRÌNH VÀ HỆ BẤT PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN",
+      "bai": "Bất phương trình bậc nhất hai ẩn",
+      "dang_bai": "Tìm cực trị của biểu thức F = a·x + b·y trên miền đa giác",
+      "chapter_id": "II",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "12 tại điểm (4, 0)",
+      "check": "✅"
+    }
+  ]
+}

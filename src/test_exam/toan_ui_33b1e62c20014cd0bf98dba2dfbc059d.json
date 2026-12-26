@@ -1,5 +1,5 @@
 {
-  "title": "Bài kiểm tra Toán 10",
+  "title": "Bài kiểm giữa kì",
   "questions": [
     {
       "id": 1,
@@ -614,5 +614,6 @@
       "answer_code": "Points (x,y) such that 2*x + 5*y >= 10 (region on/above the line)",
       "check": "✅"
     }
-  ]
+  ],
+  "description": ""
 }
