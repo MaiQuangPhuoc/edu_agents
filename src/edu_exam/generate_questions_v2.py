@@ -90,7 +90,7 @@ def _check_duplicate_options(options: dict) -> bool:
 
 
 def generate_questions(state: ExamState, llm_client: LLMClient) -> dict:
-    print(">>> [Node] generate_questions")
+    print(" ========== ✅start generate_questions ============ \n"*2)
 
     if state.get("generate_done", False):
         return {}
@@ -189,7 +189,7 @@ def generate_questions(state: ExamState, llm_client: LLMClient) -> dict:
     exam_json = json.dumps(generated_exam, ensure_ascii=False, indent=2)
     exam_path = _save_exam_json(generated_exam)
 
-    print(f"\n>>> generate_questions hoàn tất: {len(generated_exam)} câu")
+    print(f"===== ✅ generate_questions hoàn tất: {len(generated_exam)} câu ✅")
 
     return {
         # "messages":       [AIMessage(content=exam_json)],

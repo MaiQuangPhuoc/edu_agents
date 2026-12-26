@@ -324,7 +324,7 @@ MAX_RETRY = 2   # tối đa 2 lần quay lại sinh bù, tránh loop vô hạn n
 
 
 def evaluate_exam(state: ExamState, llm_client: LLMClient) -> dict:
-    print(" ------------------------------ file evaluate_exam ------------------------------\n"*2)
+    print(" ======= ✅ start file evaluate_exam  ======= \n"*2)
 
 
 
@@ -389,6 +389,7 @@ def evaluate_exam(state: ExamState, llm_client: LLMClient) -> dict:
         f"- Đối chiếu code ({n_bai_tap} câu bài_tập): khớp {n_ok} | nghi ngờ đề sai {n_flag} | không kết luận {n_na}"
     )
     print(summary)
+    print("✅ done eval ✅")
 
     return {
         "messages":       [AIMessage(content=summary)],

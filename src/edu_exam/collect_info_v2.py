@@ -47,7 +47,7 @@ def _recent_history(messages: list, turn_limit: int) -> list:
 
 
 def collect_info(state: ExamState, llm_client: LLMClient) -> dict:
-    print("=========================== collect_info ===========================\n"*2)
+    print("=========================== ✅  start collect_info ===========================\n"*2)
     profile_complete = state.get("profile_complete", False)
     if profile_complete:
         print("collect info xonggggg")
@@ -95,7 +95,7 @@ def collect_info(state: ExamState, llm_client: LLMClient) -> dict:
     all_fields_filled = _is_complete(new_profile)
     complete = all_fields_filled and result.is_confirmed   # ← chỉ complete khi ĐỦ field VÀ đã xác nhận
 
-    print(f"complete: {complete}")
+    print(f" ✅ complete collect : {complete}")
     return {
         "messages": [AIMessage(content=result.reply, additional_kwargs={"ui_confirm": all_fields_filled and not complete})],
         "student_profile": new_profile,

@@ -118,7 +118,7 @@ def _analyze_chapters(state: dict, llm_client: LLMClient) -> dict:
 
 
 def build_knowledge(state: ExamState, llm_client: LLMClient) -> dict:
-    print(" ================================  final build_knowledge  ================================\n"*2)
+    print(" ==== start ✅ final build_knowledge  ================================\n"*2)
 
 
     if state.get("completed_build_knowlege", False):
@@ -201,7 +201,7 @@ def build_knowledge(state: ExamState, llm_client: LLMClient) -> dict:
     warning_msg = ""
     if failed_chapters:
         warning_msg = f"\n⚠️ Lưu ý: {len(failed_chapters)} chương phân tích thất bại (chương {', '.join(failed_chapters)}), đề thi có thể thiếu chiều sâu ở các chương này."
-
+    print("✅ done build knowledge ✅")
     return {
         "knowledge_scores":         knowledge_scores,
         "knowledge_profile":        knowledge_profile,

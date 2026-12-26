@@ -37,7 +37,7 @@ def _cascade_retrieve_chapter(retriever, query: str, ch_id: str, subject: str, s
 
 
 def retrieve_docs(state: ExamState, llm_client: LLMClient, retriever) -> dict:
-    print(" ---------------------- file retrieve_docs.py ---------------------- \n"*2)
+    print(" ---------------------- ✅ start retrieve_docs.py ---------------------- \n"*2)
 
     if state.get("retrieve_complete", False):
         return {"current_step": "retrieve_docs"}
@@ -78,6 +78,8 @@ def retrieve_docs(state: ExamState, llm_client: LLMClient, retriever) -> dict:
     chunks = [{"content": d.page_content, "metadata": d.metadata} for d in all_docs]
 
     print(f">>> retrieve_docs: {len(chunks)} chunks sau 2 round")
+
+    print("✅ done retriverdoc 2 ")
 
     return {
         "retrieved_chunks":  chunks,

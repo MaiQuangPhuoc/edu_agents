@@ -67,7 +67,7 @@ def _get_chunks(retrieved_chunks: list, ch_id: str, bai_names: set) -> str:
     return "\n---\n".join(c["content"][:600] for c in (matched or ch)[:6])
 
 def build_specs(state: ExamState, llm_client: LLMClient) -> dict:
-    print(">>> [Node] build_specs")
+    print(" ========== ✅ start build_specs =========\n"*2)
 
     if state.get("specs_done", False):
         print("build_specs xong")
@@ -133,7 +133,7 @@ def build_specs(state: ExamState, llm_client: LLMClient) -> dict:
         id_counter += len(frames)
 
     specs_json = json.dumps(all_specs, ensure_ascii=False, indent=2)
-    print(f">>> build_specs hoàn tất: {len(all_specs)} specs")
+    print(f" ✅ done build_specs hoàn tất: {len(all_specs)} specs ✅")
 
     return {
         # "messages":       [AIMessage(content=specs_json)],

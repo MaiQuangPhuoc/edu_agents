@@ -1,7 +1,7 @@
 # src/modules/rag/retrievers.py
 import os
 import sys
-print("Python đang chạy:", sys.executable)
+print("Python retrieval2 đang chạy:", sys.executable)
 # os.environ["FASTEMBED_CACHE_PATH"] = r"C:\Users\Phuoc\fastembed_cache"
 import logging
 import torch

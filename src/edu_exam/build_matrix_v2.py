@@ -110,7 +110,7 @@ def _format_quota(scores_ch: dict, so_cau_ch: int) -> str:
     return count_question
 
 def build_matrix(state: ExamState, llm_client: LLMClient) -> dict:
-    print(" ================================  file build_matrix  ================================\n"*2)
+    print(" ================================ ✅start file build_matrix  ================================\n"*2)
 
     if state.get("matrix_done", False):
         print(" matrix xonggggggggg.")
@@ -211,6 +211,7 @@ def build_matrix(state: ExamState, llm_client: LLMClient) -> dict:
         f"Bạn có góp ý gì không? (không thì 'xác nhận' để tiếp tục)"
     ))
 
+    print("✅ done build matrix ✅")
     return {
         "messages":     [ai_message],
         "exam_matrix":  matrix,
