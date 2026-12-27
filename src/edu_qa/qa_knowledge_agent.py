@@ -51,10 +51,14 @@ async def run_qa_knowledge_agent(state: QAState, retriever, llm_client: LLMClien
     used_web_map: dict[str, bool] = {}
 
     for sq in router_output.sub_queries:
-        docs = run_cascade_retrieve(retriever, sq.retrieval_query, subject)
+        docs = run_cascade_retrieve(
+            retriever, sq.retrieval_query, subject, state.retrieval_mode
+        )
         used_web = False
         if not docs:
-            docs = web_fallback(retriever, sq.retrieval_query, subject)
+            docs = web_fallback(
+                retriever, sq.retrieval_query, subject, state.retrieval_mode
+            )
             used_web = bool(docs)
         all_chunks_map[sq.id] = docs_to_chunks(docs)
         used_web_map[sq.id] = used_web
@@ -111,14 +115,19 @@ async def run_qa_knowledge_agent(state: QAState, retriever, llm_client: LLMClien
 
 
 async def answer_subquery_as_theory(
-    sub_query, subject: str, chat_history_text: str, retriever, llm_client: LLMClient
+    sub_query, subject: str, chat_history_text: str, retriever, llm_client: LLMClient,
+    retrieval_mode: str = "fast",
 ) -> tuple[str, list, bool]:
     """Trả lời 1 sub_query theo đúng luồng lý thuyết (dùng lại khi Solve Agent không tìm
     được tool phù hợp). Trả về (answer, chunks, used_web)."""
-    docs = run_cascade_retrieve(retriever, sub_query.retrieval_query, subject)
+    docs = run_cascade_retrieve(
+        retriever, sub_query.retrieval_query, subject, retrieval_mode
+    )
     used_web = False
     if not docs:
-        docs = web_fallback(retriever, sub_query.retrieval_query, subject)
+        docs = web_fallback(
+            retriever, sub_query.retrieval_query, subject, retrieval_mode
+        )
         used_web = bool(docs)
     chunks = docs_to_chunks(docs)
 

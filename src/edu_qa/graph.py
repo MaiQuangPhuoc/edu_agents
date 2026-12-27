@@ -38,7 +38,7 @@ def build_graph(
     graph.add_node("router", partial(run_qa_router_agent, llm_client=llm_client))
     graph.add_node("knowledge", partial(run_qa_knowledge_agent, retriever=retriever, llm_client=knowledge_llm))
     graph.add_node("solve", partial(run_qa_solve_agent, retriever=retriever, llm_client=knowledge_llm))
-    graph.add_node("response", partial(run_qa_response_agent, llm_client=llm_client))
+    graph.add_node("response", partial(run_qa_response_agent, llm_client=knowledge_llm))
     graph.add_node("clarify", run_clarify_node)
 
     graph.set_entry_point("router")

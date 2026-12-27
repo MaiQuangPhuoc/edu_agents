@@ -40,6 +40,7 @@ LABELS = {
 
 class Create(BaseModel):
     mode: Literal["qa", "exam", "planning"] = "qa"
+    rerank_mode: Literal["fast", "deep"] = "fast"
 
 
 class Turn(BaseModel):
@@ -47,6 +48,7 @@ class Turn(BaseModel):
     request_id: str = Field(min_length=1, max_length=80)
     revision: int = Field(ge=0)
     lp_verify: bool = False
+    rerank_mode: Literal["fast", "deep"] = "fast"
 
 
 class Entry(BaseModel):
@@ -162,8 +164,10 @@ def create(body: Create):
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,80}", student_id):
         raise HTTPException(500, "EDU_UI_STUDENT_ID không hợp lệ.")
     SESSIONS[sid] = {"id": sid, "student_id": student_id, "mode": body.mode, "state": {},
-                     "revision": 0, "busy": False, "requests": {}, "lp_verify": False}
-    return {"session_id": sid, "mode": body.mode, "revision": 0, "student_id": student_id}
+                     "revision": 0, "busy": False, "requests": {}, "lp_verify": False,
+                     "rerank_mode": body.rerank_mode}
+    return {"session_id": sid, "mode": body.mode, "revision": 0, "student_id": student_id,
+            "rerank_mode": body.rerank_mode}
 
 
 @router.get("/jobs/{jid}")
@@ -204,7 +208,8 @@ def saved_path():
 def snapshot(sid: str):
     session = get_session(sid)
     return {**view(session), "busy": session["busy"], "last_job": session.get("last_job"),
-            "student_id": session["student_id"], "lp_verify": session["lp_verify"]}
+            "student_id": session["student_id"], "lp_verify": session["lp_verify"],
+            "rerank_mode": session.get("rerank_mode", "fast")}
 
 
 @router.post("/{sid}/messages")
@@ -216,6 +221,7 @@ async def message(sid: str, body: Turn):
         raise HTTPException(422, "Tin nhắn không được để trống.")
     if not session["busy"]:
         session["lp_verify"] = body.lp_verify
+        session["rerank_mode"] = body.rerank_mode
     if session["mode"] == "planning" and session["state"].get("roadmap_status") == "path_ready":
         raise HTTPException(409, "Lộ trình đã hoàn tất. Mở lộ trình hoặc tạo cuộc trò chuyện mới để lập lộ trình khác.")
     if session["mode"] == "exam" and session["state"].get("evaluate_done"):

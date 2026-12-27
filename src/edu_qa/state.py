@@ -65,6 +65,7 @@ class FormattedAnswer(BaseModel):
     
 class QAState(BaseModel):
     user_query: str = Field(..., description="vấn đề hiện tại mà người dùng đang đề cập, có thể là câu hỏi, yêu cầu giải thích, hay bài tập cần tính toán")
+    retrieval_mode: Literal["fast", "deep"] = Field(default="fast", description="Chế độ rerank tài liệu: fast hoặc deep")
     chat_history: list[ChatTurn] = Field(default_factory=list, description="Lịch sử hỏi đáp các lượt trước trong cùng phiên trò chuyện, dùng để hiểu ngữ cảnh lịch sử, chủ đề đang thảo luận, rất quan trong để xác định ý định vấn đề ngay lúc này")
     router_output: Optional[RouterOutput] = Field(default=None, description="Kết quả suy luận phân loại từ qa_router_agent")
     rag_results: list[RagResult] = Field(default_factory=list, description="Kết quả retrieve theo từng sub-query, có khi query_type='ly_thuyet'")

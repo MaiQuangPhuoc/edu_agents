@@ -1122,6 +1122,50 @@ html[data-theme="dark"] .chat-body[data-mode="planning"] {
   color: var(--mode-accent);
 }
 
+.chat-body .rerank-picker {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 3px;
+  height: 35px;
+  padding: 0 7px;
+  border: 1px solid color-mix(in srgb, var(--mode-accent) 17%, var(--app-line));
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--app-panel) 77%, var(--mode-soft));
+  color: var(--mode-accent);
+}
+
+.chat-body .rerank-picker[hidden] {
+  display: none;
+}
+
+.chat-body .rerank-picker svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.chat-body .rerank-picker select {
+  width: 48px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--app-text);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.chat-body .rerank-picker:focus-within {
+  border-color: var(--mode-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mode-accent) 12%, transparent);
+}
+
 .chat-body .composer-row .send-button {
   border-radius: 13px;
   background: linear-gradient(145deg, color-mix(in srgb, var(--mode-accent) 90%, #fff), var(--mode-accent));

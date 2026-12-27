@@ -2,7 +2,7 @@ import sys, os
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
 from src.edu_qa.state import QAState, ChatTurn
-MAX_HISTORY_TURNS = 5
+MAX_HISTORY_TURNS = 6
 
 def build_history_text(state: QAState) -> str:
     """Tạo chuỗi lịch sử hội thoại từ state.chat_history, dùng chung cho mọi prompt cần ngữ cảnh."""

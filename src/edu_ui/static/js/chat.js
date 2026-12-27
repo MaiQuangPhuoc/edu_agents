@@ -21,6 +21,8 @@
   const actionMenu = $('#action-menu');
   const actionToggle = $('#action-toggle');
   const voiceButton = $('#voice-input');
+  const rerankPicker = $('#rerank-picker');
+  const rerankSelect = $('#rerank-mode');
   const demoMarkup = $('.chat-demo')?.cloneNode(true);
   const demoSourcesMarkup = sourcesList?.cloneNode(true);
   const appShell = $('.app-shell');
@@ -37,6 +39,8 @@
       actionMenu,
       actionToggle,
       voiceButton,
+      rerankPicker,
+      rerankSelect,
       appShell
     ].every(Boolean)
   ) {
@@ -55,7 +59,7 @@
     if (!warning.parentNode) form.before(warning);
     return;
   }
-  let mode = 'qa', revision = 0;
+  let mode = 'qa', revision = 0, rerankMode = 'fast';
   const chip = $('#workflow-chip');
   const modeNames = {qa: 'Hỏi đáp & giải bài', exam: 'Tạo bài kiểm tra', planning: 'Lập lộ trình học'};
   function showMode() {
@@ -65,6 +69,7 @@
       button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
     });
     $('#workflow-options').hidden = mode !== 'planning';
+    rerankPicker.hidden = mode !== 'qa';
     const welcome = $('.wf-welcome-text');
     if (welcome) {welcome.replaceChildren(F.rich('div', '', mode === 'planning' ? '**Chào bạn!**\n\nMình sẽ cùng bạn xác định mục tiêu, làm bài đầu vào và xây dựng lộ trình học phù hợp.\n\nBạn muốn cải thiện môn học nào?' : mode === 'exam' ? '**Chào bạn!**\n\nBạn muốn tạo bài kiểm tra môn nào? Mình sẽ giúp bạn chọn phạm vi, số câu và độ khó.' : '**Chào bạn!**\n\nMình có thể giải thích lý thuyết, cùng bạn giải bài tập hoặc tìm tài liệu học tập.\n\nHôm nay bạn muốn học điều gì?'));}
   }
@@ -352,6 +357,15 @@
     );
   }
 
+  rerankSelect.addEventListener('change', () => {
+    rerankMode = rerankSelect.value === 'deep' ? 'deep' : 'fast';
+    const conversations = readConversations();
+    const conversation = conversations.find(item => item.id === activeConversationId);
+    if (!conversation) return;
+    conversation.rerank_mode = rerankMode;
+    writeConversations(conversations);
+  });
+
   function ensureActiveConversation(title) {
     if (activeConversationId) {
       const current = getActiveConversation();
@@ -363,6 +377,7 @@
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       title: title.slice(0, 64),
       session_id: sessionId, mode, revision,
+      rerank_mode: rerankMode,
       messages: [],
       sources: []
     };
@@ -386,6 +401,7 @@
 
     conversation.messages.push({ role, content, payload });
     conversation.mode = mode; conversation.revision = revision; conversation.lp_verify = $('#verify-resources').checked;
+    conversation.rerank_mode = rerankMode;
     if (sources) conversation.sources = sources;
     conversation.session_id = sessionId;
     conversation.updated_at = Date.now();
@@ -411,7 +427,10 @@
 
     activeConversationId = conversation.id;
     sessionId = conversation.session_id || null;
-    mode = conversation.mode || 'qa'; revision = conversation.revision || 0; $('#verify-resources').checked = Boolean(conversation.lp_verify); showMode();
+    mode = conversation.mode || 'qa'; revision = conversation.revision || 0;
+    rerankMode = conversation.rerank_mode === 'deep' ? 'deep' : 'fast';
+    rerankSelect.value = rerankMode;
+    $('#verify-resources').checked = Boolean(conversation.lp_verify); showMode();
     messages.replaceChildren();
     for (const message of conversation.messages) {
       if (
@@ -610,11 +629,11 @@
   }
   function storeSubmission(body) {
     const all = readConversations(), c = all.find(x => x.id === activeConversationId);
-    if (c) {c.pending_request = body; c.session_id = sessionId; c.mode = mode; c.revision = revision; writeConversations(all);}
+    if (c) {c.pending_request = body; c.session_id = sessionId; c.mode = mode; c.rerank_mode = rerankMode; c.revision = revision; writeConversations(all);}
   }
   function storePending(jobId) {
     const all = readConversations(), c = all.find(x => x.id === activeConversationId);
-    if (c) {c.pending_request = null; c.pending_job = jobId; c.session_id = sessionId; c.mode = mode; c.revision = revision; writeConversations(all);}
+    if (c) {c.pending_request = null; c.pending_job = jobId; c.session_id = sessionId; c.mode = mode; c.rerank_mode = rerankMode; c.revision = revision; writeConversations(all);}
   }
   function acceptResult(payload) {
     sessionId = payload.session_id || sessionId; revision = payload.revision ?? revision;
@@ -638,6 +657,10 @@
       const snapshot = await F.api(`/api/ui/workflows/${sessionId}`);
       if (sessionId !== expected) return;
       $('#verify-resources').checked = Boolean(snapshot.lp_verify);
+      if (!getActiveConversation()?.rerank_mode) {
+        rerankMode = snapshot.rerank_mode === 'deep' ? 'deep' : 'fast';
+        rerankSelect.value = rerankMode;
+      }
       if (snapshot.student_id) localStorage.setItem('eduagent-student-id', snapshot.student_id);
       if (snapshot.busy || getActiveConversation()?.pending_job) {
         const jid = snapshot.last_job || getActiveConversation()?.pending_job;
@@ -679,13 +702,19 @@
     activeController = controller; sendButton.disabled = input.disabled = true;
     try {
       if (!sessionId) {
-        const created = await F.api('/api/ui/workflows', {mode}, controller.signal);
+        const created = await F.api('/api/ui/workflows', {mode, rerank_mode: rerankMode}, controller.signal);
         if (current !== requestId) return;
         sessionId = created.session_id; revision = created.revision;
         localStorage.setItem('eduagent-student-id', created.student_id);
       }
       const requestKey = F.id();
-      const body = {message: text, revision, request_id: requestKey, lp_verify: $('#verify-resources').checked};
+      const body = {
+        message: text,
+        revision,
+        request_id: requestKey,
+        lp_verify: $('#verify-resources').checked,
+        rerank_mode: rerankMode
+      };
       storeSubmission(body);
       const job = await F.api(`/api/ui/workflows/${sessionId}/messages`, body, controller.signal);
       if (current !== requestId) return;

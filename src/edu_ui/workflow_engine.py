@@ -79,7 +79,15 @@ class Engine:
             if not state:
                 from src.edu_qa.state import QAState
                 state = QAState(user_query=text).model_dump()
-            state.update(user_query=text, router_output=None, rag_results=[], solve_results=[], final_answer=None, suggestions=[])
+            state.update(
+                user_query=text,
+                retrieval_mode=session.get("rerank_mode", "fast"),
+                router_output=None,
+                rag_results=[],
+                solve_results=[],
+                final_answer=None,
+                suggestions=[],
+            )
         else:
             if not state and session["mode"] == "exam":
                 from src.edu_exam.run_exam_v2 import build_initial_state
@@ -104,3 +112,7 @@ class Engine:
 
 
 engine = Engine()
+
+# ta sẽ sửa phần qa_solve_agent.py như sau : 1 prompt : kiểm tra câu trả lời có đúng yêu cầu hay giải đáp dược vấn đề cho người dùng chưa. nếu là trắc nghiệm ABC D thì chọn không có đáp án mới trả lời theo suy luận riêng , và dùng llm deepseek tính thay cho solve_agent lun 
+# tính thì cần prompt , tools , prompt bổ sung , đáp án solve đưa ra và dùng deepseek tính , tức là solve tính dược được thì response làm , 
+# tìm tools cho solve chỉ 1 vòng , top 3 khong nhiều vòng 

@@ -10,29 +10,26 @@ from src.edu_qa.qa_knowledge_agent import answer_subquery_as_theory
 from src.edu_qa.qa_memory import build_history_text
 
 TOOLS_TOP_K = 3
-TOOLS_SCORE_THRESHOLD_1 = 0.6
-TOOLS_SCORE_THRESHOLD_2 = 0.4
 
 
-def _select_candidate_tools(retriever, query: str) -> list:
-    """Rerank top-3 tool cho câu hỏi trong collection 'tools', cascade threshold 0.6 -> 0.4.
-    Trả về list tool object (rỗng nếu không tool nào đạt ngưỡng dù đã hạ threshold)."""
-    docs = retriever.hybrid_search_tools(query, k=15)
-    reranked = retriever.rerank(query, docs, top_k=TOOLS_TOP_K)
-
-    filtered = [d for d in reranked if d.metadata.get("rerank_score", 0) >= TOOLS_SCORE_THRESHOLD_1]
-    if not filtered:
-        filtered = [d for d in reranked if d.metadata.get("rerank_score", 0) >= TOOLS_SCORE_THRESHOLD_2]
-
-    tool_names = [d.metadata.get("tool_name") for d in filtered]
+def _select_candidate_tools(retriever, query: str, retrieval_mode: str = "fast") -> list:
+    """Rerank candidate tools with the same mode/model used for QA chunks."""
+    candidate_count = 20 if retrieval_mode == "fast" else 15
+    docs = retriever.hybrid_search_tools(query, k=candidate_count)
+    reranked = retriever.rerank(
+        query, docs, top_k=TOOLS_TOP_K, mode=retrieval_mode
+    )
+    tool_names = [d.metadata.get("tool_name") for d in reranked]
     tools = [TOOL_MAP_V2[name] for name in tool_names if name in TOOL_MAP_V2]
     return tools
 
 
-async def _select_and_call_tool(question: str, retriever, llm_client: LLMClient):
+async def _select_and_call_tool(
+    question: str, retriever, llm_client: LLMClient, retrieval_mode: str = "fast"
+):
     """Rerank chọn candidate tool, LLM đọc docstring chọn 1 tool + điền tham số, gọi tool.
     Trả về (tool_name, tool_args, output, co_tool: bool)."""
-    candidate_tools = _select_candidate_tools(retriever, question)
+    candidate_tools = _select_candidate_tools(retriever, question, retrieval_mode)
 
     if not candidate_tools:
         return None, None, None, False
@@ -77,7 +74,9 @@ async def run_qa_solve_agent(state: QAState, retriever, llm_client: LLMClient) -
     solve_results = []
 
     for sq in router_output.sub_queries:
-        tool_name, tool_args, output, co_tool = await _select_and_call_tool(sq.text, retriever, llm_client)
+        tool_name, tool_args, output, co_tool = await _select_and_call_tool(
+            sq.text, retriever, llm_client, state.retrieval_mode
+        )
 
         if co_tool:
             solve_results.append(SolveResult(
@@ -91,7 +90,8 @@ async def run_qa_solve_agent(state: QAState, retriever, llm_client: LLMClient) -
             ))
         else:
             answer, chunks, used_web = await answer_subquery_as_theory(
-                sq, "Toán 10", chat_history_text, retriever, llm_client
+                sq, "Toán 10", chat_history_text, retriever, llm_client,
+                state.retrieval_mode,
             )
             solve_results.append(SolveResult(
                 sub_query_id=sq.id,

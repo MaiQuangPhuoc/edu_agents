@@ -5,13 +5,11 @@ from langchain_core.documents import Document
 from src.edu_qa.state import RetrievedChunk
 from src.edu_qa.tools.web_search_tool import web_search_edu
 
-# retriever's CrossEncoder trả score 0-1
-ROUND1_K, ROUND1_TOPK, ROUND1_SCORE = 10, 3, 0.6
-ROUND2_K, ROUND2_TOPK, ROUND2_SCORE = 15, 5, 0.6
-WEB_TOPK, WEB_SCORE = 3, 0.5
-
-TOOLS_TOP_K = 3
-TOOLS_SCORE_THRESHOLD = 0.3
+RETRIEVAL_PROFILES = {
+    "fast": {"candidate_k": 20, "top_k": 5, "score_threshold": 0.5},
+    "deep": {"candidate_k": 15, "top_k": 3, "score_threshold": 0.5},
+}
+WEB_TOPK = 3
 
 # filter chunk not duplicate by chunk_id, then sort by score descending, then take top-k
 def dedupe_by_chunk_id(docs: list[Document]) -> list[Document]:
@@ -28,26 +26,38 @@ def dedupe_by_chunk_id(docs: list[Document]) -> list[Document]:
 
 
 # Retrieve, rerank, and filter documents based on a score threshold
-def retrieve_rerank_filter(retriever, query: str, subject: str, k: int, top_k: int, score_threshold: float) -> list[Document]:
-    docs = retriever.hybrid_search_qa(query, k=k, subject=subject)
-    reranked = retriever.rerank(query, docs, top_k=top_k)
-    filtered = [d for d in reranked if d.metadata.get("rerank_score", 0) >= score_threshold]
+def _profile(mode: str) -> dict:
+    try:
+        return RETRIEVAL_PROFILES[mode]
+    except KeyError as error:
+        raise ValueError(f"Chế độ retrieval không hợp lệ: {mode}") from error
+
+
+def retrieve_rerank_filter(
+    retriever, query: str, subject: str, mode: str = "fast"
+) -> list[Document]:
+    profile = _profile(mode)
+    docs = retriever.hybrid_search_qa(
+        query, k=profile["candidate_k"], subject=subject
+    )
+    reranked = retriever.rerank(query, docs, top_k=profile["top_k"], mode=mode)
+    filtered = [
+        d for d in reranked
+        if d.metadata.get("rerank_score", 0) >= profile["score_threshold"]
+    ]
     return dedupe_by_chunk_id(filtered)
 
 
-def run_cascade_retrieve(retriever, query: str, subject: str) -> list[Document]:
-    round1 = retrieve_rerank_filter(retriever, query, subject, ROUND1_K, ROUND1_TOPK, ROUND1_SCORE)
-    if round1:
-        return round1
-
-    round2 = retrieve_rerank_filter(retriever, query, subject, ROUND2_K, ROUND2_TOPK, ROUND2_SCORE)
-    if round2:
-        return round2
-
-    return []
+def run_cascade_retrieve(
+    retriever, query: str, subject: str, mode: str = "fast"
+) -> list[Document]:
+    return retrieve_rerank_filter(retriever, query, subject, mode)
 
 
-def web_fallback(retriever, query: str, subject: str) -> list[Document]:
+def web_fallback(
+    retriever, query: str, subject: str, mode: str = "fast"
+) -> list[Document]:
+    profile = _profile(mode)
     web_results = web_search_edu.invoke({"query": query, "subject": subject, "max_results": WEB_TOPK})
     if not web_results:
         return []
@@ -59,8 +69,13 @@ def web_fallback(retriever, query: str, subject: str) -> list[Document]:
         )
         for r in web_results
     ]
-    reranked = retriever.rerank(query, web_docs, top_k=WEB_TOPK)
-    return [d for d in reranked if d.metadata.get("rerank_score", 0) >= WEB_SCORE]
+    reranked = retriever.rerank(
+        query, web_docs, top_k=profile["top_k"], mode=mode
+    )
+    return [
+        d for d in reranked
+        if d.metadata.get("rerank_score", 0) >= profile["score_threshold"]
+    ]
 
 
 def docs_to_chunks(docs: list[Document]) -> list[RetrievedChunk]:
@@ -80,10 +95,13 @@ def docs_to_chunks(docs: list[Document]) -> list[RetrievedChunk]:
     return chunks
 
 
-def retrieve_tools(retriever, query: str, top_k: int = TOOLS_TOP_K) -> list[Document]:
+def retrieve_tools(
+    retriever, query: str, top_k: int = 3, mode: str = "fast"
+) -> list[Document]:
     """Rerank top-k tool phù hợp nhất từ collection tools, dựa trên query (sub_query.text + context)."""
-    docs = retriever.hybrid_search_tools(query, k=15)
-    reranked = retriever.rerank(query, docs, top_k=top_k)
+    profile = _profile(mode)
+    docs = retriever.hybrid_search_tools(query, k=profile["candidate_k"])
+    reranked = retriever.rerank(query, docs, top_k=top_k, mode=mode)
     return reranked
 
 print(" qa_retrieval_utils.py loaded successfully")

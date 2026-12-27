@@ -6,6 +6,7 @@ print("Python retrieval2 đang chạy:", sys.executable)
 import logging
 import torch
 import time
+import threading
 from langchain_qdrant import QdrantVectorStore, RetrievalMode, FastEmbedSparse
 from langchain_core.embeddings import Embeddings
 from langchain_core.documents import Document
@@ -15,6 +16,10 @@ from sentence_transformers import CrossEncoder
 from fastembed import LateInteractionTextEmbedding
 # import numpy as np
 logger = logging.getLogger(__name__)
+RERANKER_MODELS = {
+    "fast": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "deep": "BAAI/bge-reranker-v2-m3",
+}
 
 
 class VectorStoreRetriever:
@@ -26,8 +31,7 @@ class VectorStoreRetriever:
         collection_name: str = "tools",
         tools_collection_name: str | None = None,
         top_k: int = 10,
-        reranker_model = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
-        # reranker_model = "BAAI/bge-reranker-v2-m3",
+        reranker_model = RERANKER_MODELS["fast"],
         enable_colbert_prefilter: bool = False,
         colbert_model: str = "colbert-ir/colbertv2.0",
     ):
@@ -89,24 +93,47 @@ class VectorStoreRetriever:
         self.enable_colbert_prefilter = enable_colbert_prefilter
         self._colbert = LateInteractionTextEmbedding(colbert_model) if enable_colbert_prefilter else None
 
-        # Reranker: thử GPU trước, lỗi (hết VRAM...) thì chuyển CPU
+        # Load the default reranker immediately; load the other mode on demand.
         self._reranker_name = reranker_model
+        self._rerankers = {}
+        self._reranker_lock = threading.Lock()
+        self._reranker = self._load_reranker(reranker_model)
+        self._rerankers[reranker_model] = self._reranker
+
+    @staticmethod
+    def _load_reranker(model_name: str):
         device = "cuda" if torch.cuda.is_available() else "cpu"
         try:
-            self._reranker = CrossEncoder(reranker_model, device=device)
+            reranker = CrossEncoder(model_name, device=device)
             if device == "cuda":
-                self._reranker.model.half()
+                reranker.model.half()
         except Exception as e:
             print(f"[reranker] {device} lỗi ({type(e).__name__}: {str(e)[:100]}) -> dùng CPU")
-            self._load_reranker_cpu()
+            if device == "cuda":
+                torch.cuda.empty_cache()
+            reranker = CrossEncoder(model_name, device="cpu")
             device = "cpu"
-        print(f"Using device: {device}")
+        print(f"Using reranker {model_name} on {device}")
+        return reranker
 
-    def _load_reranker_cpu(self):
-        self._reranker = None
+    def _get_reranker(self, mode: str | None = None):
+        model_name = self._reranker_name if mode is None else RERANKER_MODELS.get(mode)
+        if model_name is None:
+            raise ValueError(f"Chế độ rerank không hợp lệ: {mode}")
+        reranker = self._rerankers.get(model_name)
+        if reranker is not None:
+            return reranker, model_name
+        with self._reranker_lock:
+            reranker = self._rerankers.get(model_name)
+            if reranker is None:
+                reranker = self._load_reranker(model_name)
+                self._rerankers[model_name] = reranker
+        return reranker, model_name
+
+    def _load_reranker_cpu(self, model_name: str):
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
-        self._reranker = CrossEncoder(self._reranker_name, device="cpu")
+        return CrossEncoder(model_name, device="cpu")
 
 
     def filter_by_subject(self, docs: list, subject: str) -> list:
@@ -209,7 +236,14 @@ class VectorStoreRetriever:
         return out
 
 
-    def rerank(self, query: str, docs: list, top_k: int = 3, batch_size: int = 32) -> list[Document]:
+    def rerank(
+        self,
+        query: str,
+        docs: list,
+        top_k: int = 3,
+        batch_size: int = 32,
+        mode: str | None = None,
+    ) -> list[Document]:
         if not docs:
             return []
 
@@ -222,14 +256,19 @@ class VectorStoreRetriever:
 
         start = time.perf_counter()
         pairs = [[query, doc.page_content] for doc in docs]
+        reranker, model_name = self._get_reranker(mode)
         try:
-            scores = self._reranker.predict(pairs, batch_size=batch_size)
+            scores = reranker.predict(pairs, batch_size=batch_size)
         except RuntimeError as e:                 # CUDA out of memory khi chạy
             if "out of memory" not in str(e).lower():
                 raise
-            print("[reranker] hết VRAM khi chạy -> chuyển CPU")
-            self._load_reranker_cpu()
-            scores = self._reranker.predict(pairs, batch_size=8)
+            print(f"[reranker] {model_name} hết VRAM khi chạy -> chuyển CPU")
+            reranker = self._load_reranker_cpu(model_name)
+            with self._reranker_lock:
+                self._rerankers[model_name] = reranker
+                if model_name == self._reranker_name:
+                    self._reranker = reranker
+            scores = reranker.predict(pairs, batch_size=8)
         elapsed = time.perf_counter() - start
 
         ranked = sorted(zip(scores, docs), key=lambda x: x[0], reverse=True)
@@ -248,6 +287,7 @@ class VectorStoreRetriever:
         docs_list: list[list[Document]],
         top_k: int = 3,
         batch_size: int = 32,
+        mode: str | None = None,
     ) -> list[list[Document]]:
         """Rerank NHIỀU query trong 1 lần gọi predict() duy nhất.
 
@@ -272,7 +312,8 @@ class VectorStoreRetriever:
             return [[] for _ in queries]
 
         start = time.perf_counter()
-        scores = self._reranker.predict(all_pairs, batch_size=batch_size)
+        reranker, _ = self._get_reranker(mode)
+        scores = reranker.predict(all_pairs, batch_size=batch_size)
         elapsed = time.perf_counter() - start
         print(f" ========== Rerank batch: {len(all_pairs)} pairs ({len(queries)} query) -> {elapsed:.1f}s ========== ")
 
