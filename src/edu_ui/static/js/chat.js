@@ -69,7 +69,7 @@
       button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
     });
     $('#workflow-options').hidden = mode !== 'planning';
-    rerankPicker.hidden = mode !== 'qa';
+    rerankPicker.hidden = mode === 'planning';
     const welcome = $('.wf-welcome-text');
     if (welcome) {welcome.replaceChildren(F.rich('div', '', mode === 'planning' ? '**Chào bạn!**\n\nMình sẽ cùng bạn xác định mục tiêu, làm bài đầu vào và xây dựng lộ trình học phù hợp.\n\nBạn muốn cải thiện môn học nào?' : mode === 'exam' ? '**Chào bạn!**\n\nBạn muốn tạo bài kiểm tra môn nào? Mình sẽ giúp bạn chọn phạm vi, số câu và độ khó.' : '**Chào bạn!**\n\nMình có thể giải thích lý thuyết, cùng bạn giải bài tập hoặc tìm tài liệu học tập.\n\nHôm nay bạn muốn học điều gì?'));}
   }
@@ -636,6 +636,12 @@
     if (c) {c.pending_request = null; c.pending_job = jobId; c.session_id = sessionId; c.mode = mode; c.rerank_mode = rerankMode; c.revision = revision; writeConversations(all);}
   }
   function acceptResult(payload) {
+    if (typeof payload.redirect_url === 'string'
+        && payload.redirect_url.startsWith('/')
+        && !payload.redirect_url.startsWith('//')) {
+      window.location.assign(payload.redirect_url);
+      return;
+    }
     sessionId = payload.session_id || sessionId; revision = payload.revision ?? revision;
     const answer = String(payload.answer || 'Đã xử lý xong.');
     const rendered = appendMessage('bot', answer);
@@ -656,6 +662,12 @@
       }
       const snapshot = await F.api(`/api/ui/workflows/${sessionId}`);
       if (sessionId !== expected) return;
+      if (typeof snapshot.redirect_url === 'string'
+          && snapshot.redirect_url.startsWith('/')
+          && !snapshot.redirect_url.startsWith('//')) {
+        window.location.assign(snapshot.redirect_url);
+        return;
+      }
       $('#verify-resources').checked = Boolean(snapshot.lp_verify);
       if (!getActiveConversation()?.rerank_mode) {
         rerankMode = snapshot.rerank_mode === 'deep' ? 'deep' : 'fast';

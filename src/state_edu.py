@@ -152,7 +152,7 @@ class GeneratedQuestion(BaseModel):
         description=(
             "'ly_thuyet': câu hỏi kiểm tra khái niệm, định nghĩa, tính chất — trả lời bằng ghi nhớ/suy luận logic, không cần tính toán số học. "
             "'bai_tap': câu hỏi yêu cầu thực hiện phép tính, biến đổi công thức, hoặc suy luận nhiều bước để ra một kết quả số/biểu thức cụ thể. "
-            "Field này dùng để sau này định tuyến 'bai_tap' sang công cụ tính toán (SymPy) thay vì tin LLM tự tính — hiện tại LLM vẫn tự trả lời cả 2 loại."
+            "Câu hỏi được tạo và giải bằng suy luận toán học; bước evaluate sẽ kiểm chứng bài tập bằng code độc lập."
         )
     )
     do_kho: Literal[0, 1, 2] = Field(
@@ -162,9 +162,10 @@ class GeneratedQuestion(BaseModel):
     options: QuestionOptions = Field(description="Đúng 4 đáp án, chỉ 1 đáp án đúng, 3 đáp án nhiễu xuất phát từ lỗi sai thực tế của học sinh, không được trùng nhau, lưu ý nhắc lại chỉ một đáp án đúng không dược có hơn 1 đáp án đúng")
     giai_thich: str = Field(
         description=(
-            "Giải quyết vấn đề và suy luận từng bước TRƯỚC khi chọn đáp án. Với bai_tap: ghi công thức, từng bước tính, kết quả cuối, ban hãy viết ra tools tính toán bài đó sau đó áp dụng công hức hay tools viết ra để tính thật chính xác. "
-            "sau khi giải xong nếu cảm thấy đáp án chưa đủ căn cứ thì giải lại nhưng theo hướng khác thật rõ ràng một lần nữa hoặc giải xong bạn suy luận ngược từ đáp án đã chon ra đề bài lại đó là cách để kiểm chứng đúng hay là sai"
-            "Sau đó đối chiếu kết quả với từng đáp án A/B/C/D, nêu đáp án nào đúng và vì sao 3 đáp án còn lại sai. "
+            "Giải quyết vấn đề bằng suy luận từng bước TRƯỚC khi chọn đáp án; không viết hoặc gọi tools/code. "
+            "Với bai_tap: nêu công thức, phép biến đổi cần thiết và kết quả. Tự kiểm tra kết quả bằng cách giải theo hướng khác hoặc thế ngược vào đề. "
+            "Nếu kết quả suy luận không khớp lựa chọn đã định chọn, không ép kết luận: đổi cách giải; nếu đề/đáp án không nhất quán thì điều chỉnh dữ kiện số hoặc phương án rồi giải và kiểm tra lại từ đầu. "
+            "Sau đó đối chiếu kết quả với từng đáp án A/B/C/D, nêu đáp án nào đúng và vì sao các đáp án còn lại sai. "
             "Với ly_thuyet: trích đúng khái niệm/định nghĩa từ tài liệu."
         )
     )
@@ -182,6 +183,8 @@ class GeneratedQuestionBatch(BaseModel):
 # ── ExamState: chạy xuyên suốt toàn bộ pipeline ─────────────────────────────
 
 class ExamState(TypedDict):
+    retrieval_mode: Literal["fast", "deep"]
+    timing_run_id: str
     # Bước 1
     messages: Annotated[list, add_messages]
     student_profile: Optional[dict]          # StudentProfile.model_dump()

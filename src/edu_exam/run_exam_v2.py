@@ -16,6 +16,8 @@ load_dotenv()
 def build_initial_state() -> dict:
     return {
         "messages": [],
+        "retrieval_mode": "fast",
+        "timing_run_id": "",
 
         # collect_info
         "student_profile": {},
@@ -72,6 +74,7 @@ def run():
     print("Gõ 'q' để thoát\n")
 
     llm_client = LLMClient(model=env_config.model, api_provider=env_config.api_provider)
+    heavy_client = LLMClient(model=env_config.model_edu_exam, api_provider="openrouter")
 
     # Collection chung cho cả 3 môn (Toán/Văn/Sử), lọc theo metadata["subject"] ở tầng retriever
     retriever = VectorStoreRetriever(
@@ -83,7 +86,7 @@ def run():
         top_k=10,
     )
 
-    graph = create_graph(llm_client, retriever)
+    graph = create_graph(llm_client, retriever, heavy_client=heavy_client)
     state = build_initial_state()
 
     while True:

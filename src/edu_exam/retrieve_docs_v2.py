@@ -3,37 +3,33 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".
 from src.state_edu import ExamState
 from src.clients.llm import LLMClient
 from src.edu_exam.curriculum import map_scope
-
-ROUND1_K, ROUND1_TOPK, ROUND1_SCORE = 10, 3, 0.6
-ROUND2_K, ROUND2_TOPK, ROUND2_SCORE = 15, 5, 0.6
+from src.edu_qa.qa_retrieval_utils import RETRIEVAL_PROFILES
 
 
-def _retrieve_round(retriever, query: str, ch_id: str, subject: str, seen_ids: set, k: int, top_k: int, score_threshold: float):
-    """1 round: fetch (k) → lọc chapter_id → dedup chunk_id → rerank (top_k) → lọc theo score_threshold."""
-    docs = retriever.hybrid_search_qa(query, k=k, subject=subject)          # ← hybrid_search_qa, không phải hybrid_search (mới có tham số k)
+def _retrieve_chapter(
+    retriever, query: str, ch_id: str, subject: str, seen_ids: set, mode: str
+):
+    """Retrieve once, then apply the selected QA reranking profile."""
+    try:
+        profile = RETRIEVAL_PROFILES[mode]
+    except KeyError as error:
+        raise ValueError(f"Chế độ retrieval không hợp lệ: {mode}") from error
 
+    docs = retriever.hybrid_search_qa(
+        query, k=profile["candidate_k"], subject=subject
+    )
     docs = [d for d in docs if d.metadata.get("chapter_id") == ch_id]
     docs = [d for d in docs if d.metadata.get("chunk_id") not in seen_ids]
-
     if not docs:
         return []
 
-    ranked = retriever.rerank(query, docs, top_k=top_k)
-    passed = [d for d in ranked if d.metadata.get("rerank_score", 0) >= score_threshold]   # ← lọc score, rerank() không tự làm việc này
-    return passed
-
-
-def _cascade_retrieve_chapter(retriever, query: str, ch_id: str, subject: str, seen_ids: set) -> list:
-    """Round 1 hẹp trước (nhanh, ít token) — không đủ mới mở rộng Round 2."""
-    result = _retrieve_round(retriever, query, ch_id, subject, seen_ids,
-                              k=ROUND1_K, top_k=ROUND1_TOPK, score_threshold=ROUND1_SCORE)
-
-    if len(result) < ROUND1_TOPK:
-        print(f"[{ch_id}] Round 1 chỉ {len(result)}/{ROUND1_TOPK} — mở Round 2")
-        result = _retrieve_round(retriever, query, ch_id, subject, seen_ids,
-                                  k=ROUND2_K, top_k=ROUND2_TOPK, score_threshold=ROUND2_SCORE)
-
-    return result
+    ranked = retriever.rerank(
+        query, docs, top_k=profile["top_k"], mode=mode
+    )
+    return [
+        doc for doc in ranked
+        if doc.metadata.get("rerank_score", 0) >= profile["score_threshold"]
+    ]
 
 
 def retrieve_docs(state: ExamState, llm_client: LLMClient, retriever) -> dict:
@@ -45,6 +41,7 @@ def retrieve_docs(state: ExamState, llm_client: LLMClient, retriever) -> dict:
     print("=========================== run retrieve_docs ==========================="*2)
     profile = state.get("student_profile", {})
     subject = profile.get("mon_hoc", "")
+    retrieval_mode = state.get("retrieval_mode", "fast")
 
     # scope_data = map_scope(profile)
     # scope_chapters = scope_data["scope_chapters"]
@@ -69,7 +66,9 @@ def retrieve_docs(state: ExamState, llm_client: LLMClient, retriever) -> dict:
         lesson_text = ", ".join(lessons)
         query = f"kiến thức nội dung {ch_name}" + (f": {lesson_text}" if lesson_text else "")
 
-        docs = _cascade_retrieve_chapter(retriever, query, ch_id, subject, seen_ids)
+        docs = _retrieve_chapter(
+            retriever, query, ch_id, subject, seen_ids, retrieval_mode
+        )
 
         for d in docs:
             seen_ids.add(d.metadata.get("chunk_id"))
@@ -77,7 +76,7 @@ def retrieve_docs(state: ExamState, llm_client: LLMClient, retriever) -> dict:
 
     chunks = [{"content": d.page_content, "metadata": d.metadata} for d in all_docs]
 
-    print(f">>> retrieve_docs: {len(chunks)} chunks sau 2 round")
+    print(f">>> retrieve_docs: {len(chunks)} chunks ({retrieval_mode} reranking)")
 
     print("✅ done retriverdoc 2 ")
 

@@ -92,6 +92,7 @@ def collect_request(sm: dict, session: dict, subject: str, llm_client: LLMClient
 
 def initial_state(req: dict) -> dict:
     return {"messages": [], "student_profile": req["profile"], "profile_complete": True, "auto_mode": True,
+            "retrieval_mode": "fast", "timing_run_id": "",
             "scope_chapters": req["scope_chapters"], "scope_lessons": req["scope_lessons"],
             "knowledge_queue": [], "knowledge_pending": None, "knowledge_scores": req["scores"],
             "knowledge_retried": False, "retrieved_chunks": [], "retrieve_complete": False}
@@ -143,7 +144,7 @@ def run_for_enabled_session(out: dict, llm_client: LLMClient, retriever) -> dict
         return None
     sm = out["student_model"]
     subject = (out.get("lp_window") or {}).get("subject") or sm["muc_tieu"][0]["mon_hoc"]
-    heavy = LLMClient(model=env_config.model_edu_exam, api_provider=env_config.plan_provider)
+    heavy = LLMClient(model=env_config.model_edu_exam, api_provider="openrouter")
     print(f">>> Tạo bài ôn tập: {subject} | chương {session['chapter_id']} | {session['lesson']} | {session['date']}")
     res = handle_request({"payload": {"student_model": sm, "subject": subject, "session": session}}, llm_client, heavy, retriever)["payload"]
     if not res["ok"]:

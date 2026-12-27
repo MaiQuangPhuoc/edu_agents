@@ -44,7 +44,7 @@ class Engine:
             )
         elif mode == "exam":
             from src.edu_exam.graph_exam_v2 import create_graph
-            graph = create_graph(self.llm, self.retriever)
+            graph = create_graph(self.llm, self.retriever, heavy_client=self.llm_deep)
         else:
             from src.edu_planning.roadmap_graph import make_roadmap_graph
             # State is owned by the UI session; no shared student_id checkpoint.
@@ -92,6 +92,8 @@ class Engine:
             if not state and session["mode"] == "exam":
                 from src.edu_exam.run_exam_v2 import build_initial_state
                 state = build_initial_state()
+            if session["mode"] == "exam":
+                state["retrieval_mode"] = session.get("rerank_mode", "fast")
             state.setdefault("messages", []).append(HumanMessage(content=text))
             if session["mode"] == "planning":
                 state["student_id"] = session["student_id"]
@@ -106,13 +108,9 @@ class Engine:
         subject = (session["state"].get("lp_window") or {}).get("subject")
         if not subject:
             raise ValueError("Lộ trình chưa xác định môn học, không thể tạo đề cho buổi này.")
-        heavy = LLMClient(model=env_config.model_edu_exam, api_provider=env_config.plan_provider)
+        heavy = LLMClient(model=env_config.model_edu_exam, api_provider="openrouter")
         return run_exam_for_session(session["state"]["student_model"], lesson, subject,
                                     self.llm, heavy, self.retriever)
 
 
 engine = Engine()
-
-# ta sẽ sửa phần qa_solve_agent.py như sau : 1 prompt : kiểm tra câu trả lời có đúng yêu cầu hay giải đáp dược vấn đề cho người dùng chưa. nếu là trắc nghiệm ABC D thì chọn không có đáp án mới trả lời theo suy luận riêng , và dùng llm deepseek tính thay cho solve_agent lun 
-# tính thì cần prompt , tools , prompt bổ sung , đáp án solve đưa ra và dùng deepseek tính , tức là solve tính dược được thì response làm , 
-# tìm tools cho solve chỉ 1 vòng , top 3 khong nhiều vòng 

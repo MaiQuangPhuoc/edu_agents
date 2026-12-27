@@ -13,6 +13,7 @@ from src.edu_exam.build_matrix_v2 import build_matrix as _build_matrix
 from src.edu_exam.build_specs_v2 import build_specs as _build_specs
 from src.edu_exam.generate_questions_v2 import generate_questions as _generate_questions
 from src.edu_exam.evaluate_exam_v2 import evaluate_exam as _evaluate_exam
+from src.edu_exam.agent_timing import timed_agent
 
 
 def create_graph(llm_client: LLMClient, retriever, heavy_client: LLMClient | None = None) -> StateGraph:
@@ -22,13 +23,18 @@ def create_graph(llm_client: LLMClient, retriever, heavy_client: LLMClient | Non
     heavy = heavy_client or llm_client
     g = StateGraph(ExamState)
 
-    g.add_node("collect_info",       partial(_collect_info,       llm_client=llm_client))
-    g.add_node("retrieve_docs", partial(_retrieve_docs, llm_client=llm_client, retriever=retriever))   # ← bỏ top_k=5
-    g.add_node("build_knowledge",    partial(_build_knowledge,    llm_client=heavy))
-    g.add_node("build_matrix",       partial(_build_matrix,       llm_client=heavy))
-    g.add_node("build_specs",        partial(_build_specs,        llm_client=heavy))
-    g.add_node("generate_questions", partial(_generate_questions, llm_client=heavy))
-    g.add_node("evaluate_exam", partial(_evaluate_exam, llm_client=llm_client))
+    g.add_node("collect_info", timed_agent("collect_info", partial(_collect_info, llm_client=llm_client)))
+    g.add_node("retrieve_docs", timed_agent(
+        "retrieve_docs",
+        partial(_retrieve_docs, llm_client=llm_client, retriever=retriever),
+    ))
+    g.add_node("build_knowledge", timed_agent("build_knowledge", partial(_build_knowledge, llm_client=heavy)))
+    g.add_node("build_matrix", timed_agent("build_matrix", partial(_build_matrix, llm_client=heavy)))
+    g.add_node("build_specs", timed_agent("build_specs", partial(_build_specs, llm_client=heavy)))
+    g.add_node("generate_questions", timed_agent(
+        "generate_questions", partial(_generate_questions, llm_client=heavy)
+    ))
+    g.add_node("evaluate_exam", timed_agent("evaluate_exam", partial(_evaluate_exam, llm_client=heavy)))
 
     g.set_entry_point("collect_info")
 

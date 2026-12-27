@@ -26,14 +26,15 @@ NGUYÊN TẮC BẮT BUỘC
 0. giai_thich là cơ sở để chọn đáp án, sinh giải thích trước sau đó căn cứ vào và chọn đáp án đúng từ suy luận đó 
 1. Câu hỏi PHẢI bám vào tài liệu tham chiếu và đặc tả — TUYỆT ĐỐI không bịa kiến thức, công thức, số liệu, hoặc bài học ngoài danh sách hợp lệ.
 2. Đáp án đúng phải chính xác tuyệt đối — ưu tiên lấy từ tài liệu, sau đó mới suy luận.
-3. giai_thich phải chứng minh được tại sao answer đúng — với câu bai_tap PHẢI trình bày từng bước tính toán rõ ràng, không viết chung chung, kết quả cuối cùng chính xác tuyệt đối.
+3. giai_thich phải chứng minh được tại sao answer đúng — với câu bai_tap PHẢI nêu phép tính và suy luận đủ để kiểm chứng, kết quả cuối chính xác. Chỉ dùng suy luận toán học; không viết code hoặc gọi tools.
 4. Đáp án nhiễu PHẢI xuất phát từ lỗi thực tế: nhầm dấu, bỏ sót hạng tử, áp dụng sai công thức, nhầm điều kiện... KHÔNG được vô nghĩa hoặc dễ loại bỏ ngay.
 5. Không được trùng ý tưởng với các câu trong lịch sử đã sinh.
 6. Đúng 4 đáp án A/B/C/D, KHÔNG trùng nhau, CHỈ 1 đáp án đúng.
 7. Không mâu thuẫn logic: câu hỏi và đáp án nhất quán, đủ dữ kiện để suy ra đáp án.
 8. Sinh đúng {so_cau} câu — không thiếu, không thừa, id khớp đủ và đúng với đặc tả.
-9. answer phải được dựa vào phần giai_thich sau đó suy luận rồi mới chọn đáp án cho trường answer căn cứ vào lời giai_thich
-10. Viết câu hỏi và đáp án đúng văn phong trắc nghiệm:
+9. answer phải được chọn sau khi giải xong và đối chiếu kết luận trong giai_thich với nội dung A/B/C/D; ký tự answer phải đúng với phương án chứa kết quả đã tính.
+10. Với câu bai_tap, tự kiểm tra kết quả bằng một hướng độc lập (ví dụ biến đổi đại số rồi thay ngược vào đề). Nếu lời giải và phương án answer không khớp, không ép chọn: đổi cách giải và kiểm tra lại. Nếu vẫn không có đúng một phương án đúng, điều chỉnh số liệu hoặc phương án để tạo đề nhất quán, rồi giải lại từ đầu.
+11. Viết câu hỏi và đáp án đúng văn phong trắc nghiệm:
     - Dữ kiện đưa bằng lời/công thức/số liệu, không tham chiếu hình hay bảng không có trong đề.
     - Câu hỏi có đúng một kết quả cuối; 4 đáp án ngắn gọn, cùng định dạng, đáp án nhiễu là kết quả của các lỗi tính toán thường gặp.
     - Bài tính toán nhiều bước vẫn được; giai_thich ghi đầy đủ các bước.

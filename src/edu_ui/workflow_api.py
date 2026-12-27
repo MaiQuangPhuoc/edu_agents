@@ -7,6 +7,7 @@ import os
 import re
 import time
 import uuid
+from datetime import datetime
 from typing import Literal
 from urllib.parse import urlencode
 
@@ -87,9 +88,15 @@ def export_exam(session, questions):
     if any(not isinstance(q, dict) or not q.get("question") or not isinstance(q.get("options"), dict)
            or str(q.get("answer", "")) not in q["options"] for q in questions):
         raise ValueError("Đề chưa có đầy đủ câu hỏi và đáp án hợp lệ.")
-    stem = f"{slug}_ui_{uuid.uuid4().hex}"
-    save(SOURCE_DIR / f"{stem}.json", {"title": f"Bài kiểm tra {subject}", "questions": questions})
+    created_at = datetime.now()
+    stem = f"{slug}_ui_{uuid.uuid4().hex[:8]}_{created_at.strftime('%Y%m%d_%H%M%S')}"
+    title = f"Đề {subject} - {created_at.strftime('%d-%m-%Y')}"
+    save(SOURCE_DIR / f"{stem}.json", {"title": title, "questions": questions})
     return "/exams?" + urlencode({"exam": "test_exam--" + stem, "view": "take", "student_id": session["student_id"]})
+
+
+def exam_catalog_url(session):
+    return "/exams?" + urlencode({"student_id": session["student_id"]})
 
 
 def add_progress(job, name):
@@ -116,7 +123,10 @@ async def work(session, job, text=None, lesson=None):
                 if session["mode"] == "exam" and session["state"].get("evaluate_done"):
                     session["exam_url"] = export_exam(session, session["state"].get("final_exam") or session["state"].get("generated_exam"))
                 session["revision"] += 1
-                job["result"] = view(session)
+                result = view(session)
+                if session["mode"] == "exam" and session["state"].get("evaluate_done"):
+                    result["redirect_url"] = exam_catalog_url(session)
+                job["result"] = result
             job["status"] = "completed"
     except asyncio.CancelledError:
         job.update(status="failed", error="Server đã dừng tác vụ. Kiểm tra kết quả đã lưu trước khi chạy lại.")
@@ -207,9 +217,12 @@ def saved_path():
 @router.get("/{sid}")
 def snapshot(sid: str):
     session = get_session(sid)
-    return {**view(session), "busy": session["busy"], "last_job": session.get("last_job"),
-            "student_id": session["student_id"], "lp_verify": session["lp_verify"],
-            "rerank_mode": session.get("rerank_mode", "fast")}
+    result = {**view(session), "busy": session["busy"], "last_job": session.get("last_job"),
+              "student_id": session["student_id"], "lp_verify": session["lp_verify"],
+              "rerank_mode": session.get("rerank_mode", "fast")}
+    if session["mode"] == "exam" and session["state"].get("evaluate_done"):
+        result["redirect_url"] = exam_catalog_url(session)
+    return result
 
 
 @router.post("/{sid}/messages")

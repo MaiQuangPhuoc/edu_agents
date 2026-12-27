@@ -1,12 +1,14 @@
-import sys, os
+import json
+import os
+import sys
+
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 from langchain_core.messages import HumanMessage
 
 from src.clients.llm import LLMClient
-from src.edu_qa.state import QAState, SolveResult
-from src.edu_qa.paths import SOLVE_TOOL_SELECT_PROMPT_PATH
+from src.edu_qa.state import QAState, SolveResult, LLMFallbackAnswer
+from src.edu_qa.paths import SOLVE_TOOL_SELECT_PROMPT_PATH, SOLVE_LLM_FALLBACK_PROMPT_PATH
 from src.edu_qa.tools.math_tools_v2 import TOOL_MAP_V2
-from src.edu_qa.qa_knowledge_agent import answer_subquery_as_theory
 from src.edu_qa.qa_memory import build_history_text
 
 TOOLS_TOP_K = 3
@@ -27,8 +29,7 @@ def _select_candidate_tools(retriever, query: str, retrieval_mode: str = "fast")
 async def _select_and_call_tool(
     question: str, retriever, llm_client: LLMClient, retrieval_mode: str = "fast"
 ):
-    """Rerank chọn candidate tool, LLM đọc docstring chọn 1 tool + điền tham số, gọi tool.
-    Trả về (tool_name, tool_args, output, co_tool: bool)."""
+    """Rerank một lần, chọn và thực thi tối đa một tool."""
     candidate_tools = _select_candidate_tools(retriever, question, retrieval_mode)
 
     if not candidate_tools:
@@ -57,9 +58,47 @@ async def _select_and_call_tool(
     print(f"Tool output: {tool_output}")
 
     if isinstance(tool_output, str) and tool_output.startswith("LOI:"):
-        return tool_name, tool_args, None, False
+        return tool_name, tool_args, tool_output, False
 
     return tool_name, tool_args, tool_output, True
+
+
+async def _solve_with_deepseek(
+    *,
+    state: QAState,
+    llm_client: LLMClient,
+    question: str,
+    chat_history_text: str,
+    tool_name: str | None,
+    tool_args: dict | None,
+    tool_output,
+) -> LLMFallbackAnswer:
+    if tool_name and tool_args is not None:
+        tool_context = (
+            f"Tool được chọn: {tool_name}\n"
+            f"Tham số: {json.dumps(tool_args, ensure_ascii=False, default=str)}\n"
+            f"Kết quả thô: {tool_output}"
+        )
+    else:
+        tool_context = (
+            "Không tìm thấy tool phù hợp hoặc tool không chạy thành công. "
+            "Hãy tự giải bằng suy luận toán học."
+        )
+
+    template = SOLVE_LLM_FALLBACK_PROMPT_PATH.read_text(encoding="utf-8")
+    prompt_text = template.format(
+        user_query=state.user_query,
+        question=question,
+        chat_history_text=chat_history_text,
+        context="Không có tài liệu retrieval riêng cho bài tập này.",
+        tool_context=tool_context,
+    )
+    return await llm_client.ainvoke_with_retries(
+        prompt=[HumanMessage(content=prompt_text)],
+        output_model=LLMFallbackAnswer,
+        temperature=0.1,
+        num_retries=2,
+    )
 
 
 async def run_qa_solve_agent(state: QAState, retriever, llm_client: LLMClient) -> QAState:
@@ -77,31 +116,24 @@ async def run_qa_solve_agent(state: QAState, retriever, llm_client: LLMClient) -
         tool_name, tool_args, output, co_tool = await _select_and_call_tool(
             sq.text, retriever, llm_client, state.retrieval_mode
         )
-
-        if co_tool:
-            solve_results.append(SolveResult(
-                sub_query_id=sq.id,
-                tool_used=tool_name,
-                tool_input=tool_args,
-                result=str(output),
-                steps=None,
-                context_source="none",
-                verify_method="tool",
-            ))
-        else:
-            answer, chunks, used_web = await answer_subquery_as_theory(
-                sq, "Toán 10", chat_history_text, retriever, llm_client,
-                state.retrieval_mode,
-            )
-            solve_results.append(SolveResult(
-                sub_query_id=sq.id,
-                tool_used=tool_name or "none",
-                tool_input=tool_args,
-                result=answer,
-                steps=None,
-                context_source="web" if used_web else ("internal" if chunks else "none"),
-                verify_method="llm_fallback",
-            ))
+        answer = await _solve_with_deepseek(
+            state=state,
+            llm_client=llm_client,
+            question=sq.text,
+            chat_history_text=chat_history_text,
+            tool_name=tool_name,
+            tool_args=tool_args,
+            tool_output=output,
+        )
+        solve_results.append(SolveResult(
+            sub_query_id=sq.id,
+            tool_used=tool_name if co_tool else (tool_name or "none"),
+            tool_input=tool_args,
+            result=answer.ket_qua,
+            steps=answer.quy_trinh,
+            context_source="none",
+            verify_method="tool" if co_tool else "llm_fallback",
+        ))
 
     state.solve_results = solve_results
 

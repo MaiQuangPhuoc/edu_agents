@@ -18,7 +18,11 @@ def _build_raw_answers_block(state: QAState) -> str:
         for r in state.solve_results:
             header = f"Sub {r.sub_query_id} - Câu hỏi: {sub_query_map.get(r.sub_query_id, '')}"
             header += f" [tool_used={r.tool_used} | verify_method={r.verify_method} | context_source={r.context_source}]"
+            if r.tool_input:
+                header += f" [tool_input={r.tool_input}]"
             answer_line = f"Kết quả: {r.result}"
+            if r.steps:
+                answer_line += f"\nCác bước DeepSeek đã kiểm tra: {r.steps}"
             blocks.append("\n".join([header, answer_line]))
         return "\n\n".join(blocks)
 
