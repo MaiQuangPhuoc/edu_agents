@@ -81,9 +81,16 @@ def source_exams():
             continue
         chapters = list(dict.fromkeys(str(q["chuong"]).strip() for q in questions if q.get("chuong")))
         topics = list(dict.fromkeys(str(q["bai"]).strip() for q in questions if q.get("bai")))
-        created_at = None
+        created_at = raw.get("created_at") if isinstance(raw, dict) else None
+        if isinstance(created_at, str):
+            try:
+                datetime.fromisoformat(created_at.replace("Z", "+00:00"))
+            except ValueError:
+                created_at = None
+        else:
+            created_at = None
         date = re.search(r"(\d{8}_\d{6})$", path.stem)
-        if date:
+        if not created_at and date:
             try:
                 created_at = datetime.strptime(date[1], "%Y%m%d_%H%M%S").replace(tzinfo=timezone.utc).isoformat()
             except ValueError:
@@ -96,6 +103,7 @@ def source_exams():
             "description": raw.get("description", "").strip() if isinstance(raw, dict) and isinstance(raw.get("description", ""), str) else "",
             "subject": subject, "chapter": " · ".join(chapters[:3]) or "Ôn tập tổng hợp",
             "topics": topics, "source_file": f"test_exam/{path.name}", "created_at": created_at,
+            "session_id": raw.get("session_id") if isinstance(raw, dict) else None,
             "questions": [{"id": f"q{i}", "text": q["question"].strip(), "options": q["options"],
                            "answer": str(q["answer"]), "explanation": q.get("giai_thich", "")}
                           for i, q in enumerate(questions, 1)],
@@ -161,6 +169,7 @@ def list_exams(student_id: str):
                     "chapter": exam.get("chapter", ""),
                     "topics": exam.get("topics", []),
                     "created_at": exam.get("created_at"),
+                    "session_id": exam.get("session_id"),
                     "last_activity": attempt.get("submitted_at") if attempt else exam.get("created_at"),
                     "question_count": len(exam.get("questions", [])), "completed": bool(attempt)})
     return {"exams": out, "demo": demo}

@@ -123,6 +123,26 @@
   function closeAllExamMenus() {
     document.querySelectorAll('.exam-menu:not([hidden])').forEach(closeExamMenu);
   }
+  function openConversation(exam) {
+    if (!exam.session_id) {
+      message('Đề này không lưu phiên trò chuyện đã tạo.', true);
+      return;
+    }
+    let conversations;
+    try {
+      conversations = JSON.parse(localStorage.getItem('eduagent-chat-history') || '[]');
+    } catch {
+      conversations = [];
+    }
+    const conversation = Array.isArray(conversations)
+      ? conversations.find(item => item.session_id === exam.session_id)
+      : null;
+    if (!conversation) {
+      message('Phiên trò chuyện đã xóa trước đó.', true);
+      return;
+    }
+    window.location.assign(`/?conversation=${encodeURIComponent(conversation.id)}`);
+  }
   function examActions(exam) {
     const root = element('div', 'exam-card-actions');
     const trigger = element('button', 'exam-menu-trigger', '⋯');
@@ -141,14 +161,17 @@
     const remove = element('button', 'is-destructive', 'Xóa đề');
     remove.type = 'button'; remove.setAttribute('role', 'menuitem');
     remove.addEventListener('click', event => {event.stopPropagation(); closeExamMenu(menu); openDeleteDialog(exam);});
-    menu.append(edit, remove);
+    const conversation = element('button', '', 'Mở phiên trò chuyện');
+    conversation.type = 'button'; conversation.setAttribute('role', 'menuitem');
+    conversation.addEventListener('click', event => {event.stopPropagation(); closeExamMenu(menu); openConversation(exam);});
+    menu.append(edit, conversation, remove);
     trigger.addEventListener('click', event => {
       event.stopPropagation();
       const willOpen = menu.hidden;
       closeAllExamMenus();
       if (willOpen) {
         const rect = trigger.getBoundingClientRect();
-        const menuHeight = 84;
+        const menuHeight = 126;
         const top = window.innerHeight - rect.bottom < menuHeight + 12
           ? Math.max(8, rect.top - menuHeight - 5)
           : rect.bottom + 5;
@@ -166,14 +189,24 @@
   }
   function examCard(exam, index) {
     const row = element('article', 'exam-row');
-    row.append(element('span', 'exam-row-index', String(index + 1).padStart(2, '0')));
     row.append(examActions(exam));
+    const heading = element('div', 'exam-row-heading');
+    heading.append(element('span', 'exam-row-index', String(index + 1).padStart(2, '0')));
+    heading.append(element('h3', 'exam-row-title', exam.title));
+    if (exam.created_at) {
+      const date = new Date(exam.created_at);
+      if (!Number.isNaN(date.getTime())) {
+        const time = element('time', 'exam-row-time',
+          date.toLocaleTimeString('vi-VN', {hour: '2-digit', minute: '2-digit', hour12: false}));
+        time.dateTime = exam.created_at;
+        heading.append(time);
+      }
+    }
     const copy = element('div', 'exam-row-copy');
-    copy.append(element('h3', 'exam-row-title', exam.title));
     const chapter = element('p', 'exam-row-chapter', exam.description || exam.chapter || 'Ôn tập tổng hợp');
     chapter.title = chapter.textContent;
     copy.append(chapter);
-    row.append(copy);
+    row.append(heading, copy);
     const footer = element('div', 'exam-card-footer');
     footer.append(element('span', 'exam-question-count', `${exam.question_count} câu hỏi`));
     footer.append(element('span', `exam-status${exam.completed ? ' is-complete' : ''}`, exam.completed ? 'Đã hoàn thành' : 'Chưa làm'));

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block document_title %}EDUAGENT — Trợ lý học tập{% endblock %}
-{% block page_styles %}<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="/ui-static/css/chat.css?v=workflow-ui-6"><link rel="stylesheet" href="/ui-static/css/workflow.css?v=workflow-ui-11"><link rel="stylesheet" href="/ui-static/css/chat-page.css?v=chat-ui-18">{% endblock %}
-{% block page_scripts %}<script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="/ui-static/js/workflow.js?v=workflow-ui-12"></script><script defer src="/ui-static/js/chat.js?v=workflow-ui-10"></script>{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="/ui-static/css/chat.css?v=workflow-ui-7"><link rel="stylesheet" href="/ui-static/css/workflow.css?v=workflow-ui-11"><link rel="stylesheet" href="/ui-static/css/chat-page.css?v=chat-ui-19">{% endblock %}
+{% block page_scripts %}<script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="/ui-static/js/workflow.js?v=workflow-ui-13"></script><script defer src="/ui-static/js/chat.js?v=workflow-ui-12"></script>{% endblock %}
 {% block page_title %}Trợ lý AI{% endblock %}
 {% block page_description %}Không gian trò chuyện và học tập của bạn.{% endblock %}
 {% block main_class %}chat-page{% endblock %}
@@ -88,6 +88,23 @@
     <button type="button" data-mode="qa">
       <span class="menu-icon" aria-hidden="true">◇</span><span><strong>Giải thích kiến thức</strong><small>Học từng bước, dễ theo dõi</small></span>
     </button>
+    <div class="rerank-menu-section">
+      <p>Độ sâu tìm kiếm</p>
+      <div class="rerank-choice-grid">
+        <button type="button" class="rerank-choice" data-rerank="fast" aria-pressed="true">
+          <span class="menu-icon" aria-hidden="true">⚡</span><span><strong>Tìm nhanh</strong><small>Ưu tiên tốc độ</small></span>
+        </button>
+        <button type="button" class="rerank-choice" data-rerank="deep" aria-pressed="false">
+          <span class="menu-icon" aria-hidden="true">◉</span><span><strong>Tìm sâu</strong><small>Ưu tiên độ chính xác</small></span>
+        </button>
+      </div>
+    </div>
+    <label id="rerank-picker" class="rerank-picker" hidden>
+      <select id="rerank-mode" aria-label="Độ sâu tìm kiếm">
+        <option value="fast">Nhanh</option>
+        <option value="deep">Sâu</option>
+      </select>
+    </label>
   </div>
   <div id="workflow-chip" class="wf-chip" hidden><span></span><button type="button" aria-label="Bỏ chức năng">×</button></div>
   <div class="composer-row">
@@ -98,14 +115,6 @@
       <button id="voice-input" class="icon-button" type="button" aria-label="Nhập bằng giọng nói" title="Nhập bằng giọng nói">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21m-3 0h6"/></svg>
       </button>
-      <label id="rerank-picker" class="rerank-picker" title="Chọn độ sâu tìm kiếm">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M8 10.8h5.6M10.8 8v5.6"/></svg>
-        <span class="sr-only">Độ sâu tìm kiếm</span>
-        <select id="rerank-mode" aria-label="Độ sâu tìm kiếm">
-          <option value="fast">Nhanh</option>
-          <option value="deep">Sâu</option>
-        </select>
-      </label>
     </div>
     <label class="sr-only" for="chat-input">Nhập tin nhắn</label>
     <textarea id="chat-input" rows="1" placeholder="Hãy nhập vấn đề của bạn..." required autofocus></textarea>

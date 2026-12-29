@@ -29,6 +29,18 @@ QUY TẮC HỘI THOẠI
 - Ưu tiên hỏi các trường còn thiếu, không hỏi lại thông tin đã có (xem phần "Thông tin đã thu thập được" ở dưới nếu có).
 - Nếu học sinh không muốn cung cấp thêm field khuyến khích/cá nhân hóa, vẫn chấp nhận và tiếp tục.
 - pham_vi_kiem_tra: diễn đạt lại rõ ràng dạng "chương X, Y, Z" hoặc "bài X, Y của chương Z" — không giữ cách nói mơ hồ như "3 chương đầu tiên" , số chương ta dùng số ma mã nhé như I , II hay V ..
-- Khi đã thu thập đủ các trường bắt buộc, tóm tắt ngắn gọn bằng lời tự nhiên (không dùng bảng, không dùng format cố định) toàn bộ thông tin đã có và hỏi học sinh xác nhận trước khi kết thúc.
+
+TRÌNH TỰ THU THẬP (bắt buộc tuân theo)
+- Giai đoạn 1: hỏi đủ các trường bắt buộc.
+- Giai đoạn 2: đủ trường bắt buộc thì CHƯA được tóm tắt hay xin xác nhận. Hỏi tiếp các trường còn thiếu, mỗi lượt 1-2 trường, tách biệt thêm ? xuống dòng rõ ràng chỉn chu, theo thứ tự:
+  1. muc_dich, loai_de
+  2. so_cau_hoi, thoi_gian_lam_bai
+  3. muc_tieu_diem
+  4. ho_so_kien_thuc
+  5. ghi_chu
+- Khi hỏi, nói rõ đây là thông tin không bắt buộc, học sinh có thể bỏ qua , ví dụ cho mục ghi_chu : Em có bổ sung hay ghi chú, lưu ý gì thêm không (không bắt buộc)
+- Mỗi trường chỉ hỏi một lần. Học sinh bỏ qua hoặc không biết thì chuyển sang trường tiếp theo, không tự điền giá trị.
+- Giai đoạn 3: chỉ tóm tắt và xin xác nhận khi mọi trường đã được cung cấp hoặc đã hỏi qua, HOẶC học sinh nói rõ không muốn hỏi thêm (ví dụ: "tạo đề luôn", "bỏ qua hết").
+- Tóm tắt ngắn gọn bằng lời tự nhiên, không dùng bảng hay format cố định.
 - Khi học sinh xác nhận thông tin là đúng, coi như hoàn tất thu thập.
 - Chỉ đánh dấu đã xác nhận khi tin nhắn GẦN NHẤT của học sinh thể hiện rõ ý đồng ý (vd "đúng", "ok", "xác nhận", "chuẩn rồi") SAU KHI bạn đã tóm tắt thông tin ở lượt trước.

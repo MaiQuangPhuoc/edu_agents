@@ -1141,3 +1141,35 @@ Cũng có trường hợp không tìm được giá trị nào của biến làm
 
 ---
 
+Người dùng: mệnh đề toán học có các dạng nào , ví dụ (14:42:51 29/12/2026)
+
+Hệ thống: Trong toán học, mệnh đề có các dạng chính sau (theo tài liệu):
+
+1. Mệnh đề chứa kí hiệu ∀ (đọc là "với mọi") và mệnh đề chứa kí hiệu ∃ (đọc là "tồn tại"). Tổng quát, hai loại mệnh đề này có dạng:
+- "∀ x ∈ M, P(x)"
+- "∃ x ∈ M, P(x)"
+với M là một tập hợp, P(x) là một mệnh đề chứa biến.
+Ví dụ: (2) ∀ x ∈ ℝ, x² ≥ 0; (3) ∃ x ∈ ℤ, x + x = 0.
+Cách xét đúng/sai: "∀ x ∈ M, P(x)" đúng nếu với mọi x₀ ∈ M, P(x₀) đúng; "∃ x ∈ M, P(x)" đúng nếu có x₀ ∈ M sao cho P(x₀) đúng.
+
+2. Mệnh đề kéo theo dạng P ⇒ Q. Các định lí trong toán học thường có dạng này: P là giả thiết, Q là kết luận; P là điều kiện đủ để có Q, còn Q là điều kiện cần để có P.
+Ví dụ: Định lí "Nếu tứ giác ABCD là hình chữ nhật thì hai đường chéo bằng nhau" có thể phát biểu lại: "Tứ giác ABCD có hai đường chéo bằng nhau là điều kiện cần để nó là hình chữ nhật" hoặc "Tứ giác ABCD là hình chữ nhật là điều kiện đủ để hai đường chéo bằng nhau".
+
+Ngoài ra, khi xét tính đúng sai của mệnh đề chứa ∀, ∃ ta còn viết được mệnh đề phủ định. Ví dụ: mệnh đề "∀ x ∈ ℝ, x² + 2x + 2 > 0" là mệnh đề đúng (vì x² + 2x + 2 = (x + 1)² + 1 > 0 với mọi x), và mệnh đề phủ định của nó là "∃ x ∈ ℝ, x² + 2x + 2 ≤ 0". (14:43:30 29/12/2026) - Chênh lệch: 38s
+
+---
+
+Người dùng: có các dạng nào (14:44:06 29/12/2026)
+
+Hệ thống: Trong toán học, mệnh đề thường được xét ở các dạng sau:
+
+1. **Mệnh đề dạng P ⇒ Q (mệnh đề kéo theo)** — đây cũng là dạng của các định lí. Trong toán học, định lí là mệnh đề đúng và thường có dạng P ⇒ Q. Khi đó: P là giả thiết, Q là kết luận; P là điều kiện đủ để có Q, còn Q là điều kiện cần để có P.
+   Ví dụ: định lí "Nếu tứ giác ABCD là hình chữ nhật thì hai đường chéo bằng nhau" có thể phát biểu lại là "Tứ giác ABCD có hai đường chéo bằng nhau là điều kiện cần để nó là hình chữ nhật" hoặc "Tứ giác ABCD là hình chữ nhật là điều kiện đủ để hai đường chéo bằng nhau".
+
+2. **Mệnh đề chứa kí hiệu ∀ và mệnh đề chứa kí hiệu ∃**, với dạng tổng quát là "∀x ∈ M, P(x)" và "∃x ∈ M, P(x)" (M là một tập hợp, P(x) là mệnh đề chứa biến). Chẳng hạn: ∀x ∈ ℝ, x² ≥ 0 hay ∃n ∈ ℕ, 2n − 1 = 0.
+   – Mệnh đề "∀x ∈ M, P(x)" đúng nếu với mọi x₀ ∈ M, P(x₀) là mệnh đề đúng.
+   – Mệnh đề "∃x ∈ M, P(x)" đúng nếu có x₀ ∈ M sao cho P(x₀) là mệnh đề đúng.
+   Ví dụ: ∀x ∈ ℝ, x² + 2x + 2 > 0 là mệnh đề đúng, có mệnh đề phủ định là ∃x ∈ ℝ, x² + 2x + 2 ≤ 0; còn ∃x ∈ ℝ, x² + 3x + 4 = 0 là mệnh đề sai. (14:44:31 29/12/2026) - Chênh lệch: 24s
+
+---
+

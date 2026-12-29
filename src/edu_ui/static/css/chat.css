@@ -380,6 +380,44 @@
   display: block;
 }
 
+.rerank-menu-section {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--app-line);
+}
+
+.rerank-menu-section > p {
+  margin: 2px 8px 7px;
+  color: var(--app-muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.rerank-choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.action-menu .rerank-choice {
+  min-width: 0;
+  padding: 8px 7px;
+  border: 1px solid var(--app-line);
+  background: color-mix(in srgb, var(--app-panel) 86%, var(--app-blue-soft));
+}
+
+.action-menu .rerank-choice[aria-pressed="true"] {
+  border-color: var(--mode-accent);
+  background: var(--mode-soft);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--mode-accent) 10%, transparent);
+}
+
+.action-menu .rerank-choice span:last-child {
+  min-width: 0;
+}
+
 .action-menu button strong {
   font-size: 10px;
 }

@@ -393,6 +393,37 @@ body.exam-body {
   padding-right: 22px;
 }
 
+.exam-body .exam-row-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-bottom: 10px;
+  padding-right: 38px;
+}
+
+.exam-body .exam-row-heading .exam-row-index {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.exam-body .exam-row-heading .exam-row-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.exam-body .exam-row-time {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border: 1px solid color-mix(in srgb, var(--app-blue) 28%, var(--app-line));
+  border-radius: 999px;
+  background: var(--app-blue-soft);
+  color: var(--app-blue);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .03em;
+}
+
 .exam-body .detail-toolbar {
   display: grid;
   grid-template-columns: 1fr auto 1fr;

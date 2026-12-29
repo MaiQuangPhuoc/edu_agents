@@ -1,0 +1,310 @@
+{
+  "title": "Đề Toán 10 - 29-12-2026",
+  "questions": [
+    {
+      "id": 1,
+      "type": "ly_thuyet",
+      "do_kho": 0,
+      "question": "Trong các phát biểu sau đây, phát biểu nào là một mệnh đề chứa biến?\n(1) \"Tam giác đều có ba góc bằng nhau.\"\n(2) \"Hôm nay trời có mưa không?\"\n(3) \"n chia hết cho 3\" (với n là số tự nhiên).\n(4) \"x + 1 > 2x\" (với x là số thực).",
+      "options": {
+        "A": "Phát biểu (3) và phát biểu (4).",
+        "B": "Phát biểu (1) và phát biểu (2).",
+        "C": "Chỉ phát biểu (3).",
+        "D": "Phát biểu (2) và phát biểu (3)."
+      },
+      "giai_thich": "Mệnh đề là phát biểu khẳng định một sự kiện, có tính đúng hoặc sai. Mệnh đề chứa biến là phát biểu phụ thuộc vào giá trị của biến nên chưa xác định được tính đúng sai khi biến chưa nhận giá trị cụ thể.\n- (1) \"Tam giác đều có ba góc bằng nhau\" là khẳng định đúng, không chứa biến → là mệnh đề.\n- (2) \"Hôm nay trời có mưa không?\" là câu hỏi → không phải mệnh đề.\n- (3) \"n chia hết cho 3\" chứa biến n → tính đúng sai phụ thuộc giá trị n cụ thể → là mệnh đề chứa biến.\n- (4) \"x + 1 > 2x\" chứa biến x → là mệnh đề chứa biến.\nVậy các phát biểu (3) và (4) là mệnh đề chứa biến → chọn A. Đáp án B sai vì (1) là mệnh đề còn (2) là câu hỏi; đáp án C sai vì bỏ sót (4); đáp án D sai vì (2) là câu hỏi không phải mệnh đề.",
+      "answer": "A",
+      "y_tuong": "Nhận dạng mệnh đề chứa biến và loại câu hỏi/câu khẳng định không chứa biến.",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Mệnh đề",
+      "dang_bai": "Nhận dạng mệnh đề và mệnh đề chứa biến",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false
+    },
+    {
+      "id": 2,
+      "type": "bai_tap",
+      "do_kho": 1,
+      "question": "Xét hai mệnh đề sau (với x là số thực):\nP: \"∀x ∈ ℝ, x² − 2x + 2 > 0\";\nQ: \"∃x ∈ ℝ, x² + 1 = 0\".\nHãy xác định tính đúng, sai của P và Q.",
+      "options": {
+        "A": "P đúng, Q đúng.",
+        "B": "P đúng, Q sai.",
+        "C": "P sai, Q đúng.",
+        "D": "P sai, Q sai."
+      },
+      "giai_thich": "Xét P: x² − 2x + 2 = (x − 1)² + 1. Vì (x − 1)² ≥ 0 với mọi số thực x nên (x − 1)² + 1 ≥ 1 > 0 với mọi x. Do đó P đúng.\nXét Q: với mọi số thực x, x² ≥ 0 nên x² + 1 ≥ 1 > 0, không thể bằng 0. Vậy không tồn tại x thực nào thỏa x² + 1 = 0, nên Q sai.\nKết luận: P đúng, Q sai → chọn B.\nCác đáp án khác sai do: A nghĩ về phương trình x² + 1 = 0 có nghiệm (nhầm dấu); C cho rằng biểu thức bậc hai x² − 2x + 2 có lúc âm (tính nhầm biệt thức); D sai cả hai chiều.",
+      "answer": "B",
+      "y_tuong": "Xét đúng/sai mệnh đề ∀ và ∃ với biểu thức bậc hai đơn giản, dùng bình phương đầy đủ và phản ví dụ.",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Mệnh đề",
+      "dang_bai": "Xác định tính đúng sai của mệnh đề chứa kí hiệu ∀, ∃",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "('P_dung', 'Q_sai')",
+      "check": "✅"
+    },
+    {
+      "id": 3,
+      "type": "ly_thuyet",
+      "do_kho": 0,
+      "question": "Mệnh đề nào sau đây là mệnh đề phủ định của mệnh đề \"∀x ∈ ℝ, x² + 1 > 0\"?",
+      "options": {
+        "A": "∀x ∈ ℝ, x² + 1 ≤ 0.",
+        "B": "∃x ∈ ℝ, x² + 1 ≤ 0.",
+        "C": "∃x ∈ ℝ, x² + 1 > 0.",
+        "D": "∀x ∈ ℝ, x² + 1 < 0."
+      },
+      "giai_thich": "Phủ định của mệnh đề \"∀x ∈ X, P(x)\" là \"∃x ∈ X, không P(x)\": đổi kí hiệu ∀ thành ∃ và phủ định điều kiện P(x). Ở đây P(x) là \"x² + 1 > 0\", phủ định là \"x² + 1 ≤ 0\". Vậy mệnh đề phủ định là \"∃x ∈ ℝ, x² + 1 ≤ 0\" → chọn B.\nĐáp án A sai vì giữ nguyên ∀ (lỗi chỉ thêm phủ định mà không đổi lượng từ). Đáp án C sai vì chỉ đổi lượng từ mà không phủ định điều kiện. Đáp án D sai vì vừa giữ ∀ vừa phủ định thành \"< 0\" (phủ định của \">\" phải là \"≤\").",
+      "answer": "B",
+      "y_tuong": "Viết mệnh đề phủ định của mệnh đề ∀, đổi lượng từ ∀→∃ và phủ định điều kiện \">\" thành \"≤\".",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Mệnh đề",
+      "dang_bai": "Phủ định mệnh đề có kí hiệu ∀, ∃",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false
+    },
+    {
+      "id": 4,
+      "type": "bai_tap",
+      "do_kho": 2,
+      "question": "Xét mệnh đề: \"Nếu 2a − 1 > 0 thì a > 0\" (với a là số thực cho trước). Mệnh đề này đúng hay sai, và vì sao?",
+      "options": {
+        "A": "Đúng, vì 2a − 1 > 0 ⇔ a > 1/2, mà a > 1/2 thì suy ra a > 0.",
+        "B": "Sai, vì chọn a = 1/2 thì 2a − 1 = 0 không thỏa điều kiện.",
+        "C": "Sai, vì a = 1/3 có 2a − 1 = −1/3 < 0 là phản ví dụ.",
+        "D": "Sai, vì có a âm vẫn thỏa 2a − 1 > 0."
+      },
+      "giai_thich": "Mệnh đề kéo theo P ⇒ Q chỉ sai khi P đúng mà Q sai; đúng trong các trường hợp còn lại.\nTa có 2a − 1 > 0 ⇔ 2a > 1 ⇔ a > 1/2. Vậy khi điều kiện P đúng thì a > 1/2, do đó a > 0 (điều kiện Q đúng). Không có trường hợp P đúng mà Q sai, nên mệnh đề đúng → chọn A.\nĐáp án B sai vì a = 1/2 làm P sai (2a − 1 = 0), trường hợp P sai không làm mệnh đề kéo theo sai. Đáp án C sai vì a = 1/3 làm P sai (2a − 1 = −1/3 < 0), không phải phản ví dụ. Đáp án D vô lí vì a < 0 ⇒ 2a − 1 < 0, không thể thỏa 2a − 1 > 0.",
+      "answer": "A",
+      "y_tuong": "Xét đúng/sai mệnh đề kéo theo \"Nếu 2a − 1 > 0 thì a > 0\" bằng biến đổi bất đẳng thức, loại phản ví dụ không hợp lệ.",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Mệnh đề",
+      "dang_bai": "Xét tính đúng sai của mệnh đề kéo theo",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "",
+      "check": "✅"
+    },
+    {
+      "id": 5,
+      "type": "ly_thuyet",
+      "do_kho": 0,
+      "question": "Tập hợp A = {x ∈ ℕ | x < 4} được viết bằng cách liệt kê các phần tử là",
+      "options": {
+        "A": "{1; 2; 3}.",
+        "B": "{0; 1; 2; 3}.",
+        "C": "{0; 1; 2; 3; 4}.",
+        "D": "{1; 2; 3; 4}."
+      },
+      "giai_thich": "Tập A gồm các số tự nhiên x nhỏ hơn 4. Số tự nhiên nhỏ hơn 4 là 0; 1; 2; 3 (chú ý 0 là số tự nhiên và 4 không nhỏ hơn 4). Vậy A = {0; 1; 2; 3} → chọn B.\nĐáp án A sai vì bỏ sót phần tử 0 (nhầm ℕ với ℕ*). Đáp án C sai vì lấy cả x = 4 (không thỏa x < 4). Đáp án D sai vì vừa bỏ sót 0 vừa lấy thêm 4.",
+      "answer": "B",
+      "y_tuong": "Chuyển tập hợp chỉ ra tính chất đặc trưng (x ∈ ℕ, x < 4) sang cách liệt kê, chú ý phần tử 0.",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Tập hợp",
+      "dang_bai": "Nhận biết phần tử và viết tập hợp theo hai cách",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false
+    },
+    {
+      "id": 6,
+      "type": "bai_tap",
+      "do_kho": 1,
+      "question": "Cho hai tập hợp A = {1; 2; 3} và B = {1; 2; 3; 4; 5}. Xét bốn mệnh đề sau:\n(I) A ⊂ B.\n(II) {1} ∈ A.\n(III) ∅ ⊂ A.\n(IV) A = {3; 1; 2}.\nCó bao nhiêu mệnh đề ĐÚNG trong bốn mệnh đề trên?",
+      "options": {
+        "A": "1 mệnh đề đúng.",
+        "B": "2 mệnh đề đúng.",
+        "C": "3 mệnh đề đúng.",
+        "D": "4 mệnh đề đúng."
+      },
+      "giai_thich": "Xét từng mệnh đề:\n(I) Mọi phần tử của A (là 1, 2, 3) đều thuộc B, nên A ⊂ B là ĐÚNG.\n(II) Mệnh đề {1} ∈ A dùng kí hiệu ∈ cho một tập hợp {1}, trong khi 1 mới là phần tử của A (đúng phải là 1 ∈ A hoặc {1} ⊂ A). Vậy (II) SAI — đây là lỗi nhầm kí hiệu ∈ với ⊂.\n(III) Tập rỗng ∅ là tập con của mọi tập hợp, nên ∅ ⊂ A là ĐÚNG.\n(IV) Hai tập hợp bằng nhau không phụ thuộc thứ tự liệt kê phần tử: {3; 1; 2} có đúng các phần tử 1, 2, 3 như A, nên A = {3; 1; 2} là ĐÚNG.\nVậy có đúng 3 mệnh đề đúng: (I), (III), (IV). Đáp án đúng là C.",
+      "answer": "C",
+      "y_tuong": "Đếm số mệnh đề đúng khi xét quan hệ tập con, kí hiệu ∈ với ⊂, tập rỗng và thứ tự liệt kê phần tử.",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Tập hợp",
+      "dang_bai": "Kiểm tra quan hệ tập con và hai tập hợp bằng nhau",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "3",
+      "check": "✅"
+    },
+    {
+      "id": 7,
+      "type": "ly_thuyet",
+      "do_kho": 0,
+      "question": "Trong các biểu thức sau đây, biểu thức nào là bất phương trình bậc nhất hai ẩn? Nếu có, hãy chỉ ra cặp hệ số (a; b) của nó.",
+      "options": {
+        "A": "2x + 3y ≥ 5, cặp hệ số (a; b) = (2; 3)",
+        "B": "xy ≤ 1, cặp hệ số (a; b) = (1; 1)",
+        "C": "x² + y > 0, cặp hệ số (a; b) = (1; 1)",
+        "D": "x + y² ≤ 4, cặp hệ số (a; b) = (1; 2)"
+      },
+      "giai_thich": "Theo định nghĩa, bất phương trình bậc nhất hai ẩn có dạng ax + by ≤ c (hoặc <, >, ≥) trong đó a, b là các số đã cho và không đồng thời bằng 0, các ẩn x, y đều có bậc 1. Xét từng biểu thức: A) 2x + 3y ≥ 5 có dạng ax + by ≥ c với a = 2, b = 3, c = 5, đúng là bất phương trình bậc nhất hai ẩn. B) xy ≤ 1 chứa hạng tử xy (bậc 2) nên không phải bất phương trình bậc nhất hai ẩn. C) x² + y > 0 chứa hạng tử x² (bậc 2) nên không phải bất phương trình bậc nhất hai ẩn. D) x + y² ≤ 4 chứa hạng tử y² (bậc 2) nên không phải bất phương trình bậc nhất hai ẩn. Vậy chỉ có đáp án A thỏa mãn định nghĩa.",
+      "answer": "A",
+      "y_tuong": "Nhận dạng bất phương trình bậc nhất hai ẩn và chỉ ra cặp hệ số (a; b), loại các biểu thức chứa xy, x², y².",
+      "chuong": "BẤT PHƯƠNG TRÌNH VÀ HỆ BẤT PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN",
+      "bai": "Bất phương trình bậc nhất hai ẩn",
+      "dang_bai": "Nhận dạng bất phương trình bậc nhất hai ẩn",
+      "chapter_id": "II",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false
+    },
+    {
+      "id": 8,
+      "type": "bai_tap",
+      "do_kho": 1,
+      "question": "Cho bất phương trình bậc nhất hai ẩn 2x − 3y ≤ 6. Trong hai cặp số (4; 1) và (1; −2), cặp số nào là nghiệm của bất phương trình đã cho?",
+      "options": {
+        "A": "Chỉ cặp (4; 1) là nghiệm",
+        "B": "Chỉ cặp (1; −2) là nghiệm",
+        "C": "Cả hai cặp số đều là nghiệm",
+        "D": "Cả hai cặp số đều không phải là nghiệm"
+      },
+      "giai_thich": "Thay lần lượt từng cặp số vào bất phương trình 2x − 3y ≤ 6. Với cặp (4; 1): x = 4, y = 1, ta có 2·4 − 3·1 = 8 − 3 = 5. So sánh 5 ≤ 6 là đúng, nên (4; 1) là nghiệm. Với cặp (1; −2): x = 1, y = −2, ta có 2·1 − 3·(−2) = 2 + 6 = 8. So sánh 8 ≤ 6 là sai, nên (1; −2) không phải là nghiệm. Vậy chỉ cặp (4; 1) là nghiệm → đáp án A. Kiểm tra lại bằng cách khác: tính 2x − 3y với (1; −2) theo thứ tự ngược (nhầm y = 1, x = −2) sẽ ra 2·(−2) − 3·1 = −7 ≤ 6 (sai vì nhầm thứ tự tọa độ), đây chính là lỗi dẫn đến đáp án nhiễu B. Đáp án C, D sai vì không thể cả hai cùng đúng hoặc cả hai cùng không nghiệm.",
+      "answer": "A",
+      "y_tuong": "Kiểm tra hai cặp số cụ thể có phải nghiệm của bất phương trình 2x − 3y ≤ 6 bằng cách thay giá trị, phân biệt cặp nghiệm và không nghiệm.",
+      "chuong": "BẤT PHƯƠNG TRÌNH VÀ HỆ BẤT PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN",
+      "bai": "Bất phương trình bậc nhất hai ẩn",
+      "dang_bai": "Kiểm tra một cặp số (x₀; y₀) có là nghiệm của bất phương trình bậc nhất hai ẩn không",
+      "chapter_id": "II",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "(4,1) nghiem | (1,-2) khong",
+      "check": "✅"
+    },
+    {
+      "id": 9,
+      "type": "ly_thuyet",
+      "do_kho": 1,
+      "question": "Xác định miền nghiệm của bất phương trình bậc nhất hai ẩn 3x + y > 6 trên mặt phẳng tọa độ được thực hiện như thế nào?",
+      "options": {
+        "A": "Vẽ đường thẳng bờ 3x + y = 6 (nét liền); miền nghiệm là nửa mặt phẳng kể cả bờ chứa điểm gốc O(0; 0)",
+        "B": "Vẽ đường thẳng bờ 3x + y = 6 (nét đứt vì dấu >); miền nghiệm là nửa mặt phẳng không kể bờ chứa điểm O(0; 0)",
+        "C": "Vẽ đường thẳng bờ 3x + y = 6 (nét đứt vì dấu >); miền nghiệm là nửa mặt phẳng không kể bờ không chứa điểm O(0; 0)",
+        "D": "Vẽ đường thẳng bờ 3x + y = 6 (nét liền); miền nghiệm là nửa mặt phẳng kể cả bờ không chứa điểm O(0; 0)"
+      },
+      "giai_thich": "Theo quy tắc biểu diễn miền nghiệm: vẽ đường thẳng ax + by = c làm bờ; vì bất phương trình có dấu > (không có dấu bằng) nên đường thẳng bờ vẽ nét đứt và miền nghiệm là nửa mặt phẳng không kể bờ. Để xác định nửa mặt phẳng nào, chọn điểm đại diện O(0; 0) (không nằm trên bờ vì 3·0 + 0 = 0 ≠ 6): thay vào 3x + y > 6 được 0 > 6 là sai, nên miền nghiệm là nửa mặt phẳng không chứa O(0; 0). Kết hợp lại: bờ nét đứt, miền nghiệm là nửa mặt phẳng không kể bờ và không chứa O(0; 0) → đáp án C. Đáp án A sai vì với dấu > phải vẽ nét đứt và không kể bờ, đồng thời O(0; 0) không thuộc miền nghiệm. Đáp án B sai vì chọn nhầm nửa mặt phẳng (chứa O). Đáp án D sai vì vẽ nét liền và kể cả bờ không đúng với dấu >.",
+      "answer": "C",
+      "y_tuong": "Xác định bờ (nét đứt hay liền), có kể bờ hay không và chọn nửa mặt phẳng nghiệm qua điểm đại diện O(0;0) cho bất phương trình có dấu >.",
+      "chuong": "BẤT PHƯƠNG TRÌNH VÀ HỆ BẤT PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN",
+      "bai": "Bất phương trình bậc nhất hai ẩn",
+      "dang_bai": "Xác định miền nghiệm của một bất phương trình bậc nhất hai ẩn",
+      "chapter_id": "II",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false
+    },
+    {
+      "id": 10,
+      "type": "bai_tap",
+      "do_kho": 2,
+      "question": "Trong các hệ sau đây, hệ nào là hệ bất phương trình bậc nhất hai ẩn?",
+      "options": {
+        "A": "Hệ gồm: 2x + y ≤ 4 và x − y > 1",
+        "B": "Hệ gồm: x + y ≤ 3 và xy > 1",
+        "C": "Hệ gồm: x − 2y < 5 và x² + y ≥ 2",
+        "D": "Hệ gồm: 3x + y ≥ 1 và x + y² ≤ 4"
+      },
+      "giai_thich": "Hệ bất phương trình bậc nhất hai ẩn gồm từ hai bất phương trình bậc nhất hai ẩn trở lên (mỗi bất phương trình có dạng ax + by ≤ c, <, >, ≥ với a, b không đồng thời bằng 0, các ẩn x, y đều bậc 1). Xét từng hệ: A) 2x + y ≤ 4 (bậc nhất hai ẩn) và x − y > 1 (bậc nhất hai ẩn) → đúng là hệ bất phương trình bậc nhất hai ẩn. B) xy > 1 chứa hạng tử xy bậc 2 → không phải bậc nhất hai ẩn, loại. C) x² + y ≥ 2 chứa x² bậc 2 → loại. D) x + y² ≤ 4 chứa y² bậc 2 → loại. Vậy chỉ hệ A thỏa mãn định nghĩa → đáp án A.",
+      "answer": "A",
+      "y_tuong": "Nhận dạng hệ bất phương trình bậc nhất hai ẩn bằng cách kiểm tra từng bất phương trình thành phần, loại hệ chứa xy, x², y².",
+      "chuong": "BẤT PHƯƠNG TRÌNH VÀ HỆ BẤT PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN",
+      "bai": "Hệ bất phương trình bậc nhất hai ẩn",
+      "dang_bai": "Nhận dạng hệ bất phương trình bậc nhất hai ẩn",
+      "chapter_id": "II",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "{'A': True, 'B': False, 'C': False, 'D': False}",
+      "check": "✅"
+    }
+  ]
+}

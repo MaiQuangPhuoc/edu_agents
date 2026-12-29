@@ -91,7 +91,12 @@ def export_exam(session, questions):
     created_at = datetime.now()
     stem = f"{slug}_ui_{uuid.uuid4().hex[:8]}_{created_at.strftime('%Y%m%d_%H%M%S')}"
     title = f"Đề {subject} - {created_at.strftime('%d-%m-%Y')}"
-    save(SOURCE_DIR / f"{stem}.json", {"title": title, "questions": questions})
+    save(SOURCE_DIR / f"{stem}.json", {
+        "title": title,
+        "questions": questions,
+        "created_at": created_at.isoformat(),
+        "session_id": session["id"],
+    })
     return "/exams?" + urlencode({"exam": "test_exam--" + stem, "view": "take", "student_id": session["student_id"]})
 
 

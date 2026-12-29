@@ -80,7 +80,10 @@ def project(session, chapter_lookup=None):
     messages = latest_messages(state)
     out["answer"] = "\n\n".join(m.content for m in messages)
     if messages and messages[-1].additional_kwargs.get("ui_confirm"):
-        out["actions"].append({"label": "Xác nhận", "value": "xác nhận đúng"})
+        action = {"label": "Xác nhận", "value": "xác nhận đúng"}
+        if mode == "exam":
+            action["one_shot"] = True
+        out["actions"].append(action)
     if mode == "exam":
         rows = interests(state, chapter_lookup) if chapter_lookup else []
         if rows:
@@ -88,7 +91,7 @@ def project(session, chapter_lookup=None):
         matrix = state.get("exam_matrix")
         if matrix and not state.get("matrix_done"):
             out.update(matrix=matrix, answer="Ma trận đề đã sẵn sàng. Bạn có thể xác nhận hoặc nhập yêu cầu chỉnh sửa.",
-                       actions=[{"label": "Xác nhận ma trận", "value": "ok"}])
+                       actions=[{"label": "Xác nhận ma trận", "value": "ok", "one_shot": True}])
         if state.get("evaluate_done") and session.get("exam_url"):
             out["actions"] = [{"label": "Xem đề", "url": session["exam_url"]}]
     else:

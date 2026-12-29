@@ -23,6 +23,7 @@
   const voiceButton = $('#voice-input');
   const rerankPicker = $('#rerank-picker');
   const rerankSelect = $('#rerank-mode');
+  const rerankButtons = [...document.querySelectorAll('#action-menu [data-rerank]')];
   const demoMarkup = $('.chat-demo')?.cloneNode(true);
   const demoSourcesMarkup = sourcesList?.cloneNode(true);
   const appShell = $('.app-shell');
@@ -69,14 +70,20 @@
       button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
     });
     $('#workflow-options').hidden = mode !== 'planning';
-    rerankPicker.hidden = mode === 'planning';
     const welcome = $('.wf-welcome-text');
     if (welcome) {welcome.replaceChildren(F.rich('div', '', mode === 'planning' ? '**Chào bạn!**\n\nMình sẽ cùng bạn xác định mục tiêu, làm bài đầu vào và xây dựng lộ trình học phù hợp.\n\nBạn muốn cải thiện môn học nào?' : mode === 'exam' ? '**Chào bạn!**\n\nBạn muốn tạo bài kiểm tra môn nào? Mình sẽ giúp bạn chọn phạm vi, số câu và độ khó.' : '**Chào bạn!**\n\nMình có thể giải thích lý thuyết, cùng bạn giải bài tập hoặc tìm tài liệu học tập.\n\nHôm nay bạn muốn học điều gì?'));}
+  }
+  function focusInput() {
+    requestAnimationFrame(() => {
+      input.focus({preventScroll: true});
+      const end = input.value.length;
+      input.setSelectionRange(end, end);
+    });
   }
   function chooseMode(next) {
     if (activeController) {showNotice('Đang xử lý; chờ kết quả trước khi đổi chức năng.'); return;}
     if (next !== mode && (sessionId || activeConversationId)) document.dispatchEvent(new CustomEvent('eduagent:new-chat'));
-    mode = next; showMode(); input.focus();
+    mode = next; showMode(); focusInput();
   }
   chip.querySelector('button').addEventListener('click', () => {chooseMode('qa'); if (!activeController) chip.hidden = true;});
   let sessionId = null;
@@ -357,13 +364,31 @@
     );
   }
 
-  rerankSelect.addEventListener('change', () => {
-    rerankMode = rerankSelect.value === 'deep' ? 'deep' : 'fast';
+  function syncRerankButtons() {
+    rerankButtons.forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.rerank === rerankMode));
+    });
+  }
+  function setRerankMode(next, persist = true) {
+    rerankMode = next === 'deep' ? 'deep' : 'fast';
+    rerankSelect.value = rerankMode;
+    syncRerankButtons();
+    if (!persist) return;
     const conversations = readConversations();
     const conversation = conversations.find(item => item.id === activeConversationId);
     if (!conversation) return;
     conversation.rerank_mode = rerankMode;
     writeConversations(conversations);
+  }
+  rerankSelect.addEventListener('change', () => {
+    setRerankMode(rerankSelect.value);
+  });
+  rerankButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      setRerankMode(button.dataset.rerank);
+      actionMenu.hidden = true;
+      actionToggle.setAttribute('aria-expanded', 'false');
+    });
   });
 
   function ensureActiveConversation(title) {
@@ -430,6 +455,7 @@
     mode = conversation.mode || 'qa'; revision = conversation.revision || 0;
     rerankMode = conversation.rerank_mode === 'deep' ? 'deep' : 'fast';
     rerankSelect.value = rerankMode;
+    syncRerankButtons();
     $('#verify-resources').checked = Boolean(conversation.lp_verify); showMode();
     messages.replaceChildren();
     for (const message of conversation.messages) {
@@ -540,7 +566,7 @@
         promptButton.dataset.actionPrompt || promptButton.dataset.prompt || '';
       actionMenu.hidden = true;
       actionToggle.setAttribute('aria-expanded', 'false');
-      input.focus();
+      focusInput();
       input.dispatchEvent(new Event('input', { bubbles: true }));
       return;
     }
@@ -554,6 +580,21 @@
       actionMenu.hidden = true;
       actionToggle.setAttribute('aria-expanded', 'false');
     }
+  });
+
+  document.addEventListener('eduagent:confirm-used', (event) => {
+    const detail = event.detail || {};
+    const all = readConversations();
+    const conversation = all.find(item => item.id === activeConversationId);
+    if (!conversation) return;
+    const bot = [...conversation.messages].reverse().find(message =>
+      message.role === 'bot'
+      && message.payload?.session_id === detail.session_id
+      && message.payload?.revision === detail.revision
+    );
+    if (!bot) return;
+    bot.payload.one_shot_used = true;
+    writeConversations(all);
   });
 
   voiceButton.addEventListener('click', () => {
@@ -679,7 +720,10 @@
         if (jid && !activeController) await watchJob(jid);
       } else if (snapshot.revision > revision) acceptResult(snapshot);
       else if (snapshot.revision === revision && snapshot.skeleton) updateCurrentSkeleton(snapshot);
-    } catch (e) {if (e.status) storeSubmission(null); showNotice(e.message);}
+    } catch (e) {
+      if (e.status) storeSubmission(null);
+      showNotice(e.status === 410 ? 'Phiên trò chuyện này đã xóa trước đó.' : e.message);
+    }
   }
   async function watchJob(jid) {
     const controller = new AbortController(), current = ++requestId;
@@ -788,6 +832,7 @@
     messages.replaceChildren();
     if (demoMarkup) messages.append(demoMarkup.cloneNode(true));
     showMode();
+    syncRerankButtons();
 
     // Xóa nguồn tài liệu.
     renderSources([]);
@@ -835,7 +880,8 @@
   restoreConversationFromUrl();
   const requestedMode = new URLSearchParams(location.search).get('mode');
   if (!activeConversationId && ['qa', 'exam', 'planning'].includes(requestedMode)) chooseMode(requestedMode);
-  input.focus();
+  window.addEventListener('pageshow', focusInput);
+  focusInput();
   async function readiness() {
     try {
       const data = await F.api('/api/ui/workflows/readiness');

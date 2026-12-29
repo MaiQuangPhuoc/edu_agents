@@ -416,7 +416,22 @@ window.EduFlow = (() => {
         b.addEventListener('click', () => document.dispatchEvent(new CustomEvent('eduagent:compose', {detail: {placeholder: 'Bạn muốn điều chỉnh mục nào trong sườn lộ trình?'}}))); actions.append(b);
       } else if (a.value) {
         const b = element('button', 'wf-primary', a.label); b.type='button';
-        b.addEventListener('click', () => send(a.value, a.label, payload)); actions.append(b);
+        if (a.one_shot && payload.one_shot_used) {
+          b.disabled = true;
+          b.textContent = 'Đã xác nhận';
+        }
+        b.addEventListener('click', () => {
+          if (a.one_shot) {
+            b.disabled = true;
+            b.textContent = 'Đã xác nhận';
+            actions.querySelectorAll('button').forEach(btn => {btn.disabled = true;});
+            document.dispatchEvent(new CustomEvent('eduagent:confirm-used', {
+              detail: {session_id: payload.session_id, revision: payload.revision}
+            }));
+          }
+          send(a.value, a.label, payload);
+        });
+        actions.append(b);
       }
     });
     const suggestions = element('div', 'wf-suggestions');

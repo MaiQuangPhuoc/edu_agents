@@ -1,0 +1,317 @@
+{
+  "title": "Đề Toán 10 - 29-12-2026",
+  "questions": [
+    {
+      "id": 6,
+      "type": "bai_tap",
+      "do_kho": 2,
+      "question": "Cho mệnh đề P: \"2a − 1 > 0\" với a là số thực cho trước; xét mệnh đề P tại giá trị a = 1/2. Mệnh đề phủ định của P, kí hiệu là P̄, và tính đúng – sai của P̄ là:",
+      "options": {
+        "A": "P̄: \"2a − 1 < 0\"; P̄ đúng tại a = 1/2.",
+        "B": "P̄: \"2a − 1 ≤ 0\"; P̄ đúng tại a = 1/2.",
+        "C": "P̄: \"2a − 1 ≥ 0\"; P̄ sai tại a = 1/2.",
+        "D": "P̄: \"2a − 1 ≠ 0\"; P̄ sai tại a = 1/2."
+      },
+      "giai_thich": "Mệnh đề phủ định của \"2a − 1 > 0\" là \"2a − 1 ≤ 0\" (đổi dấu > thành ≤, không chỉ thêm chữ \"không\"). Tại a = 1/2: 2a − 1 = 2·(1/2) − 1 = 1 − 1 = 0. Khi đó \"0 ≤ 0\" là đúng, nên P̄ đúng tại a = 1/2. Kiểm tra ngược: mệnh đề P khi đó là \"0 > 0\", sai; P sai thì P̄ đúng — phù hợp. Vậy phương án B đúng. Phương án A sai vì phủ định > thành < (thiếu trường hợp bằng 0, và tại a = 1/2 thì 0 < 0 là sai nên A không thể \"đúng\"). Phương án C sai vì giữ dấu ≥ (đó là phủ định của < chứ không phải của >) và tại a = 1/2, 0 ≥ 0 là đúng chứ không phải sai. Phương án D sai vì phủ định của > không phải ≠ (≠ là phủ định của =) và tại a = 1/2 mệnh đề \"0 ≠ 0\" là sai nên đáp án nêu \"sai\" trùng nhưng mệnh đề phủ định đã viết sai.",
+      "answer": "B",
+      "y_tuong": "Phủ định mệnh đề bất đẳng thức 2a - 1 > 0 tại giá trị a = 1/2, chọn mệnh đề phủ định đúng và đánh giá đúng/sai qua phép thử số cụ thể",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Mệnh đề",
+      "dang_bai": "Phủ định một mệnh đề và xét tính đúng sai của mệnh đề phủ định",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "2a - 1 <= 0 va Pbar dung tai a=1/2: True",
+      "check": "✅"
+    },
+    {
+      "id": 7,
+      "type": "ly_thuyet",
+      "do_kho": 0,
+      "question": "Cách viết nào sau đây đúng khi viết tập hợp bằng hình thức liệt kê phần tử hoặc chỉ ra tính chất đặc trưng?",
+      "options": {
+        "A": "Tập A = {1; 2; 2; 3} — liệt kê đủ các phần tử, mỗi phần tử chỉ viết một lần.",
+        "B": "Tập A = {x ∈ ℕ | x ≤ 3} — chỉ ra tính chất đặc trưng của các phần tử.",
+        "C": "Tập A = {x ⊂ ℕ | x ≤ 3} — chỉ ra tính chất đặc trưng của các phần tử.",
+        "D": "Tập A = {0; 1; 2} và viết thêm phần tử 4 vì 4 ∈ ℕ."
+      },
+      "giai_thich": "Tập hợp có thể viết bằng cách liệt kê các phần tử trong hai dấu ngoặc nhọn, mỗi phần tử chỉ viết một lần, hoặc chỉ ra tính chất đặc trưng dạng {x ∈ ... | ...}. Phương án B viết đúng dạng {x ∈ ℕ | x ≤ 3} (tập các số tự nhiên không vượt quá 3). Phương án A sai vì liệt kê lặp phần tử 2 hai lần (vi phạm \"mỗi phần tử chỉ viết một lần\"). Phương án C sai vì dùng dấu ⊂ thay cho dấu ∈ (phải là x ∈ ℕ). Phương án D sai vì không phải mọi số tự nhiên đều thuộc tập, tập đã chỉ định chỉ có 0; 1; 2 (và nếu muốn liệt kê đúng thì phải xác định rõ tính chất, không thể tùy ý thêm phần tử).",
+      "answer": "B",
+      "y_tuong": "Nhận biết cách viết tập hợp bằng liệt kê phần tử và bằng tính chất đặc trưng, chỉ ra lỗi lặp phần tử và dùng sai kí hiệu ∈/⊂",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Tập hợp",
+      "dang_bai": "Nhận biết và viết tập hợp bằng cách liệt kê phần tử hoặc chỉ ra tính chất đặc trưng",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false
+    },
+    {
+      "id": 8,
+      "type": "bai_tap",
+      "do_kho": 2,
+      "question": "Xét bốn mệnh đề sau về các tập hợp: (I) {a} ∈ {a, b, c, d}; (II) ∅ = {0}; (III) {a; b; c; d} = {b, a; d; c}; (IV) {a; b; c} ⊄ {a; b; c}. Số mệnh đề ĐÚNG trong bốn mệnh đề trên là:",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "3",
+        "D": "0"
+      },
+      "giai_thich": "Xét từng mệnh đề: (I) {a} là một tập hợp, không phải phần tử của {a, b, c, d} (các phần tử của tập này là a, b, c, d), nên {a} ∈ {a, b, c, d} là SAI (đúng phải là {a} ⊂ {a, b, c, d}). (II) ∅ là tập không có phần tử nào, còn {0} có một phần tử là số 0, nên ∅ ≠ {0}: mệnh đề SAI. (III) Hai tập có cùng các phần tử a, b, c, d (thứ tự và dấu phân cách không ảnh hưởng), nên {a; b; c; d} = {b, a; d; c} là ĐÚNG. (IV) Mọi tập A đều có A ⊂ A, nên {a; b; c} ⊂ {a; b; c}, do đó mệnh đề {a; b; c} ⊄ {a; b; c} là SAI. Vậy chỉ có 1 mệnh đề đúng (mệnh đề III) → phương án A. Phương án B (2) thường do học sinh nhầm (IV) đúng vì thấy hai tập 'khác cách viết'; phương án C (3) do nhầm cả (I) lẫn (IV); phương án D (0) do cho rằng (III) sai vì thứ tự phần tử khác nhau.",
+      "answer": "A",
+      "y_tuong": "Đếm số mệnh đề đúng trong bộ 4 mệnh đề về quan hệ phần tử, tập rỗng và hai tập hợp bằng nhau",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Tập hợp",
+      "dang_bai": "Kiểm tra tính đúng sai của mệnh đề về quan hệ phần tử, tập con, hai tập hợp bằng nhau",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "1",
+      "check": "✅"
+    },
+    {
+      "id": 9,
+      "type": "bai_tap",
+      "do_kho": 1,
+      "question": "Tập hợp A = {x ∈ ℝ | −2 ≤ x < 3} được viết dưới dạng kí hiệu khoảng – đoạn – nửa khoảng là:",
+      "options": {
+        "A": "A = (−2; 3]",
+        "B": "A = [−2; 3)",
+        "C": "A = (−2; 3)",
+        "D": "A = [−2; 3]"
+      },
+      "giai_thich": "Điều kiện −2 ≤ x nghĩa là x nhận cả giá trị −2 nên đầu mút −2 dùng ngoặc vuông: [−2. Điều kiện x < 3 nghĩa là x không nhận giá trị 3 nên đầu mút 3 dùng ngoặc tròn: 3). Vậy A = [−2; 3) → phương án B. Kiểm tra ngược: lấy x = −2 ∈ [−2; 3) thỏa −2 ≤ x < 3; lấy x = 3 ∉ [−2; 3) đúng vì 3 < 3 sai. Phương án A (−2; 3] sai vì loại mất điểm −2 (không thỏa −2 ≤ x với x = −2) và lại nhận cả 3 (3 < 3 sai). Phương án C (−2; 3) sai vì loại cả hai đầu mút. Phương án D [−2; 3] sai vì nhận cả x = 3 (trái với x < 3).",
+      "answer": "B",
+      "y_tuong": "Chuyển tập hợp mô tả bằng tính chất −2 ≤ x < 3 sang kí hiệu nửa khoảng, phân biệt ngoặc vuông/tròn ở hai đầu mút",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Tập hợp",
+      "dang_bai": "Đọc và viết các khoảng, đoạn, nửa khoảng trên trục số thực",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "Interval.Ropen(-2, 3)",
+      "check": "✅"
+    },
+    {
+      "id": 10,
+      "type": "ly_thuyet",
+      "do_kho": 0,
+      "question": "Cho mệnh đề P ⇒ Q. Phát biểu nào sau đây đúng về điều kiện cần, điều kiện đủ và mệnh đề đảo?",
+      "options": {
+        "A": "P là điều kiện cần để có Q; Q là điều kiện đủ để có P; mệnh đề đảo là P ⇒ Q.",
+        "B": "P là điều kiện đủ để có Q; Q là điều kiện cần để có P; mệnh đề đảo là Q ⇒ P.",
+        "C": "P là điều kiện cần và đủ để có Q; mệnh đề đảo là P ⇒ Q.",
+        "D": "P là điều kiện đủ để có Q; Q là điều kiện cần để có P; mệnh đề đảo là P ⇔ Q."
+      },
+      "giai_thich": "Theo tài liệu: mệnh đề P ⇒ Q chỉ sai khi P đúng và Q sai; khi đó P là điều kiện đủ để có Q, Q là điều kiện cần để có P. Mệnh đề đảo của P ⇒ Q là Q ⇒ P; nếu cả P ⇒ Q và Q ⇒ P đều đúng thì P và Q tương đương, kí hiệu P ⇔ Q. Do đó phương án B đúng. Phương án A sai vì đảo ngược vai trò điều kiện cần/đủ và viết sai mệnh đề đảo (đảo phải là Q ⇒ P, không phải P ⇒ Q). Phương án C sai vì \"điều kiện cần và đủ\" chỉ dùng khi cả hai chiều đều đúng (mệnh đề tương đương), không phải cho một mệnh đề kéo theo bất kì, và mệnh đề đảo viết sai. Phương án D sai ở chỗ mệnh đề đảo là Q ⇒ P chứ không phải P ⇔ Q (P ⇔ Q là kí hiệu hai mệnh đề tương đương).",
+      "answer": "B",
+      "y_tuong": "Nhận biết điều kiện cần, điều kiện đủ của mệnh đề kéo theo và phát biểu mệnh đề đảo Q ⇒ P",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Mệnh đề đảo. Hai mệnh đề tương đương",
+      "dang_bai": "Phát biểu và xét tính đúng sai mệnh đề kéo theo, mệnh đề đảo, hai mệnh đề tương đương",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false
+    },
+    {
+      "id": 1,
+      "type": "bai_tap",
+      "do_kho": 0,
+      "question": "Cho bốn phát biểu sau:\n(1) 5 là số nguyên tố.\n(2) Bạn đã làm xong bài tập chưa?\n(3) n chia hết cho 3 (với n là số tự nhiên).\n(4) x = 5 (với x là số thực).\nTrong các phát biểu trên, phát biểu nào là mệnh đề, phát biểu nào là mệnh đề chứa biến?",
+      "options": {
+        "A": "(1) là mệnh đề; (2) không phải mệnh đề; (3) và (4) là mệnh đề chứa biến.",
+        "B": "(1) và (2) là mệnh đề; (3) và (4) là mệnh đề chứa biến.",
+        "C": "(1), (3), (4) là mệnh đề chứa biến; (2) không phải mệnh đề.",
+        "D": "(1), (3), (4) là mệnh đề; (2) không phải mệnh đề."
+      },
+      "giai_thich": "Mệnh đề là câu khẳng định có tính đúng hoặc sai xác định. Câu hỏi, câu cảm thán, câu mệnh lệnh không phải là mệnh đề.\n(1) '5 là số nguyên tố' là câu khẳng định đúng (5 chỉ chia hết cho 1 và chính nó), đã nêu đối tượng cụ thể nên là mệnh đề.\n(2) 'Bạn đã làm xong bài tập chưa?' là câu hỏi nên không phải mệnh đề.\n(3) 'n chia hết cho 3' với n là số tự nhiên: câu khẳng định nhưng tính đúng sai phụ thuộc vào giá trị n (n = 6 cho đúng, n = 4 cho sai) nên là mệnh đề chứa biến.\n(4) 'x = 5' với x là số thực chưa được gán giá trị cụ thể: tính đúng sai phụ thuộc vào x nên là mệnh đề chứa biến, không phải mệnh đề.\nVậy phương án A đúng. Phương án B sai vì xếp câu hỏi (2) thành mệnh đề; phương án C sai vì coi (1) là mệnh đề chứa biến; phương án D sai vì coi (3), (4) là mệnh đề dù chưa gán giá trị cho biến.",
+      "answer": "A",
+      "y_tuong": "Phân loại 4 phát biểu (1 câu khẳng định cụ thể, 1 câu hỏi, 2 câu chứa biến) thành mệnh đề và mệnh đề chứa biến",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Mệnh đề",
+      "dang_bai": "Nhận dạng mệnh đề và mệnh đề chứa biến",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "[1, 0, 2, 2]",
+      "check": "✅"
+    },
+    {
+      "id": 2,
+      "type": "bai_tap",
+      "do_kho": 1,
+      "question": "Cho hai mệnh đề sau:\nP: 'Đại lượng 21 là số nguyên tố'.\nQ: 'Nếu 2a − 1 > 0 thì a > 0' (với a là số thực cho trước).\nXét tính đúng sai của P và Q.",
+      "options": {
+        "A": "P đúng, Q đúng.",
+        "B": "P đúng, Q sai.",
+        "C": "P sai, Q đúng.",
+        "D": "P sai, Q sai."
+      },
+      "giai_thich": "Xét P: 21 = 3.7 nên 21 chia hết cho 3 và cho 7, tức 21 là hợp số, không phải số nguyên tố. Vậy P là mệnh đề sai.\nXét Q: mệnh đề kéo theo 'Nếu P1 thì Q1' chỉ sai khi P1 đúng và Q1 sai. Giả sử 2a − 1 > 0, tức a > 1/2. Khi đó a > 1/2 > 0 nên a > 0, tức Q1 đúng. Vậy Q luôn đúng với mọi số thực a, do đó Q là mệnh đề đúng.\n(Mệnh đề kéo theo không bị coi là sai khi 2a − 1 > 0 sai, vì chỉ có trường hợp tiền đề đúng, kết luận sai mới làm mệnh đề sai.)\nKết luận: P sai, Q đúng → phương án C. Phương án D sai vì đánh giá Q sai; phương án A, B sai vì cho P đúng.",
+      "answer": "C",
+      "y_tuong": "Xét tính đúng sai của một mệnh đề số học cụ thể (21 nguyên tố) và một mệnh đề kéo theo dạng Nếu 2a − 1 > 0 thì a > 0",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Mệnh đề",
+      "dang_bai": "Xét tính đúng sai của một mệnh đề",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "P sai, Q dung",
+      "check": "✅"
+    },
+    {
+      "id": 3,
+      "type": "bai_tap",
+      "do_kho": 1,
+      "question": "Cho mệnh đề P: '15 là số nguyên tố'. Hãy phát biểu mệnh đề phủ định của P và cho biết tính đúng – sai của mệnh đề phủ định đó.",
+      "options": {
+        "A": "Mệnh đề phủ định: '15 là hợp số'; mệnh đề phủ định đúng.",
+        "B": "Mệnh đề phủ định: '15 không là số nguyên tố'; mệnh đề phủ định đúng.",
+        "C": "Mệnh đề phủ định: '15 không là số nguyên tố'; mệnh đề phủ định sai.",
+        "D": "Mệnh đề phủ định: '15 là số chẵn'; mệnh đề phủ định đúng."
+      },
+      "giai_thich": "Mệnh đề phủ định của P được kí hiệu là P̄, nội dung là 'không P': phủ định của '15 là số nguyên tố' là '15 không là số nguyên tố' (chỉ thêm chữ 'không' vào trước vị ngữ khẳng định).\nXét tính đúng sai: 15 = 3.5 nên 15 chia hết cho 3 và 5 khác 1 và khác 15, vậy 15 không là số nguyên tố. Do đó mệnh đề P sai, và mệnh đề phủ định '15 không là số nguyên tố' là mệnh đề đúng (phủ định đúng khi mệnh đề gốc sai).\nVậy phương án B đúng. Phương án C sai vì đánh giá sai tính đúng sai của mệnh đề phủ định. Phương án A sai về hình thức phủ định: '15 là hợp số' là mệnh đề tương đương thực chất nhưng không phải phát biểu phủ định 'không P' (phủ định đúng phải là '15 không là số nguyên tố'). Phương án D sai vì '15 là số chẵn' không phải mệnh đề phủ định của P.",
+      "answer": "B",
+      "y_tuong": "Phát biểu mệnh đề phủ định của '15 là số nguyên tố' và xét tính đúng sai của mệnh đề phủ định",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Mệnh đề",
+      "dang_bai": "Phủ định một mệnh đề và xét tính đúng sai của mệnh đề phủ định",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "phu dinh: 15 khong la so nguyen to; dung",
+      "check": "✅"
+    },
+    {
+      "id": 4,
+      "type": "ly_thuyet",
+      "do_kho": 0,
+      "question": "Mệnh đề phủ định của mệnh đề '∀x ∈ ℝ, x² + 1 > 0' là:",
+      "options": {
+        "A": "∀x ∈ ℝ, x² + 1 < 0.",
+        "B": "∃x ∈ ℝ, x² + 1 > 0.",
+        "C": "∃x ∈ ℝ, x² + 1 ≤ 0.",
+        "D": "∀x ∈ ℝ, x² + 1 ≤ 0."
+      },
+      "giai_thich": "Quy tắc phủ định: phủ định của mệnh đề '∀x, P(x)' là '∃x, P̄(x)'; phủ định của '∃x, P(x)' là '∀x, P̄(x)'. Nghĩa là phải đổi đồng thời lượng từ ∀ thành ∃ (hoặc ngược lại) và phủ định nội dung P(x).\nVới mệnh đề '∀x ∈ ℝ, x² + 1 > 0': đổi ∀ thành ∃ và phủ định 'x² + 1 > 0' thành 'x² + 1 ≤ 0' (phủ định của dấu > là ≤).\nDo đó mệnh đề phủ định là '∃x ∈ ℝ, x² + 1 ≤ 0' → phương án C.\nPhương án A sai vì giữ nguyên ∀ và chỉ đổi dấu > thành < (không phải phủ định đúng). Phương án B sai vì đổi lượng từ nhưng không phủ định nội dung. Phương án D sai vì giữ nguyên ∀ (chỉ phủ định nội dung).",
+      "answer": "C",
+      "y_tuong": "Vận dụng quy tắc phủ định mệnh đề có kí hiệu ∀, ∃ cho mệnh đề ∀x ∈ ℝ, x² + 1 > 0",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Mệnh đề",
+      "dang_bai": "Phủ định mệnh đề có kí hiệu ∀, ∃",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false
+    },
+    {
+      "id": 5,
+      "type": "bai_tap",
+      "do_kho": 1,
+      "question": "Cho bốn phát biểu sau:\n(a) 17 là số lẻ.\n(b) x > 3 (với x là số thực).\n(c) Tam giác ABC là tam giác đều.\n(d) n là số chính phương (với n là số tự nhiên).\nTrong bốn phát biểu trên, có bao nhiêu mệnh đề và bao nhiêu mệnh đề chứa biến?",
+      "options": {
+        "A": "2 mệnh đề và 2 mệnh đề chứa biến.",
+        "B": "1 mệnh đề và 3 mệnh đề chứa biến.",
+        "C": "3 mệnh đề và 1 mệnh đề chứa biến.",
+        "D": "0 mệnh đề và 4 mệnh đề chứa biến."
+      },
+      "giai_thich": "(a) '17 là số lẻ' là mệnh đề (đúng). (b) 'x>3' chứa biến → mệnh đề chứa biến. (c) 'Tam giác ABC là tam giác đều' có biến/chưa xác định cụ thể → mệnh đề chứa biến. (d) 'n là số chính phương' chứa biến → mệnh đề chứa biến. Vậy có 1 mệnh đề (a) và 3 mệnh đề chứa biến (b,c,d) → B.",
+      "answer": "B",
+      "y_tuong": "Đếm số mệnh đề và mệnh đề chứa biến trong nhóm 4 phát biểu có cả câu về đối tượng cụ thể và câu chứa biến",
+      "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+      "bai": "Mệnh đề",
+      "dang_bai": "Nhận dạng mệnh đề và mệnh đề chứa biến",
+      "chapter_id": "I",
+      "validation_type": "llm_review",
+      "validation": {
+        "hard_check": "pass",
+        "errors": []
+      },
+      "schema_check": {
+        "schema_valid": true,
+        "missing": []
+      },
+      "need_regenerate": false,
+      "tool_used": "code",
+      "answer_code": "",
+      "answer_corrected": true,
+      "check": "✅ đã rà soát và cập nhật đáp án"
+    }
+  ]
+}

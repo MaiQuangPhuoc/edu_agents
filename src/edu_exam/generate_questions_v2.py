@@ -13,6 +13,7 @@ from src.edu_qa.paths import GENERATE_QUESTIONS_PROMPT_PATH , TEST_EXAM_PROMPT_P
 PROMPT_PATH = GENERATE_QUESTIONS_PROMPT_PATH
 OUTPUT_DIR  = TEST_EXAM_PROMPT_PATH
 BATCH_SIZE  = 5
+MAX_OUTPUT_TOKENS = 16000
 
 
 def _save_exam_json(generated_exam: list) -> Path:
@@ -148,8 +149,13 @@ def generate_questions(state: ExamState, llm_client: LLMClient) -> dict:
                 try:
                     result = llm_client.invoke_structured(
                         GeneratedQuestionBatch, [{"role": "user", "content": prompt}],
-                        max_tokens=min(1500 * len(batch_specs), 16000), list_field="questions"
+                        max_retries=1,
+                        max_tokens=MAX_OUTPUT_TOKENS,
+                        list_field="questions",
                     )
+                    if result is None:
+                        print(f"[{ch_id}] batch {batch_idx} attempt {attempt}: structured output fallback, stop identical retry")
+                        break
                     got = [q for q in result.questions if q.id in specs_by_id]
                     if len(got) > len(questions_batch):
                         questions_batch = got

@@ -1,0 +1,92 @@
+[
+  {
+    "id": 6,
+    "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+    "bai": "Mệnh đề",
+    "dang_bai": "Phủ định một mệnh đề và xét tính đúng sai của mệnh đề phủ định",
+    "type": "bai_tap",
+    "do_kho": 2,
+    "question": "Cho mệnh đề P: \"2a − 1 > 0\" với a là số thực cho trước; xét mệnh đề P tại giá trị a = 1/2. Mệnh đề phủ định của P, kí hiệu là P̄, và tính đúng – sai của P̄ là:",
+    "options": {
+      "A": "P̄: \"2a − 1 < 0\"; P̄ đúng tại a = 1/2.",
+      "B": "P̄: \"2a − 1 ≤ 0\"; P̄ đúng tại a = 1/2.",
+      "C": "P̄: \"2a − 1 ≥ 0\"; P̄ sai tại a = 1/2.",
+      "D": "P̄: \"2a − 1 ≠ 0\"; P̄ sai tại a = 1/2."
+    },
+    "answer": "B",
+    "giai_thich": "Mệnh đề phủ định của \"2a − 1 > 0\" là \"2a − 1 ≤ 0\" (đổi dấu > thành ≤, không chỉ thêm chữ \"không\"). Tại a = 1/2: 2a − 1 = 2·(1/2) − 1 = 1 − 1 = 0. Khi đó \"0 ≤ 0\" là đúng, nên P̄ đúng tại a = 1/2. Kiểm tra ngược: mệnh đề P khi đó là \"0 > 0\", sai; P sai thì P̄ đúng — phù hợp. Vậy phương án B đúng. Phương án A sai vì phủ định > thành < (thiếu trường hợp bằng 0, và tại a = 1/2 thì 0 < 0 là sai nên A không thể \"đúng\"). Phương án C sai vì giữ dấu ≥ (đó là phủ định của < chứ không phải của >) và tại a = 1/2, 0 ≥ 0 là đúng chứ không phải sai. Phương án D sai vì phủ định của > không phải ≠ (≠ là phủ định của =) và tại a = 1/2 mệnh đề \"0 ≠ 0\" là sai nên đáp án nêu \"sai\" trùng nhưng mệnh đề phủ định đã viết sai.",
+    "y_tuong": "Phủ định mệnh đề bất đẳng thức 2a - 1 > 0 tại giá trị a = 1/2, chọn mệnh đề phủ định đúng và đánh giá đúng/sai qua phép thử số cụ thể"
+  },
+  {
+    "id": 7,
+    "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+    "bai": "Tập hợp",
+    "dang_bai": "Nhận biết và viết tập hợp bằng cách liệt kê phần tử hoặc chỉ ra tính chất đặc trưng",
+    "type": "ly_thuyet",
+    "do_kho": 0,
+    "question": "Cách viết nào sau đây đúng khi viết tập hợp bằng hình thức liệt kê phần tử hoặc chỉ ra tính chất đặc trưng?",
+    "options": {
+      "A": "Tập A = {1; 2; 2; 3} — liệt kê đủ các phần tử, mỗi phần tử chỉ viết một lần.",
+      "B": "Tập A = {x ∈ ℕ | x ≤ 3} — chỉ ra tính chất đặc trưng của các phần tử.",
+      "C": "Tập A = {x ⊂ ℕ | x ≤ 3} — chỉ ra tính chất đặc trưng của các phần tử.",
+      "D": "Tập A = {0; 1; 2} và viết thêm phần tử 4 vì 4 ∈ ℕ."
+    },
+    "answer": "B",
+    "giai_thich": "Tập hợp có thể viết bằng cách liệt kê các phần tử trong hai dấu ngoặc nhọn, mỗi phần tử chỉ viết một lần, hoặc chỉ ra tính chất đặc trưng dạng {x ∈ ... | ...}. Phương án B viết đúng dạng {x ∈ ℕ | x ≤ 3} (tập các số tự nhiên không vượt quá 3). Phương án A sai vì liệt kê lặp phần tử 2 hai lần (vi phạm \"mỗi phần tử chỉ viết một lần\"). Phương án C sai vì dùng dấu ⊂ thay cho dấu ∈ (phải là x ∈ ℕ). Phương án D sai vì không phải mọi số tự nhiên đều thuộc tập, tập đã chỉ định chỉ có 0; 1; 2 (và nếu muốn liệt kê đúng thì phải xác định rõ tính chất, không thể tùy ý thêm phần tử).",
+    "y_tuong": "Nhận biết cách viết tập hợp bằng liệt kê phần tử và bằng tính chất đặc trưng, chỉ ra lỗi lặp phần tử và dùng sai kí hiệu ∈/⊂"
+  },
+  {
+    "id": 8,
+    "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+    "bai": "Tập hợp",
+    "dang_bai": "Kiểm tra tính đúng sai của mệnh đề về quan hệ phần tử, tập con, hai tập hợp bằng nhau",
+    "type": "bai_tap",
+    "do_kho": 2,
+    "question": "Xét bốn mệnh đề sau về các tập hợp: (I) {a} ∈ {a, b, c, d}; (II) ∅ = {0}; (III) {a; b; c; d} = {b, a; d; c}; (IV) {a; b; c} ⊄ {a; b; c}. Số mệnh đề ĐÚNG trong bốn mệnh đề trên là:",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "0"
+    },
+    "answer": "A",
+    "giai_thich": "Xét từng mệnh đề: (I) {a} là một tập hợp, không phải phần tử của {a, b, c, d} (các phần tử của tập này là a, b, c, d), nên {a} ∈ {a, b, c, d} là SAI (đúng phải là {a} ⊂ {a, b, c, d}). (II) ∅ là tập không có phần tử nào, còn {0} có một phần tử là số 0, nên ∅ ≠ {0}: mệnh đề SAI. (III) Hai tập có cùng các phần tử a, b, c, d (thứ tự và dấu phân cách không ảnh hưởng), nên {a; b; c; d} = {b, a; d; c} là ĐÚNG. (IV) Mọi tập A đều có A ⊂ A, nên {a; b; c} ⊂ {a; b; c}, do đó mệnh đề {a; b; c} ⊄ {a; b; c} là SAI. Vậy chỉ có 1 mệnh đề đúng (mệnh đề III) → phương án A. Phương án B (2) thường do học sinh nhầm (IV) đúng vì thấy hai tập 'khác cách viết'; phương án C (3) do nhầm cả (I) lẫn (IV); phương án D (0) do cho rằng (III) sai vì thứ tự phần tử khác nhau.",
+    "y_tuong": "Đếm số mệnh đề đúng trong bộ 4 mệnh đề về quan hệ phần tử, tập rỗng và hai tập hợp bằng nhau"
+  },
+  {
+    "id": 9,
+    "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+    "bai": "Tập hợp",
+    "dang_bai": "Đọc và viết các khoảng, đoạn, nửa khoảng trên trục số thực",
+    "type": "bai_tap",
+    "do_kho": 1,
+    "question": "Tập hợp A = {x ∈ ℝ | −2 ≤ x < 3} được viết dưới dạng kí hiệu khoảng – đoạn – nửa khoảng là:",
+    "options": {
+      "A": "A = (−2; 3]",
+      "B": "A = [−2; 3)",
+      "C": "A = (−2; 3)",
+      "D": "A = [−2; 3]"
+    },
+    "answer": "B",
+    "giai_thich": "Điều kiện −2 ≤ x nghĩa là x nhận cả giá trị −2 nên đầu mút −2 dùng ngoặc vuông: [−2. Điều kiện x < 3 nghĩa là x không nhận giá trị 3 nên đầu mút 3 dùng ngoặc tròn: 3). Vậy A = [−2; 3) → phương án B. Kiểm tra ngược: lấy x = −2 ∈ [−2; 3) thỏa −2 ≤ x < 3; lấy x = 3 ∉ [−2; 3) đúng vì 3 < 3 sai. Phương án A (−2; 3] sai vì loại mất điểm −2 (không thỏa −2 ≤ x với x = −2) và lại nhận cả 3 (3 < 3 sai). Phương án C (−2; 3) sai vì loại cả hai đầu mút. Phương án D [−2; 3] sai vì nhận cả x = 3 (trái với x < 3).",
+    "y_tuong": "Chuyển tập hợp mô tả bằng tính chất −2 ≤ x < 3 sang kí hiệu nửa khoảng, phân biệt ngoặc vuông/tròn ở hai đầu mút"
+  },
+  {
+    "id": 10,
+    "chuong": "MỆNH ĐỀ VÀ TẬP HỢP",
+    "bai": "Mệnh đề đảo. Hai mệnh đề tương đương",
+    "dang_bai": "Phát biểu và xét tính đúng sai mệnh đề kéo theo, mệnh đề đảo, hai mệnh đề tương đương",
+    "type": "ly_thuyet",
+    "do_kho": 0,
+    "question": "Cho mệnh đề P ⇒ Q. Phát biểu nào sau đây đúng về điều kiện cần, điều kiện đủ và mệnh đề đảo?",
+    "options": {
+      "A": "P là điều kiện cần để có Q; Q là điều kiện đủ để có P; mệnh đề đảo là P ⇒ Q.",
+      "B": "P là điều kiện đủ để có Q; Q là điều kiện cần để có P; mệnh đề đảo là Q ⇒ P.",
+      "C": "P là điều kiện cần và đủ để có Q; mệnh đề đảo là P ⇒ Q.",
+      "D": "P là điều kiện đủ để có Q; Q là điều kiện cần để có P; mệnh đề đảo là P ⇔ Q."
+    },
+    "answer": "B",
+    "giai_thich": "Theo tài liệu: mệnh đề P ⇒ Q chỉ sai khi P đúng và Q sai; khi đó P là điều kiện đủ để có Q, Q là điều kiện cần để có P. Mệnh đề đảo của P ⇒ Q là Q ⇒ P; nếu cả P ⇒ Q và Q ⇒ P đều đúng thì P và Q tương đương, kí hiệu P ⇔ Q. Do đó phương án B đúng. Phương án A sai vì đảo ngược vai trò điều kiện cần/đủ và viết sai mệnh đề đảo (đảo phải là Q ⇒ P, không phải P ⇒ Q). Phương án C sai vì \"điều kiện cần và đủ\" chỉ dùng khi cả hai chiều đều đúng (mệnh đề tương đương), không phải cho một mệnh đề kéo theo bất kì, và mệnh đề đảo viết sai. Phương án D sai ở chỗ mệnh đề đảo là Q ⇒ P chứ không phải P ⇔ Q (P ⇔ Q là kí hiệu hai mệnh đề tương đương).",
+    "y_tuong": "Nhận biết điều kiện cần, điều kiện đủ của mệnh đề kéo theo và phát biểu mệnh đề đảo Q ⇒ P"
+  }
+]
