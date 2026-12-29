@@ -86,7 +86,7 @@
       "D": "P là điều kiện đủ để có Q; Q là điều kiện cần để có P; mệnh đề đảo là P ⇔ Q."
     },
     "answer": "B",
-    "giai_thich": "Theo tài liệu: mệnh đề P ⇒ Q chỉ sai khi P đúng và Q sai; khi đó P là điều kiện đủ để có Q, Q là điều kiện cần để có P. Mệnh đề đảo của P ⇒ Q là Q ⇒ P; nếu cả P ⇒ Q và Q ⇒ P đều đúng thì P và Q tương đương, kí hiệu P ⇔ Q. Do đó phương án B đúng. Phương án A sai vì đảo ngược vai trò điều kiện cần/đủ và viết sai mệnh đề đảo (đảo phải là Q ⇒ P, không phải P ⇒ Q). Phương án C sai vì \"điều kiện cần và đủ\" chỉ dùng khi cả hai chiều đều đúng (mệnh đề tương đương), không phải cho một mệnh đề kéo theo bất kì, và mệnh đề đảo viết sai. Phương án D sai ở chỗ mệnh đề đảo là Q ⇒ P chứ không phải P ⇔ Q (P ⇔ Q là kí hiệu hai mệnh đề tương đương).",
+    "giai_thich": "Từ tài liệu: mệnh đề P ⇒ Q chỉ sai khi P đúng và Q sai; khi đó P là điều kiện đủ để có Q, Q là điều kiện cần để có P. Mệnh đề đảo của P ⇒ Q là Q ⇒ P; nếu cả P ⇒ Q và Q ⇒ P đều đúng thì P và Q tương đương, kí hiệu P ⇔ Q. Do đó phương án B đúng. Phương án A sai vì đảo ngược vai trò điều kiện cần/đủ và viết sai mệnh đề đảo (đảo phải là Q ⇒ P, không phải P ⇒ Q). Phương án C sai vì \"điều kiện cần và đủ\" chỉ dùng khi cả hai chiều đều đúng (mệnh đề tương đương), không phải cho một mệnh đề kéo theo bất kì, và mệnh đề đảo viết sai. Phương án D sai ở chỗ mệnh đề đảo là Q ⇒ P chứ không phải P ⇔ Q (P ⇔ Q là kí hiệu hai mệnh đề tương đương).",
     "y_tuong": "Nhận biết điều kiện cần, điều kiện đủ của mệnh đề kéo theo và phát biểu mệnh đề đảo Q ⇒ P"
   }
 ]
