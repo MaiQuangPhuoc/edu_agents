@@ -54,6 +54,29 @@ def run_cascade_retrieve(
     return retrieve_rerank_filter(retriever, query, subject, mode)
 
 
+def run_cascade_retrieve_batch(
+    retriever, queries: list[str], subject: str, mode: str = "fast"
+) -> list[list[Document]]:
+    """Retrieve each query once, then rerank every query/document pair in one predict call."""
+    profile = _profile(mode)
+    docs_list = [
+        retriever.hybrid_search_qa(
+            query, k=profile["candidate_k"], subject=subject
+        )
+        for query in queries
+    ]
+    ranked_list = retriever.rerank_batch(
+        queries, docs_list, top_k=profile["top_k"], mode=mode
+    )
+    return [
+        dedupe_by_chunk_id([
+            d for d in ranked
+            if d.metadata.get("rerank_score", 0) >= profile["score_threshold"]
+        ])
+        for ranked in ranked_list
+    ]
+
+
 def web_fallback(
     retriever, query: str, subject: str, mode: str = "fast"
 ) -> list[Document]:
@@ -79,7 +102,6 @@ def web_fallback(
 
 
 def docs_to_chunks(docs: list[Document]) -> list[RetrievedChunk]:
-    print("================== qa_retrieval_utils.py ================== ")
     chunks = []
     for d in docs:
         content = d.page_content

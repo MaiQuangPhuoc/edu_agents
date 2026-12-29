@@ -935,3 +935,209 @@ Tóm lại: Câu 1 – B; Câu 2 – không có đáp án đúng; Câu 3 – B; 
 
 ---
 
+Người dùng: Mệnh đề là gì? Thế nào là mệnh đề phủ định? → Khẳng định đúng hoặc sai; phủ định của P có tính đúng sai ngược với P. (10:07:11 29/12/2026)
+
+Hệ thống: **Mệnh đề là gì?**
+
+Mệnh đề là một khẳng định đúng hoặc sai. Một khẳng định đúng gọi là mệnh đề đúng, một khẳng định sai gọi là mệnh đề sai. Đặc biệt, một mệnh đề không thể vừa đúng vừa sai. Người ta thường dùng các chữ cái in hoa như P, Q, R,... để kí hiệu mệnh đề.
+
+Ví dụ: "3 là số lẻ" là một mệnh đề (đúng); "1 + 2 > 3" là một mệnh đề (sai). Còn câu "π là số vô tỉ phải không?" không phải mệnh đề vì đó là câu hỏi, không phải khẳng định.
+
+**Thế nào là mệnh đề phủ định?**
+
+Mỗi mệnh đề P đều có mệnh đề phủ định, kí hiệu là \(\overline{P}\). Mệnh đề P và mệnh đề phủ định của nó có tính đúng sai trái ngược nhau: khi P đúng thì \(\overline{P}\) sai, khi P sai thì \(\overline{P}\) đúng.
+
+Thông thường, để phủ định một mệnh đề, người ta thêm (hoặc bớt) từ "không" hoặc "không phải" vào trước vị ngữ của mệnh đề đó.
+
+Ví dụ:
+- P: "Tháng 12 dương lịch có 31 ngày" → \(\overline{P}\): "Không phải tháng 12 dương lịch có 31 ngày".
+- Q: "9^10 > 10^9" → \(\overline{Q}\): "9^10 ≤ 10^9".
+- R: "Phương trình x² + 1 = 0 có nghiệm" → \(\overline{R}\): "Phương trình x² + 1 = 0 vô nghiệm".
+
+Lưu ý thêm: với mệnh đề chứa kí hiệu ∀, ∃, khi phủ định ta đổi ∀ thành ∃ (hoặc ngược lại) và phủ định phần điều kiện phía sau. Chẳng hạn, mệnh đề phủ định của "∀x ∈ ℝ, x² + 2x + 2 > 0" là "∃x ∈ ℝ, x² + 2x + 2 ≤ 0". (10:07:29 29/12/2026) - Chênh lệch: 17s
+
+---
+
+Người dùng: Nêu định nghĩa giao, hợp, hiệu của hai tập hợp. → A∩B: thuộc cả hai; A∪B: thuộc ít nhất một; A\B: thuộc A, không thuộc B. (10:09:54 29/12/2026)
+
+Hệ thống: Cho hai tập hợp A và B:
+
+• Hợp của hai tập hợp A và B, kí hiệu A ∪ B, là tập hợp các phần tử thuộc A hoặc thuộc B.
+A ∪ B = {x | x ∈ A hoặc x ∈ B}
+
+• Giao của hai tập hợp A và B, kí hiệu A ∩ B, là tập hợp các phần tử thuộc cả hai tập hợp A và B.
+A ∩ B = {x | x ∈ A và x ∈ B}
+
+• Hiệu của hai tập hợp A và B, kí hiệu A \ B, là tập hợp các phần tử thuộc A nhưng không thuộc B.
+A \ B = {x | x ∈ A và x ∉ B}
+
+Như vậy có thể nhớ gọn: A ∩ B gồm các phần tử thuộc cả hai tập hợp; A ∪ B gồm các phần tử thuộc ít nhất một trong hai tập hợp; còn A \ B gồm các phần tử thuộc A mà không thuộc B. (10:10:06 29/12/2026) - Chênh lệch: 11s
+
+---
+
+Người dùng: Câu 3 (BT): Cho A = {1;2;3;4}, B = {3;4;5}. Tìm A∩B, A∪B, A\B.
+
+
+Câu 4 (BT): Lớp có 40 học sinh, 25 em chơi bóng đá, 18 em chơi cầu lông, 8 em chơi cả hai. Bao nhiêu em không chơi môn nào? (10:12:57 29/12/2026)
+
+Hệ thống: **Câu 3:** Với A = {1; 2; 3; 4} và B = {3; 4; 5}:
+- A∩B là các phần tử thuộc cả A và B → **A∩B = {3; 4}**.
+- A∪B là các phần tử thuộc A hoặc B → gộp tất cả lại: **A∪B = {1; 2; 3; 4; 5}**.
+- A\B là các phần tử thuộc A nhưng không thuộc B → loại 3 và 4 (vì đều có trong B), còn lại **A\B = {1; 2}**.
+
+**Câu 4:** Gọi A là tập học sinh chơi bóng đá (|A| = 25), B là tập học sinh chơi cầu lông (|B| = 18), số em chơi cả hai là |A∩B| = 8.
+Số em chơi ít nhất một môn: |A∪B| = |A| + |B| − |A∩B| = 25 + 18 − 8 = 35.
+Kiểm tra chéo: chỉ chơi bóng đá có 25 − 8 = 17 em, chỉ chơi cầu lông có 18 − 8 = 10 em, cộng với 8 em chơi cả hai: 17 + 10 + 8 = 35 (khớp).
+Vậy số học sinh không chơi môn nào là: 40 − 35 = **5 em**. (10:13:16 29/12/2026) - Chênh lệch: 19s
+
+---
+
+Người dùng: Công thức |A∪B| = |A| + |B| − |A∩B| được mở rộng cho 3 tập hợp như thế nào? (10:14:03 29/12/2026)
+
+Hệ thống: Tài liệu tham khảo bạn gửi là giáo án Toán 6 về bội chung, bội chung nhỏ nhất — không chứa nội dung về công thức đếm phần tử của hợp các tập hợp, nên không thể dựa vào đó để trả lời. Mình giải lại trực tiếp từ công thức gốc cho 2 tập hợp.
+
+Với 2 tập hợp: |A∪B| = |A| + |B| − |A∩B| (vì khi cộng |A| + |B|, các phần tử thuộc cả A và B bị đếm 2 lần nên phải trừ đi phần giao).
+
+Mở rộng cho 3 tập hợp A, B, C (nguyên lý bù trừ):
+
+|A∪B∪C| = |A| + |B| + |C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|.
+
+Lập luận: cộng |A| + |B| + |C| thì phần tử thuộc đúng 1 tập được đếm 1 lần (đúng), phần tử thuộc đúng 2 tập bị đếm 2 lần nên trừ đi 1 lần nhờ ba số hạng giao đôi, còn phần tử thuộc cả 3 tập bị đếm 3 lần và bị trừ 3 lần (trong |A∩B|, |A∩C|, |B∩C|) nên còn 0 lần — do đó phải cộng trả lại |A∩B∩C| để nó được đếm đúng 1 lần. (10:14:20 29/12/2026) - Chênh lệch: 17s
+
+---
+
+Người dùng: Bất phương trình bậc nhất hai ẩn có dạng thế nào? (10:19:49 29/12/2026)
+
+Hệ thống: Bất phương trình bậc nhất hai ẩn x, y là bất phương trình có một trong các dạng:
+
+ax + by + c < 0;  ax + by + c > 0;  ax + by + c ≤ 0;  ax + by + c ≥ 0,
+
+trong đó a, b, c là những số cho trước; a, b không đồng thời bằng 0 và x, y là các ẩn.
+
+Một vài lưu ý để nhận dạng nhanh:
+- Nếu biểu thức chứa x² hoặc y² (bậc cao hơn 1) thì đó không phải bất phương trình bậc nhất hai ẩn, ví dụ 9x² + 8y - 7 ≥ 0 hay x - y² + 1 > 0.
+- Chỉ cần một trong hai ẩn xuất hiện với hệ số khác 0 là vẫn được tính (miễn a, b không đồng thời bằng 0), chẳng hạn 3x - 2 > 0 (ở đây b = 0) hoặc 4y + 11 ≤ 0 vẫn là bất phương trình bậc nhất hai ẩn.
+
+Trên mặt phẳng tọa độ Oxy, tập hợp các điểm (x₀; y₀) có tọa độ thỏa mãn bất phương trình được gọi là miền nghiệm của bất phương trình đó. Nếu xét nhiều bất phương trình cùng lúc thì ta có hệ bất phương trình bậc nhất hai ẩn – hệ gồm hai hay nhiều bất phương trình bậc nhất hai ẩn x, y, và mỗi nghiệm chung của tất cả các bất phương trình được gọi là một nghiệm của hệ. (10:20:01 29/12/2026) - Chênh lệch: 11s
+
+---
+
+Người dùng: Nêu cách biểu diễn miền nghiệm của ax + by < c. (10:20:21 29/12/2026)
+
+Hệ thống: Để biểu diễn miền nghiệm của bất phương trình bậc nhất hai ẩn dạng ax + by + c < 0 (tức là ax + by < c khi đưa về dạng này), ta làm theo 3 bước:
+
+Bước 1: Trên mặt phẳng tọa độ Oxy, vẽ đường thẳng Δ: ax + by + c = 0. Đường thẳng này chia mặt phẳng Oxy thành hai nửa mặt phẳng, trong đó một nửa (không kể bờ Δ) gồm các điểm (x, y) thỏa mãn ax + by + c > 0, nửa còn lại (không kể bờ Δ) gồm các điểm thỏa mãn ax + by + c < 0.
+
+Bước 2: Lấy một điểm (x₀, y₀) không thuộc Δ, rồi tính giá trị ax₀ + by₀ + c.
+
+Bước 3: Kết luận:
+- Nếu ax₀ + by₀ + c < 0 thì miền nghiệm là nửa mặt phẳng (không kể bờ Δ) chứa điểm (x₀, y₀).
+- Nếu ax₀ + by₀ + c > 0 thì miền nghiệm là nửa mặt phẳng (không kể bờ Δ) không chứa điểm (x₀, y₀).
+
+Lưu ý: Với bất phương trình dạng ax + by + c ≤ 0 (hoặc ≥ 0) thì miền nghiệm là miền nghiệm của bất phương trình ax + by + c < 0 (hoặc > 0) kể cả bờ Δ.
+
+Ví dụ minh họa: Biểu diễn miền nghiệm của x − 2y − 1 > 0.
+- Vẽ đường thẳng Δ: x − 2y − 1 = 0, đi qua hai điểm A(1; 0) và B(0; −1/2).
+- Xét gốc tọa độ O(0; 0): O ∉ Δ và 0 − 2·0 − 1 = −1 < 0.
+- Do đó miền nghiệm là nửa mặt phẳng không kể bờ Δ, không chứa gốc tọa độ O. (10:21:38 29/12/2026) - Chênh lệch: 1p17s
+
+---
+
+Người dùng: Điểm (1;1) có thuộc miền nghiệm của 2x + 3y < 6 không? (10:21:56 29/12/2026)
+
+Hệ thống: Có, điểm (1;1) thuộc miền nghiệm của bất phương trình 2x + 3y < 6.
+
+Cách kiểm tra: thay tọa độ x = 1, y = 1 vào biểu thức 2x + 3y, ta được 2·1 + 3·1 = 2 + 3 = 5. Vì 5 < 6 đúng nên điểm (1;1) thỏa mãn bất phương trình.
+
+Kiểm tra thêm bằng hình học: đường thẳng biên của bất phương trình là 2x + 3y = 6. Với điểm (1;1), 2x + 3y − 6 = 5 − 6 = −1 < 0, tức là nằm cùng phía với gốc tọa độ O(0;0) so với đường biên, nên điểm này nằm trong miền nghiệm (miền nghiệm là nửa mặt phẳng bỏ bờ chứa O).
+
+Vậy kết luận: (1;1) là một điểm thuộc miền nghiệm của 2x + 3y < 6. (10:22:22 29/12/2026) - Chênh lệch: 25s
+
+---
+
+Người dùng: Tìm giá trị lớn nhất của F = 3x + 2y với x ≥ 0, y ≥ 0, x + y ≤ 4, x ≤ 3. (10:22:43 29/12/2026)
+
+Hệ thống: Miền nghiệm của hệ điều kiện x ≥ 0, y ≥ 0, x + y ≤ 4, x ≤ 3 là một tứ giác với các đỉnh:
+• O(0; 0)
+• A(3; 0) — giao của x = 3 với y = 0
+• B(3; 1) — giao của x = 3 với x + y = 4, suy ra y = 1
+• C(0; 4) — giao của x = 0 với x + y = 4
+
+Biểu thức F = 3x + 2y là hàm bậc nhất nên đạt giá trị lớn nhất tại một đỉnh của miền. Tính F tại các đỉnh:
+• O(0; 0): F = 0
+• A(3; 0): F = 3·3 + 2·0 = 9
+• B(3; 1): F = 3·3 + 2·1 = 11
+• C(0; 4): F = 3·0 + 2·4 = 8
+
+Vậy giá trị lớn nhất của F là 11, đạt được tại (x; y) = (3; 1).
+
+Kiểm tra nhanh thêm: hệ số của x (bằng 3) lớn hơn hệ số của y (bằng 2) nên ta ưu tiên tăng x. Với x = 3 thì điều kiện x + y ≤ 4 cho y ≤ 1, do đó F = 9 + 2y ≤ 11, lớn nhất khi y = 1. Nếu x < 3 thì y ≤ 4 − x, khi đó F = 3x + 2(4 − x) = x + 8 < 11. Kết quả này khớp với phép thử tại các đỉnh ở trên. (10:22:55 29/12/2026) - Chênh lệch: 11s
+
+---
+
+Người dùng: Tập xác định của hàm số cho bằng công thức là gì? (10:23:13 29/12/2026)
+
+Hệ thống: Theo tài liệu: Khi một hàm số được cho bằng công thức mà không chỉ rõ tập xác định, ta quy ước tập xác định của hàm số y = f(x) là tập hợp tất cả các số thực x sao cho biểu thức f(x) có nghĩa.
+
+Nói cách khác, với hàm số cho bằng công thức, tập xác định là tập hợp các giá trị x làm cho công thức (biểu thức) xác định, tức là các phép toán trong biểu thức đều thực hiện được. Ví dụ:
+- Với f(x) = √(5 − x), biểu thức có nghĩa khi 5 − x ≥ 0, tức x ≤ 5, nên tập xác định là D = (−∞; 5].
+- Với f(x) = 1/(2x − 6), biểu thức có nghĩa khi 2x − 6 ≠ 0, tức x ≠ 3, nên tập xác định là D = ℝ \ {3}.
+
+Lưu ý thêm: một hàm số có thể được cho bởi hai hay nhiều công thức (hàm cho từng khúc), chẳng hạn f(x) = −3x + 5 với x ≤ 1 và f(x) = 2x² với x > 1; khi đó tập xác định là hợp các khoảng x mà mỗi công thức tương ứng được dùng. (10:23:24 29/12/2026) - Chênh lệch: 10s
+
+---
+
+Người dùng: mệnh đề toán học có các dạng nào , có mệnh đề vừa đúng vừa sai không, cho ví dụ (10:23:53 29/12/2026)
+
+Hệ thống: Trước hết, mệnh đề là một khẳng định đúng hoặc sai; một khẳng định đúng gọi là mệnh đề đúng, một khẳng định sai gọi là mệnh đề sai. Một mệnh đề **không thể vừa đúng vừa sai**.
+
+**Các dạng mệnh đề toán học thường gặp:**
+
+1. **Mệnh đề khẳng định đơn giản** (mệnh đề chứa nội dung toán học), ví dụ: "3 là số lẻ" (đúng), "1 + 2 > 3" (sai). Lưu ý: câu hỏi ("π là số vô tỉ phải không?"), câu không có tiêu chí rõ ràng ("0,0001 là số rất bé"), hay câu chưa xác định được tính đúng/sai nhưng chắc chắn chỉ đúng hoặc sai ("Đến năm 2050, con người sẽ đặt chân lên Sao Hoả") cần phân biệt: câu hỏi và câu mơ hồ không phải mệnh đề; câu khẳng định chưa biết đúng/sai nhưng chỉ có thể đúng hoặc sai thì vẫn là mệnh đề (câu a, b ở trên là mệnh đề toán học).
+
+2. **Mệnh đề kéo theo dạng P ⇒ Q**: Phát biểu "Nếu P thì Q". Mệnh đề P ⇒ Q chỉ sai khi P đúng mà Q sai, còn lại đều đúng.
+   Ví dụ: R: "Nếu tam giác ABC có hai góc bằng 60° thì nó là tam giác đều" — khi P đúng thì Q cũng đúng nên R đúng.
+   Ví dụ: T: "Từ −3 < −2 suy ra (−3)² < (−2)²" — P đúng (−3 < −2) nhưng Q sai (9 < 4 là sai) nên T sai.
+
+3. **Mệnh đề với lượng từ ∀ và ∃**: dạng "∀x ∈ M, P(x)" (đúng nếu với mọi x₀ ∈ M, P(x₀) đúng) và "∃x ∈ M, P(x)" (đúng nếu có x₀ ∈ M sao cho P(x₀) đúng).
+   Ví dụ: "∀x ∈ ℝ, x² + 2x + 2 > 0" là mệnh đề đúng, vì x² + 2x + 2 = (x + 1)² + 1 > 0 với mọi x; mệnh đề phủ định là "∃x ∈ ℝ, x² + 2x + 2 ≤ 0".
+   Ví dụ: "∃x ∈ ℝ, x² + 3x + 4 = 0" là mệnh đề sai, vì phương trình vô nghiệm (Δ = −7 < 0).
+
+4. **Mệnh đề chứa biến** (chưa phải mệnh đề, chỉ thành mệnh đề khi gán giá trị cụ thể cho biến): ví dụ P(x): "x² = 2" — với x = √2 thì đúng, với x = 1 thì sai; hay R(n): "n + 2 chia hết cho 3" (n tự nhiên) — tùy giá trị n mà đúng hoặc sai.
+
+**Trả lời câu hỏi "có mệnh đề vừa đúng vừa sai không?":** Không. Theo định nghĩa, mỗi mệnh đề chỉ có thể đúng hoặc sai, không thể vừa đúng vừa sai. Cái có thể "lúc đúng lúc sai" là mệnh đề chứa biến, vì tính đúng/sai của nó phụ thuộc vào giá trị cụ thể gán cho biến — nhưng khi đã gán giá trị thì nó trở thành mệnh đề và chỉ đúng hoặc sai mà thôi. (10:24:07 29/12/2026) - Chênh lệch: 13s
+
+---
+
+Người dùng: tôi muốn xác nhận có mệnh đề vừa đúng và vừa sai (10:25:14 29/12/2026)
+
+Hệ thống: Không, một mệnh đề **không thể vừa đúng vừa sai**. Theo định nghĩa trong SGK: mệnh đề là một khẳng định đúng **hoặc** sai — một khẳng định đúng gọi là mệnh đề đúng, một khẳng định sai gọi là mệnh đề sai; và tài liệu ghi rõ: "Một mệnh đề không thể vừa đúng vừa sai."
+
+Có thể bạn đang nhầm với **mệnh đề chứa biến** (như P(x), Q(x), R(n)...). Với loại này, khi chưa thay giá trị cụ thể cho biến thì ta chưa xét được đúng/sai, nhưng khi thay một giá trị cụ thể vào thì mỗi lần thay chỉ cho ra **một** mệnh đề hoặc đúng hoặc sai. Ví dụ: với P(x): "x² = 2" thì P(√2) là mệnh đề đúng, còn P(1) là mệnh đề sai — đó là hai mệnh đề khác nhau ứng với hai giá trị khác nhau của biến, chứ không phải cùng một mệnh đề vừa đúng vừa sai.
+
+Một trường hợp khác dễ gây nhầm là những khẳng định **chưa biết chắc đúng hay sai** (chẳng hạn "Đến năm 2050, con người sẽ đặt chân lên Sao Hoả"). Câu đó vẫn là mệnh đề, vì nó chỉ có thể hoặc đúng hoặc sai — ta chưa biết kết quả, nhưng nó không thể đồng thời đúng và sai. (10:25:26 29/12/2026) - Chênh lệch: 12s
+
+---
+
+Người dùng: Thế nào là mệnh đề chứa biến? Cho ví dụ và chỉ ra giá trị biến làm mệnh đề đúng/sai. (10:25:41 29/12/2026)
+
+Hệ thống: **Mệnh đề chứa biến là gì?**
+
+Mệnh đề chứa biến là một câu khẳng định có chứa một hay nhiều biến, mà tính đúng/sai của nó còn phụ thuộc vào giá trị cụ thể của biến. Khi chưa thay biến bằng một giá trị nào đó thì ta chưa thể khẳng định nó đúng hay sai, nên bản thân nó chưa phải là một mệnh đề; chỉ khi thay biến bằng một giá trị cụ thể, ta mới nhận được một mệnh đề (đúng hoặc sai).
+
+**Ví dụ và giá trị biến làm mệnh đề đúng/sai**
+
+Xét mệnh đề chứa biến P(x): "2x = 1".
+- Với x = 1/2, ta được P(1/2): "2 · 1/2 = 1" — đây là mệnh đề **đúng**.
+- Với x = 1, ta được P(1): "2 · 1 = 1" — đây là mệnh đề **sai**.
+
+Nếu mệnh đề chứa hai biến, ví dụ R(x, y): "2x + y = 3" thì:
+- R(1, 1): "2 · 1 + 1 = 3" — mệnh đề **đúng**.
+- R(1, 2): "2 · 1 + 2 = 3" — mệnh đề **sai**.
+
+Cũng có trường hợp không tìm được giá trị nào của biến làm mệnh đề đúng, ví dụ T(n): "2n + 1 là số chẵn" (n là số tự nhiên): với mọi số tự nhiên n thì 2n + 1 luôn là số lẻ, nên T(n) **sai với mọi n** và không có n nào làm T(n) đúng.
+
+**Lưu ý về "vừa đúng vừa sai":** một mệnh đề (sau khi đã thay biến bằng giá trị cụ thể) chỉ có thể hoặc đúng, hoặc sai — không thể vừa đúng vừa sai. Chính vì thế mệnh đề chứa biến mới "chưa xét được đúng/sai" cho tới khi ta gán giá trị cho biến. (10:25:59 29/12/2026) - Chênh lệch: 18s
+
+---
+

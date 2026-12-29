@@ -9,7 +9,12 @@ from src.edu_qa.paths import (
     KNOWLEDGE_SU_PROMPT_PATH,
 ) 
 from src.edu_qa.qa_memory import build_history_text
-from src.edu_qa.qa_retrieval_utils import run_cascade_retrieve, web_fallback, docs_to_chunks
+from src.edu_qa.qa_retrieval_utils import (
+    run_cascade_retrieve,
+    run_cascade_retrieve_batch,
+    web_fallback,
+    docs_to_chunks,
+)
 from src.edu_qa.state import QAState, RagResult, RetrievedChunk, KnowledgeAnswerOutput
 
 
@@ -50,10 +55,14 @@ async def run_qa_knowledge_agent(state: QAState, retriever, llm_client: LLMClien
     all_chunks_map: dict[str, list[RetrievedChunk]] = {}
     used_web_map: dict[str, bool] = {}
 
-    for sq in router_output.sub_queries:
-        docs = run_cascade_retrieve(
-            retriever, sq.retrieval_query, subject, state.retrieval_mode
-        )
+    sub_queries = router_output.sub_queries
+    batch_docs = run_cascade_retrieve_batch(
+        retriever,
+        [sq.retrieval_query for sq in sub_queries],
+        subject,
+        state.retrieval_mode,
+    )
+    for sq, docs in zip(sub_queries, batch_docs):
         used_web = False
         if not docs:
             docs = web_fallback(

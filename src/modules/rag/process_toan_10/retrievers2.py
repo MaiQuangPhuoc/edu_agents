@@ -273,7 +273,10 @@ class VectorStoreRetriever:
 
         ranked = sorted(zip(scores, docs), key=lambda x: x[0], reverse=True)
 
-        print(f" ========== Rerank scores -> {elapsed:.1f}s: {[round(float(s), 4) for s, _ in ranked]} ========== ")
+        print(
+            f" ========== Rerank mode={mode or 'default'} model={model_name} "
+            f"-> {elapsed:.1f}s: {[round(float(s), 4) for s, _ in ranked]} ========== "
+        )
 
         top_docs = []
         for score, doc in ranked[:top_k]:
@@ -312,10 +315,13 @@ class VectorStoreRetriever:
             return [[] for _ in queries]
 
         start = time.perf_counter()
-        reranker, _ = self._get_reranker(mode)
+        reranker, model_name = self._get_reranker(mode)
         scores = reranker.predict(all_pairs, batch_size=batch_size)
         elapsed = time.perf_counter() - start
-        print(f" ========== Rerank batch: {len(all_pairs)} pairs ({len(queries)} query) -> {elapsed:.1f}s ========== ")
+        print(
+            f" ========== Rerank batch mode={mode or 'default'} model={model_name}: "
+            f"{len(all_pairs)} pairs ({len(queries)} query) -> {elapsed:.1f}s ========== "
+        )
 
         scored_by_query: list[list[tuple[float, Document]]] = [[] for _ in queries]
         for score, (qi, doc) in zip(scores, pair_owner):
