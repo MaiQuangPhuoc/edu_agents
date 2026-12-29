@@ -36,28 +36,11 @@ def _next_groq_key() -> str:
         raise ValueError("Thiếu GROQ_API_KEY trong src/.env")
 
     if getattr(env_config, "groq_key_strategy", "round_robin") == "fixed":
-        key = keys[0]
+        key_index = 0
     else:
         with _key_lock:
-            key = keys[next(_key_counter) % len(keys)]
-
-    if key.endswith("Ps5"):
-        number = 1
-    elif key.endswith("Go"):
-        number = 2
-    elif key.endswith("WU5"):
-        number = 3
-    elif key.endswith("Nex"):
-        number = 4
-    elif key.endswith("Xjx"):
-        number = 5
-    elif key.endswith("Oy6"):
-        number = 6
-    else:
-        number = "không xác định"
-    # print(f" strategy={getattr(env_config, 'groq_key_strategy', None)}, so_key={len(keys)}", flush=True)
-    # print(f" 🔑🔑 API_KEY_RUNNING = {number}", flush=True)
-    return key
+            key_index = next(_key_counter) % len(keys)
+    return keys[key_index]
 
 def _rotating_groq_clients():
     from groq import Groq, AsyncGroq
@@ -540,23 +523,23 @@ except Exception:
     llm_client = None
 
 
-if __name__ == "__main__":
-    import argparse
-    from pathlib import Path
-    parser = argparse.ArgumentParser(description="LLM latency/token smoke test")
-    parser.add_argument("--repeat", type=int, default=1)
-    parser.add_argument("--prefix-file", type=Path, help="Real reusable system instructions; never padded")
-    args = parser.parse_args()
-    if not 1 <= args.repeat <= 20:
-        parser.error("--repeat must be between 1 and 20")
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-    if llm_client is None:
-        raise SystemExit("Không khởi tạo được LLM client")
-    messages = []
-    if args.prefix_file:
-        messages.append({"role": "system", "content": args.prefix_file.read_text(encoding="utf-8")})
-    messages.append({"role": "user", "content": "năm 2022 ai là tổng thống nước mỹ"})
-    for run in range(args.repeat):
-        print(f"Run {run + 1}/{args.repeat}", flush=True)
-        response = llm_client.invoke_with_retries(messages, max_tokens=256)
-        print(response.content)
+# if __name__ == "__main__":
+#     import argparse
+#     from pathlib import Path
+#     parser = argparse.ArgumentParser(description="LLM latency/token smoke test")
+#     parser.add_argument("--repeat", type=int, default=1)
+#     parser.add_argument("--prefix-file", type=Path, help="Real reusable system instructions; never padded")
+#     args = parser.parse_args()
+#     if not 1 <= args.repeat <= 20:
+#         parser.error("--repeat must be between 1 and 20")
+#     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+#     if llm_client is None:
+#         raise SystemExit("Không khởi tạo được LLM client")
+#     messages = []
+#     if args.prefix_file:
+#         messages.append({"role": "system", "content": args.prefix_file.read_text(encoding="utf-8")})
+#     messages.append({"role": "user", "content": "năm 2022 ai là tổng thống nước mỹ"})
+#     for run in range(args.repeat):
+#         print(f"Run {run + 1}/{args.repeat}", flush=True)
+#         response = llm_client.invoke_with_retries(messages, max_tokens=256)
+#         print(response.content)

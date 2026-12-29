@@ -32,6 +32,7 @@ def _write_timing(run_id: str, agent: str, started: datetime, elapsed: float, st
 def timed_agent(name: str, node):
     def wrapped(state, *args, **kwargs):
         run_id = state.get("timing_run_id") or uuid4().hex
+        state["timing_run_id"] = run_id
         started = datetime.now().astimezone()
         timer = perf_counter()
         try:

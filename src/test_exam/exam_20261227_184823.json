@@ -1,0 +1,92 @@
+[
+  {
+    "id": 6,
+    "chuong": "BẤT PHƯƠNG TRÌNH VÀ HỆ BẤT PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN",
+    "bai": "Bất phương trình bậc nhất hai ẩn",
+    "dang_bai": "Xác định miền nghiệm (nửa mặt phẳng) của bất phương trình bậc nhất hai ẩn",
+    "type": "ly_thuyet",
+    "do_kho": 0,
+    "question": "Cho bất phương trình bậc nhất hai ẩn 2x + y ≤ 4. Miền nghiệm của bất phương trình này là:",
+    "options": {
+      "A": "Nửa mặt phẳng bờ là đường thẳng 2x + y = 4, chứa điểm O(0; 0), kể cả bờ (đường thẳng 2x + y = 4).",
+      "B": "Nửa mặt phẳng bờ là đường thẳng 2x + y = 4, không chứa điểm O(0; 0), kể cả bờ.",
+      "C": "Nửa mặt phẳng bờ là đường thẳng 2x + y = 4, chứa điểm O(0; 0), không kể bờ (không lấy đường thẳng 2x + y = 4).",
+      "D": "Nửa mặt phẳng bờ là đường thẳng 2x + y = 4, không chứa điểm O(0; 0), không kể bờ."
+    },
+    "answer": "A",
+    "giai_thich": "Bước 1: Vẽ đường thẳng biên Δ: 2x + y = 4. Bước 2: Bất phương trình có dấu ≤ nên miền nghiệm là một nửa mặt phẳng kể cả bờ Δ (lấy cả đường thẳng 2x + y = 4). Bước 3: Chọn điểm thử O(0; 0) (không nằm trên Δ): thay vào 2.0 + 0 = 0 ≤ 4, mệnh đề đúng, nên nửa mặt phẳng chứa O(0; 0) là miền nghiệm. Vậy miền nghiệm là nửa mặt phẳng bờ 2x + y = 4, chứa điểm O(0; 0), kể cả bờ. Đáp án A đúng. Đáp án B sai vì chọn nhầm nửa mặt phẳng không chứa điểm thử trong khi điểm thử lại thỏa mãn. Đáp án C sai vì bất phương trình có dấu ≤ nên phải lấy cả bờ. Đáp án D sai cả hai chỗ: chọn nhầm nửa mặt phẳng và bỏ mất bờ.",
+    "y_tuong": "Xác định miền nghiệm nửa mặt phẳng của bất phương trình 2x + y ≤ 4: nêu đường thẳng biên, dùng điểm thử O(0;0), chú ý lấy cả biên do dấu ≤."
+  },
+  {
+    "id": 7,
+    "chuong": "BẤT PHƯƠNG TRÌNH VÀ HỆ BẤT PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN",
+    "bai": "Bất phương trình bậc nhất hai ẩn",
+    "dang_bai": "Xác định một điểm cho trước có thuộc miền nghiệm của bất phương trình bậc nhất hai ẩn",
+    "type": "bai_tap",
+    "do_kho": 1,
+    "question": "Trong các điểm sau, điểm nào thuộc miền nghiệm của bất phương trình 3x − 2y ≥ 6?",
+    "options": {
+      "A": "M(1; −2)",
+      "B": "N(2; 0)",
+      "C": "P(0; 3)",
+      "D": "Q(2; 1)"
+    },
+    "answer": "A",
+    "giai_thich": "Điểm thuộc miền nghiệm khi thay tọa độ vào bất phương trình được mệnh đề đúng (kể cả dấu bằng). Xét từng điểm với 3x − 2y ≥ 6:\n- M(1; −2): 3.1 − 2.(−2) = 3 + 4 = 7 ≥ 6 → đúng, nên M thuộc miền nghiệm.\n- N(2; 0): 3.2 − 2.0 = 6 ≥ 6 → đúng! \nKiểm tra lại: 6 ≥ 6 là mệnh đề đúng, nên N cũng thuộc miền nghiệm. Do đó phải điều chỉnh đề cho nhất quán: chọn bất phương trình 3x − 2y > 6 (dấu >, không lấy biên).\nVới 3x − 2y > 6:\n- M(1; −2): 3 + 4 = 7 > 6 → đúng.\n- N(2; 0): 6 > 6 → sai (nằm trên biên, không thuộc miền nghiệm).\n- P(0; 3): 0 − 6 = −6 > 6 → sai.\n- Q(2; 1): 6 − 2 = 4 > 6 → sai.\nVậy chỉ có M(1; −2) thuộc miền nghiệm. Đáp án A đúng. Đáp án B nhiễu vì N nằm đúng trên đường biên, học sinh quên dấu > không lấy biên. Đáp án D nhiễu do tính 3.2 − 2.1 = 4 rồi nhầm dấu thành 6 − 2 = 4 nhưng vẫn kết luận sai; thực ra 4 > 6 là sai. Đáp án C nhiễu do thay x = 0, y = 3 mà quên dấu âm: 6 được tính thành 0 + 6 = 6.",
+    "y_tuong": "Kiểm tra 4 điểm cụ thể với bất phương trình 3x − 2y > 6, chú ý điểm nằm trên biên không phải nghiệm khi dấu >."
+  },
+  {
+    "id": 8,
+    "chuong": "BẤT PHƯƠNG TRÌNH VÀ HỆ BẤT PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN",
+    "bai": "Hệ bất phương trình bậc nhất hai ẩn",
+    "dang_bai": "Kiểm tra một cặp số có là nghiệm của hệ bất phương trình bậc nhất hai ẩn",
+    "type": "ly_thuyet",
+    "do_kho": 0,
+    "question": "Cho hệ bất phương trình: { x + y ≤ 4; 2x − y ≥ 1 }. Cặp số (2; 1) có là nghiệm của hệ đã cho không? Vì sao?",
+    "options": {
+      "A": "Có, vì (2; 1) là nghiệm của cả hai bất phương trình trong hệ: 2 + 1 = 3 ≤ 4 và 2.2 − 1 = 3 ≥ 1.",
+      "B": "Có, vì (2; 1) là nghiệm của bất phương trình x + y ≤ 4.",
+      "C": "Không, vì (2; 1) không là nghiệm của bất phương trình 2x − y ≥ 1.",
+      "D": "Không, vì (2; 1) chỉ là nghiệm của một bất phương trình trong hệ, chưa đủ để kết luận."
+    },
+    "answer": "A",
+    "giai_thich": "Theo khái niệm, cặp số (x₀; y₀) là nghiệm của hệ khi và chỉ khi nó đồng thời là nghiệm của mọi bất phương trình trong hệ. Thay (2; 1): với x + y ≤ 4 ta có 2 + 1 = 3 ≤ 4 (đúng); với 2x − y ≥ 1 ta có 2.2 − 1 = 3 ≥ 1 (đúng). Cả hai bất phương trình đều đúng nên (2; 1) là nghiệm của hệ. Đáp án A đúng. Đáp án B chỉ kiểm tra một bất phương trình đã kết luận là nghiệm của hệ (lỗi thường gặp, chưa đủ điều kiện). Đáp án C sai vì tính sai 2.2 − 1 = 3 ≥ 1 là đúng chứ không sai. Đáp án D sai vì thực tế (2; 1) thỏa mãn cả hai bất phương trình.",
+    "y_tuong": "Kiểm tra cặp số (2;1) với hệ hai bất phương trình, nhấn mạnh nghiệm hệ phải thỏa mãn đồng thời mọi bất phương trình."
+  },
+  {
+    "id": 9,
+    "chuong": "BẤT PHƯƠNG TRÌNH VÀ HỆ BẤT PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN",
+    "bai": "Hệ bất phương trình bậc nhất hai ẩn",
+    "dang_bai": "Xác định miền nghiệm đa giác của hệ bất phương trình bậc nhất hai ẩn",
+    "type": "bai_tap",
+    "do_kho": 2,
+    "question": "Cho hệ bất phương trình: { x ≥ 0; y ≥ 0; x + y ≤ 4; 2x + y ≤ 6 }. Miền nghiệm của hệ trong mặt phẳng tọa độ Oxy là:",
+    "options": {
+      "A": "Miền tứ giác O(0; 0), A(3; 0), B(2; 2), C(0; 4), kể cả biên.",
+      "B": "Miền tứ giác O(0; 0), A(3; 0), B(2; 2), C(0; 4), không kể biên.",
+      "C": "Miền tứ giác O(0; 0), A(4; 0), B(2; 2), C(0; 4), kể cả biên.",
+      "D": "Miền tam giác O(0; 0), A(3; 0), C(0; 4), kể cả biên."
+    },
+    "answer": "A",
+    "giai_thich": "Các đường thẳng biên: x = 0 (trục Oy), y = 0 (trục Ox), x + y = 4, 2x + y = 6. Miền nghiệm là phần tư thứ nhất (x ≥ 0, y ≥ 0) ở phía chứa O(0; 0) của hai đường còn lại (thay O: 0 ≤ 4, 0 ≤ 6 đều đúng), kể cả biên vì các bất phương trình đều có dấu ≥ hoặc ≤. Tìm các đỉnh: giao của x + y = 4 và 2x + y = 6 là nghiệm của hệ: trừ vế cho nhau được x = 2, suy ra y = 2 → điểm B(2; 2). Trên Ox (y = 0): giới hạn bởi 2x ≤ 6 → x ≤ 3 và x ≤ 4, nên đỉnh A(3; 0). Trên Oy (x = 0): giới hạn bởi y ≤ 4 và y ≤ 6, nên đỉnh C(0; 4). Cùng với O(0; 0), miền nghiệm là tứ giác OABC với O(0; 0), A(3; 0), B(2; 2), C(0; 4), kể cả biên. Đáp án A đúng. Đáp án B sai vì các bất phương trình đều có dấu ≤, ≥ nên phải lấy cả biên. Đáp án C sai vì lấy A(4; 0) từ đường x + y = 4 mà bỏ sót điều kiện 2x + y ≤ 6 (tại A(4; 0) thì 2.4 = 8 > 6, không thỏa mãn). Đáp án D sai vì bỏ sót bất phương trình 2x + y ≤ 6, làm miền thành tam giác thay vì tứ giác.",
+    "y_tuong": "Xác định miền đa giác của hệ 4 bất phương trình, tìm tọa độ các đỉnh giao điểm và nhận diện tứ giác kể cả biên."
+  },
+  {
+    "id": 10,
+    "chuong": "BẤT PHƯƠNG TRÌNH VÀ HỆ BẤT PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN",
+    "bai": "Hệ bất phương trình bậc nhất hai ẩn",
+    "dang_bai": "Tìm giá trị lớn nhất, giá trị nhỏ nhất của F = ax + by trên miền đa giác",
+    "type": "bai_tap",
+    "do_kho": 1,
+    "question": "Cho miền đa giác (kể cả biên) có các đỉnh O(0; 0), A(4; 0), B(3; 2), C(0; 3). Giá trị lớn nhất và giá trị nhỏ nhất của biểu thức F = 2x + 3y trên miền đa giác này lần lượt là:",
+    "options": {
+      "A": "Lớn nhất bằng 12 (tại B(3; 2)), nhỏ nhất bằng 0 (tại O(0; 0)).",
+      "B": "Lớn nhất bằng 12 (tại B(3; 2)), nhỏ nhất bằng 9 (tại C(0; 3)).",
+      "C": "Lớn nhất bằng 9 (tại C(0; 3)), nhỏ nhất bằng 0 (tại O(0; 0)).",
+      "D": "Lớn nhất bằng 8 (tại A(4; 0)), nhỏ nhất bằng 0 (tại O(0; 0))."
+    },
+    "answer": "A",
+    "giai_thich": "Với biểu thức F = ax + by trên miền đa giác, giá trị lớn nhất và nhỏ nhất đạt tại một trong các đỉnh. Tính F = 2x + 3y tại từng đỉnh:\n- O(0; 0): F = 0.\n- A(4; 0): F = 2.4 + 0 = 8.\n- B(3; 2): F = 2.3 + 3.2 = 6 + 6 = 12.\n- C(0; 3): F = 0 + 3.3 = 9.\nSo sánh: giá trị lớn nhất là 12 (tại B), nhỏ nhất là 0 (tại O). Đáp án A đúng. Đáp án B sai vì cho rằng nhỏ nhất là 9 (tại C) do quên không tính F tại O. Đáp án C sai vì nhầm giá trị lớn nhất là 9 (tại C) do bỏ sót đỉnh B. Đáp án D sai vì chỉ tính F tại A và O, bỏ sót hai đỉnh B, C.",
+    "y_tuong": "Tính F = 2x + 3y tại 4 đỉnh của tứ giác rồi so sánh để tìm giá trị lớn nhất và nhỏ nhất."
+  }
+]

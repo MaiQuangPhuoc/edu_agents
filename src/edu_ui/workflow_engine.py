@@ -59,6 +59,7 @@ class Engine:
 
     async def run(self, session, text, progress):
         from copy import deepcopy
+        from uuid import uuid4
         from langchain_core.messages import HumanMessage
         from langchain_core.callbacks import BaseCallbackHandler
         loop = asyncio.get_running_loop()
@@ -93,6 +94,7 @@ class Engine:
                 from src.edu_exam.run_exam_v2 import build_initial_state
                 state = build_initial_state()
             if session["mode"] == "exam":
+                state["timing_run_id"] = uuid4().hex
                 state["retrieval_mode"] = session.get("rerank_mode", "fast")
             state.setdefault("messages", []).append(HumanMessage(content=text))
             if session["mode"] == "planning":
