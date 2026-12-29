@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "kind": "book",
+    "server_saved": true,
+    "document_id": "4e4fb42d-4adf-4276-8bb4-b37821b11156",
+    "book_id": "89a77d01-3682-4c76-b62c-03c4abed4f95",
+    "grade": 10,
+    "title": "Toán 10",
+    "subject": "Toán",
+    "series": "chan_troi",
+    "display_name": "Toán 10",
+    "description": "",
+    "cover_url": null,
+    "rag_ready": true,
+    "collection_name": "giao_an",
+    "indexing_status": "completed",
+    "uploaded_filename": null,
+    "uploaded_pdf_path": null,
+    "file": null,
+    "indexing": {
+      "job_id": "20261229T080906Z_5d4f554af7e5",
+      "report_path": "D:\\VKU\\Nam_3\\thuc_tap_doanh_nghiep_he_eSTI\\EDUAGENT\\data\\auto_indexing\\jobs\\20261229T080906Z_5d4f554af7e5\\report.json",
+      "total_chunks": 126,
+      "source_mode": "prepared_markdown",
+      "uploaded_chunks": 126,
+      "existing_chunks_skipped": 0,
+      "lesson_plan_name": "Toán 10",
+      "lesson_plan_id": "2d28c7de-260b-5251-8d4c-c4b065bc4611"
+    },
+    "file_url": null
+  }
+]

@@ -219,6 +219,13 @@ QDRANT_URL=<your-qdrant-url>
 QDRANT_API_KEY=<your-qdrant-api-key>
 EMBEDDING_MODEL=<embedding-model-name>
 
+# Google OAuth account login
+GOOGLE_CLIENT_ID=<OAuth-client-id.apps.googleusercontent.com>
+GOOGLE_CLIENT_SECRET=<OAuth-client-secret>
+GOOGLE_REDIRECT_URI=https://your-domain.com/auth/google/callback
+SESSION_SECRET=<long-random-secret>
+COOKIE_SECURE=true
+
 # Nếu sử dụng web search
 API_KEY_TAVILY=
 ```
@@ -226,6 +233,16 @@ API_KEY_TAVILY=
 Lưu cấu hình tại `src/.env` **hoặc** cung cấp qua biến môi trường hệ thống. Lưu ý phiên bản `src/configs.py` trong repo hiện còn `env_file` trỏ đến **đường dẫn Windows tuyệt đối trên máy tác giả**; khi chạy ở máy khác, cần sửa thành đường dẫn phù hợp. Không commit API key hay file `.env` chứa bí mật.
 
 Ngoài API key, dự án cần collection Qdrant phù hợp; các entrypoint có thể tham chiếu tên collection khác nhau (`documents` và `doc_final`). Hãy kiểm tra lại trước khi chạy.
+
+### Google OAuth khi deploy internet
+
+1. Tạo OAuth 2.0 Client ID dạng **Web application** trong Google Cloud Console.
+2. Thêm Authorized redirect URI: `https://your-domain.com/auth/google/callback` hoặc URI local `http://127.0.0.1:8001/auth/google/callback`.
+3. Điền `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`, `SESSION_SECRET` vào `.env`.
+4. Khi deploy HTTPS, đặt `COOKIE_SECURE=true`. Nếu chạy local HTTP, đặt `false`.
+5. Khởi động lại server sau khi thay biến môi trường.
+
+Không commit Client Secret hoặc `.env`. SQLite `data/edu_ui_auth.sqlite3` lưu account Google, last_seen và đánh giá cộng đồng; khi deploy production cần backup file này hoặc chuyển sang database managed.
 
 ## Chạy ứng dụng
 

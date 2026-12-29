@@ -18,6 +18,23 @@
     : '--sidebar-width';
   const compactLayout = window.matchMedia('(max-width: 760px)');
 
+  async function loadAccount() {
+    try {
+      const response = await fetch('/api/auth/me');
+      if (!response.ok) return;
+      const user = await response.json();
+      const email = document.querySelector('#sidebar-user-email');
+      const avatar = document.querySelector('#sidebar-user-avatar');
+      if (email) email.textContent = user.email || 'Hồ sơ học sinh';
+      if (avatar && user.picture) {
+        avatar.src = user.picture;
+        avatar.hidden = false;
+        avatar.referrerPolicy = 'no-referrer';
+      }
+    } catch {}
+  }
+  loadAccount();
+
   function showNotice(message) {
     if (!notice) return;
     clearTimeout(noticeTimeout);

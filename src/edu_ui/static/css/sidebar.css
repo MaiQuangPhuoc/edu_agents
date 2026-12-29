@@ -184,6 +184,20 @@
   font-weight: 700;
 }
 
+.app-shell > .sidebar .sidebar-user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  vertical-align: middle;
+  margin-right: 7px;
+}
+
+.app-shell > .sidebar .sidebar-logout {
+  margin-top: 7px;
+  color: var(--app-muted);
+}
+
 .app-shell > .sidebar .sidebar-menu .navigation {
   display: grid;
   min-height: 0;

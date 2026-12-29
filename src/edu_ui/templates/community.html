@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block document_title %}EDUAGENT — Cộng đồng{% endblock %}
+{% block page_title %}Cộng đồng{% endblock %}
+{% block page_description %}Chia sẻ trải nghiệm và cùng nhau xây dựng EDUAGENT tốt hơn.{% endblock %}
+{% block body_class %}community-page{% endblock %}
+{% block page_styles %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ui-static/css/community.css?v=community-1">
+{% endblock %}
+{% block page_scripts %}<script defer src="/ui-static/js/community.js?v=community-1"></script>{% endblock %}
+{% block content %}
+<section class="community-hero">
+  <div><span class="community-kicker">CỘNG ĐỒNG EDUAGENT</span><h1>Học vui hơn khi <em>cùng nhau.</em></h1><p>Chia sẻ đánh giá, xem người học vừa truy cập gần đây và cùng theo dõi cộng đồng đang phát triển.</p></div>
+  <div class="community-orb" aria-hidden="true"><span>✦</span><strong id="total-users-hero">—</strong><small>người học</small></div>
+</section>
+<section class="community-stats">
+  <article><span>TỔNG NGƯỜI DÙNG</span><strong id="total-users">—</strong><small>tài khoản Google đã tham gia</small></article>
+  <article><span>ĐÁNH GIÁ</span><strong id="total-ratings">—</strong><small>lượt đánh giá từ cộng đồng</small></article>
+  <article><span>ĐIỂM TRUNG BÌNH</span><strong id="average-rating">—</strong><small id="rating-stars">★★★★★</small></article>
+</section>
+<div class="community-layout">
+  <section class="community-panel rating-panel">
+    <span class="panel-kicker">TRẢI NGHIỆM CỦA BẠN</span><h2>Đánh giá EDUAGENT</h2><p>Chọn số sao và để lại cảm nhận ngắn để cộng đồng cùng xem.</p>
+    <form id="rating-form">
+      <div id="star-picker" class="star-picker" role="radiogroup" aria-label="Số sao">
+        {% for star in range(1,6) %}<button type="button" data-star="{{ star }}" aria-label="{{ star }} sao">★</button>{% endfor %}
+      </div>
+      <label for="rating-comment">Cảm nhận của bạn</label>
+      <textarea id="rating-comment" maxlength="500" rows="4" placeholder="EDUAGENT giúp bạn học tốt hơn ở điểm nào?"></textarea>
+      <button class="rating-submit" type="submit">Lưu đánh giá</button><span id="rating-status" role="status"></span>
+    </form>
+  </section>
+  <section class="community-panel recent-panel">
+    <div class="panel-heading"><div><span class="panel-kicker">TRUY CẬP GẦN ĐÂY</span><h2>20 người học mới nhất</h2></div><span class="live-dot">LIVE</span></div>
+    <div id="recent-users" class="user-grid"><p class="loading">Đang tải cộng đồng…</p></div>
+  </section>
+</div>
+<section class="community-panel reviews-panel">
+  <div class="panel-heading"><div><span class="panel-kicker">CẢM NHẬN CỘNG ĐỒNG</span><h2>Đánh giá gần đây</h2></div></div>
+  <div id="reviews" class="reviews-list"><p class="loading">Đang tải đánh giá…</p></div>
+</section>
+{% endblock %}

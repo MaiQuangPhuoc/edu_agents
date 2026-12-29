@@ -7,11 +7,12 @@ from pathlib import Path
 from contextlib import asynccontextmanager, suppress
 import asyncio
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from fastapi import Request
 from pydantic import BaseModel, Field
+from starlette.middleware.sessions import SessionMiddleware
 
 from dotenv import load_dotenv
 BASE = Path(__file__).resolve().parent
@@ -34,6 +35,33 @@ app.mount("/ui-static", StaticFiles(directory=BASE / "static"), name="ui-static"
 app.mount("/ui-demo", StaticFiles(directory=BASE / "demo_data"), name="ui-demo")
 templates = Jinja2Templates(directory=str(BASE / "templates"))
 
+from src.edu_ui.auth import initialize, get_user, touch_user, save_class_level, SESSION_SECRET, COOKIE_SECURE, SESSION_MAX_AGE
+initialize()
+
+@app.middleware("http")
+async def auth_guard(request: Request, call_next):
+    path = request.url.path
+    public = (
+        path in ("/login", "/auth/google", "/auth/google/callback", "/auth/logout",
+                 "/api/ui/health")
+        or path.startswith("/ui-static/")
+        or path.startswith("/ui-demo/")
+    )
+    user_id = request.session.get("user_id") if hasattr(request, "session") else None
+    if user_id:
+        touch_user(user_id)
+        request.state.user = get_user(user_id)
+    if not user_id and not public:
+        if path.startswith("/api/"):
+            return JSONResponse({"detail": "Hãy đăng nhập bằng Google."}, status_code=401)
+        return RedirectResponse("/login", status_code=302)
+    return await call_next(request)
+
+app.add_middleware(SessionMiddleware, secret_key=SESSION_SECRET,
+                   session_cookie="eduagent_session", same_site="lax",
+                   https_only=COOKIE_SECURE,
+                   max_age=SESSION_MAX_AGE)
+
 class ChatInput(BaseModel):
     session_id: str | None = None
     message: str = Field(min_length=1, max_length=15000)
@@ -43,6 +71,42 @@ def home(request: Request):
     return templates.TemplateResponse(
         request=request, name="chat.html", context={"active_page": "chat"}
     )
+
+@app.get("/login", response_class=HTMLResponse)
+def login(request: Request):
+    if request.session.get("user_id"):
+        return RedirectResponse("/", status_code=302)
+    return templates.TemplateResponse(request=request, name="login.html",
+                                      context={"error": request.query_params.get("error")})
+
+from src.edu_ui.auth import google_login, google_callback, logout
+@app.get("/auth/google", name="google_login")
+async def google_login_route(request: Request):
+    return await google_login(request)
+
+@app.get("/auth/google/callback", name="google_callback")
+async def google_callback_route(request: Request):
+    return await google_callback(request)
+
+@app.get("/auth/logout")
+def logout_route(request: Request):
+    return logout(request)
+
+@app.get("/api/auth/me")
+def auth_me(request: Request):
+    user = request.state.user if hasattr(request.state, "user") else None
+    if not user:
+        return JSONResponse({"detail": "Hãy đăng nhập bằng Google."}, status_code=401)
+    return user
+
+@app.post("/api/auth/class")
+def auth_class(request: Request):
+    user_id = request.session.get("user_id")
+    if not user_id:
+        return JSONResponse({"detail": "Hãy đăng nhập bằng Google."}, status_code=401)
+    class_level = request.query_params.get("class_level", "").strip()
+    save_class_level(user_id, class_level)
+    return {"class_level": class_level}
 
 @app.post("/api/ui/chat")
 async def legacy_chat(body: ChatInput):
@@ -98,6 +162,14 @@ def roadmap_page(request: Request):
 # Student profile uses the canonical planning StudentModel schema.
 from src.edu_ui.profile_api import router as profile_router
 app.include_router(profile_router)
+
+from src.edu_ui.community_api import router as community_router
+app.include_router(community_router)
+
+@app.get("/community", response_class=HTMLResponse)
+def community_page(request: Request):
+    return templates.TemplateResponse(request=request, name="community.html",
+                                      context={"active_page": "community"})
 
 @app.get("/profile", response_class=HTMLResponse)
 def profile_page(request: Request):

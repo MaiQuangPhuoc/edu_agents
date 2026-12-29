@@ -6,6 +6,26 @@
 {% block page_scripts %}<script defer src="/ui-static/js/ui-kit.js?v=student-ui-8"></script><script defer src="/ui-static/js/profile-edit.js?v=student-ui-8"></script><script defer src="/ui-static/js/profile-view.js?v=student-ui-8"></script>{% endblock %}
 {% block body_class %}profile-page{% endblock %}
 {% block content %}
+<section id="account-card" class="uk-card" style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+  <img id="account-avatar" alt="" style="width:58px;height:58px;border-radius:50%;object-fit:cover;background:#e8f3ec" hidden>
+  <div><span class="uk-eyebrow">TÀI KHOẢN GOOGLE</span><strong id="account-email" style="display:block">Đang tải tài khoản…</strong><span id="account-name" class="uk-muted"></span><label for="account-class" class="uk-muted">Khối lớp</label><input id="account-class" maxlength="20" placeholder="Ví dụ: 10"><button id="save-account-class" class="uk-button" type="button">Lưu khối lớp</button><span id="account-class-status" class="uk-muted"></span></div>
+</section>
+<script>
+fetch('/api/auth/me').then(response => response.ok ? response.json() : null).then(user => {
+  if (!user) return;
+  document.querySelector('#account-email').textContent = user.email || '';
+  document.querySelector('#account-name').textContent = user.name || '';
+  const avatar = document.querySelector('#account-avatar');
+  if (user.picture) {avatar.src = user.picture; avatar.hidden = false; avatar.referrerPolicy = 'no-referrer';}
+  document.querySelector('#account-class').value = user.class_level || '';
+});
+document.querySelector('#save-account-class').addEventListener('click', async () => {
+  const value = document.querySelector('#account-class').value.trim();
+  const status = document.querySelector('#account-class-status');
+  const response = await fetch('/api/auth/class?class_level=' + encodeURIComponent(value), {method:'POST'});
+  status.textContent = response.ok ? 'Đã lưu khối lớp.' : 'Không thể lưu khối lớp.';
+});
+</script>
 <div class="uk-page" id="profile-app">
   <div class="uk-banner"><span class="uk-chip">Dữ liệu minh họa</span> Chưa kết nối dữ liệu học tập thật. Mọi chỉnh sửa chỉ là bản nháp trong trang.</div>
   <header class="uk-heading"><div><p class="uk-eyebrow">KHÔNG GIAN CỦA BẠN</p><h1>Hồ sơ học sinh</h1><p>Hiểu cách học của bạn, đặt mục tiêu và từng bước tiến bộ.</p></div><span id="draft-label" class="uk-chip" hidden>Bản nháp chưa lưu lên hệ thống</span></header>
