@@ -1,4 +1,9 @@
 import os
+import hashlib
+import hmac
+import re
+import secrets
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 import sqlite3
@@ -16,6 +21,7 @@ GOOGLE_REDIRECT_URI = os.getenv("GOOGLE_REDIRECT_URI", "")
 SESSION_SECRET = os.getenv("SESSION_SECRET", "change-this-session-secret-before-deploy")
 COOKIE_SECURE = os.getenv("COOKIE_SECURE", "").lower() in ("1", "true", "yes")
 SESSION_MAX_AGE = 60 * 60 * 24 * 30
+AUTH_REQUIRED = os.getenv("AUTH_REQUIRED", "false").lower() in ("1", "true", "yes")
 
 
 def connect():
@@ -33,6 +39,8 @@ def initialize():
                 name TEXT NOT NULL,
                 picture TEXT NOT NULL DEFAULT '',
                 class_level TEXT DEFAULT '',
+                auth_provider TEXT NOT NULL DEFAULT 'google',
+                password_hash TEXT NOT NULL DEFAULT '',
                 created_at TEXT NOT NULL,
                 last_seen TEXT NOT NULL
             )
@@ -49,6 +57,10 @@ def initialize():
         columns = {row[1] for row in connection.execute("PRAGMA table_info(users)").fetchall()}
         if "class_level" not in columns:
             connection.execute("ALTER TABLE users ADD COLUMN class_level TEXT DEFAULT ''")
+        if "auth_provider" not in columns:
+            connection.execute("ALTER TABLE users ADD COLUMN auth_provider TEXT NOT NULL DEFAULT 'google'")
+        if "password_hash" not in columns:
+            connection.execute("ALTER TABLE users ADD COLUMN password_hash TEXT NOT NULL DEFAULT ''")
 
 
 def upsert_user(userinfo):
@@ -61,18 +73,18 @@ def upsert_user(userinfo):
     now = datetime.now(timezone.utc).isoformat()
     with connect() as connection:
         connection.execute("""
-            INSERT INTO users(google_sub,email,name,picture,created_at,last_seen)
-            VALUES(?,?,?,?,?,?)
+            INSERT INTO users(google_sub,email,name,picture,auth_provider,created_at,last_seen)
+            VALUES(?,?,?,?,?,?,?)
             ON CONFLICT(google_sub) DO UPDATE SET
                 email=excluded.email,name=excluded.name,picture=excluded.picture,last_seen=excluded.last_seen
-        """, (google_sub, email, name, picture, now, now))
+        """, (google_sub, email, name, picture, "google", now, now))
     return {"id": google_sub, "email": email, "name": name, "picture": picture}
 
 
 def get_user(google_sub):
     with connect() as connection:
         row = connection.execute(
-            "            SELECT google_sub,email,name,picture,class_level FROM users WHERE google_sub=?",
+            "SELECT google_sub,email,name,picture,class_level,auth_provider FROM users WHERE google_sub=?",
             (google_sub,)
         ).fetchone()
     return dict(row) if row else None
@@ -95,6 +107,66 @@ def save_class_level(google_sub, class_level):
             (value, google_sub)
         )
     return value
+
+
+def password_hash(password, salt=None):
+    salt = salt or secrets.token_hex(16)
+    digest = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt.encode("ascii"), 200_000).hex()
+    return f"pbkdf2_sha256$200000${salt}${digest}"
+
+
+def verify_password(password, stored):
+    try:
+        algorithm, iterations, salt, digest = stored.split("$", 3)
+        if algorithm != "pbkdf2_sha256":
+            return False
+        candidate = hashlib.pbkdf2_hmac(
+            "sha256", password.encode("utf-8"), salt.encode("ascii"), int(iterations)
+        ).hex()
+        return hmac.compare_digest(candidate, digest)
+    except (AttributeError, ValueError):
+        return False
+
+
+def register_email(name, email, password):
+    name = str(name or "").strip()[:100]
+    email = str(email or "").strip().lower()
+    password = str(password or "")
+    if not name:
+        raise ValueError("Vui lòng nhập họ tên.")
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+        raise ValueError("Email không hợp lệ.")
+    if len(password) < 8:
+        raise ValueError("Mật khẩu phải có ít nhất 8 ký tự.")
+    with connect() as connection:
+        existing = connection.execute(
+            "SELECT google_sub FROM users WHERE email=?",
+            (email,)
+        ).fetchone()
+        if existing:
+            raise ValueError("Email này đã được đăng ký.")
+        google_sub = f"email:{uuid.uuid4().hex}"
+        now = datetime.now(timezone.utc).isoformat()
+        connection.execute("""
+            INSERT INTO users(google_sub,email,name,picture,class_level,auth_provider,password_hash,created_at,last_seen)
+            VALUES(?,?,?,?,?,?,?,?,?)
+        """, (google_sub, email, name, "", "", "email", password_hash(password), now, now))
+    return {"id": google_sub, "email": email, "name": name, "picture": ""}
+
+
+def login_email(email, password):
+    email = str(email or "").strip().lower()
+    with connect() as connection:
+        row = connection.execute("""
+            SELECT google_sub,email,name,picture,class_level,auth_provider,password_hash
+            FROM users WHERE email=? AND auth_provider='email'
+        """, (email,)).fetchone()
+    if not row or not verify_password(str(password or ""), row["password_hash"]):
+        raise ValueError("Email hoặc mật khẩu không đúng.")
+    return {
+        "id": row["google_sub"], "email": row["email"], "name": row["name"],
+        "picture": row["picture"], "class_level": row["class_level"]
+    }
 
 
 oauth = OAuth()

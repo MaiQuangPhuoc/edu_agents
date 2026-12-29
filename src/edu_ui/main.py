@@ -10,7 +10,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from fastapi import Request
+from fastapi import Request, Form
 from pydantic import BaseModel, Field
 from starlette.middleware.sessions import SessionMiddleware
 
@@ -35,7 +35,7 @@ app.mount("/ui-static", StaticFiles(directory=BASE / "static"), name="ui-static"
 app.mount("/ui-demo", StaticFiles(directory=BASE / "demo_data"), name="ui-demo")
 templates = Jinja2Templates(directory=str(BASE / "templates"))
 
-from src.edu_ui.auth import initialize, get_user, touch_user, save_class_level, SESSION_SECRET, COOKIE_SECURE, SESSION_MAX_AGE
+from src.edu_ui.auth import initialize, get_user, touch_user, save_class_level, register_email, login_email, AUTH_REQUIRED, SESSION_SECRET, COOKIE_SECURE, SESSION_MAX_AGE
 initialize()
 
 @app.middleware("http")
@@ -43,6 +43,7 @@ async def auth_guard(request: Request, call_next):
     path = request.url.path
     public = (
         path in ("/login", "/auth/google", "/auth/google/callback", "/auth/logout",
+                 "/auth/login", "/auth/register",
                  "/api/ui/health")
         or path.startswith("/ui-static/")
         or path.startswith("/ui-demo/")
@@ -51,7 +52,7 @@ async def auth_guard(request: Request, call_next):
     if user_id:
         touch_user(user_id)
         request.state.user = get_user(user_id)
-    if not user_id and not public:
+    if AUTH_REQUIRED and not user_id and not public:
         if path.startswith("/api/"):
             return JSONResponse({"detail": "Hãy đăng nhập bằng Google."}, status_code=401)
         return RedirectResponse("/login", status_code=302)
@@ -91,6 +92,29 @@ async def google_callback_route(request: Request):
 @app.get("/auth/logout")
 def logout_route(request: Request):
     return logout(request)
+
+@app.post("/auth/register")
+def register_route(request: Request, name: str = Form(...), email: str = Form(...),
+                   password: str = Form(...)):
+    try:
+        user = register_email(name, email, password)
+    except ValueError as error:
+        return RedirectResponse(f"/login?error=register&message={error}", status_code=302)
+    request.session.clear()
+    request.session["user_id"] = user["id"]
+    request.session["email"] = user["email"]
+    return RedirectResponse("/", status_code=302)
+
+@app.post("/auth/login")
+def login_route(request: Request, email: str = Form(...), password: str = Form(...)):
+    try:
+        user = login_email(email, password)
+    except ValueError:
+        return RedirectResponse("/login?error=bad_login", status_code=302)
+    request.session.clear()
+    request.session["user_id"] = user["id"]
+    request.session["email"] = user["email"]
+    return RedirectResponse("/", status_code=302)
 
 @app.get("/api/auth/me")
 def auth_me(request: Request):

@@ -225,6 +225,7 @@ GOOGLE_CLIENT_SECRET=<OAuth-client-secret>
 GOOGLE_REDIRECT_URI=https://your-domain.com/auth/google/callback
 SESSION_SECRET=<long-random-secret>
 COOKIE_SECURE=true
+AUTH_REQUIRED=true
 
 # Nếu sử dụng web search
 API_KEY_TAVILY=
@@ -241,6 +242,8 @@ Ngoài API key, dự án cần collection Qdrant phù hợp; các entrypoint có
 3. Điền `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`, `SESSION_SECRET` vào `.env`.
 4. Khi deploy HTTPS, đặt `COOKIE_SECURE=true`. Nếu chạy local HTTP, đặt `false`.
 5. Khởi động lại server sau khi thay biến môi trường.
+
+Local/dev mặc định `AUTH_REQUIRED=false`, nên bạn có thể mở UI ngay khi chưa deploy. Khi deploy production, đặt `AUTH_REQUIRED=true`; lúc đó mọi trang phải đăng nhập bằng email/mật khẩu hoặc Google. Trang login luôn có đăng ký email.
 
 Không commit Client Secret hoặc `.env`. SQLite `data/edu_ui_auth.sqlite3` lưu account Google, last_seen và đánh giá cộng đồng; khi deploy production cần backup file này hoặc chuyển sang database managed.
 

@@ -278,6 +278,10 @@
     const content = $('#exam-detail');
     const intro = element('header', 'taking-heading');
     intro.append(element('p', 'exam-eyebrow', `${exam.subject} · LUYỆN TẬP`), element('h1', '', exam.title), element('p', '', exam.description || exam.chapter));
+    if (exam.source_file) {
+      const source = exam.source_file.replace(/^test_exam\//, 'src/test_exam/');
+      intro.append(element('p', 'exam-source', `Nguồn đề: ${source}`));
+    }
     const layout = element('div', 'exam-workspace');
     const workspace = element('section', 'question-workspace');
     const progress = element('div', 'question-progress');
@@ -343,6 +347,10 @@
     const wrong = result.total - result.correct - blank;
     const heading = element('header', 'result-heading');
     heading.append(element('p', 'exam-eyebrow', `${exam.subject} · KẾT QUẢ BÀI LÀM`), element('h1', '', exam.title), element('p', '', exam.description || 'Đối chiếu đáp án và xem lời giải cho từng câu.'));
+    if (exam.source_file) {
+      const source = exam.source_file.replace(/^test_exam\//, 'src/test_exam/');
+      heading.append(element('p', 'exam-source', `Nguồn đề: ${source}`));
+    }
     const summary = element('section', 'result-summary');
     const score = element('div', 'result-score');
     const ring = element('div', 'score-ring'); ring.style.setProperty('--score', `${result.percent}%`);

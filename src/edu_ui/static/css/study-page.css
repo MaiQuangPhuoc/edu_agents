@@ -5,6 +5,21 @@
   --wf-ink: var(--app-text);
 }
 
+.study-page .study-source {
+  display: inline-flex;
+  width: max-content;
+  max-width: 100%;
+  margin: 10px 0 0;
+  padding: 5px 10px;
+  border: 1px solid color-mix(in srgb, var(--app-blue) 28%, var(--app-line));
+  border-radius: 999px;
+  background: var(--app-blue-soft);
+  color: var(--app-blue);
+  font-size: 10px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
 .study-page .wf-chip[data-mode="exam"] {
   border-color: color-mix(in srgb, var(--app-blue) 30%, var(--app-line));
   background: var(--app-blue-soft);

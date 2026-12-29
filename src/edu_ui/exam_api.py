@@ -183,6 +183,7 @@ def get_exam(exam_id: str, student_id: str):
             "subject": exam.get("subject", "Khác"),
             "chapter": exam.get("chapter", ""),
             "topics": exam.get("topics", []),
+            "source_file": exam.get("source_file"),
             "questions": questions_public(exam, include_explanations=bool(attempt)),
             "completed": bool(attempt)}
     if attempt:

@@ -268,7 +268,9 @@ def entry_test(sid: str):
                 logger.exception("Cannot recover UI entry questions for session=%s", sid)
     if not questions:
         raise HTTPException(422, "Bài test thiếu dữ liệu UI. Kiểm tra bản cập nhật entry_test.py.")
-    return {"subject": entry.get("subject"), "questions": questions, "revision": session["revision"]}
+    return {"subject": entry.get("subject"), "questions": questions, "revision": session["revision"],
+            "source_file": entry.get("source_file") or "src/entry_test_demo/question_bank_toan10.json",
+            "source_label": entry.get("source_label") or "Ngân hàng câu hỏi giả lập Toán 10"}
 
 
 @router.post("/{sid}/entry-test")

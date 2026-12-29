@@ -18,4 +18,6 @@ def handle_request(msg: dict) -> dict:
     except ValueError as e:
         return _reply(False, error=str(e))
     questions = json.loads(Path(info["public_file"]).read_text(encoding="utf-8"))["questions"]
-    return _reply(True, subject=info["subject"], key_file=info["key_file"], questions=questions)
+    return _reply(True, subject=info["subject"], key_file=info["key_file"], questions=questions,
+                  source_file="src/entry_test_demo/question_bank_toan10.json",
+                  source_label="Ngân hàng câu hỏi giả lập Toán 10")

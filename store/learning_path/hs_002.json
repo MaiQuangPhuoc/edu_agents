@@ -1,9 +1,9 @@
 {
   "current_phase": 1,
   "schedule": {
-    "start_date": "2026-12-26",
-    "end_date": "2027-01-30",
-    "total_weeks": 5,
+    "start_date": "2026-12-29",
+    "end_date": "2027-01-26",
+    "total_weeks": 4,
     "sessions_per_week": 3,
     "minutes_per_session": 30
   },
@@ -13,24 +13,16 @@
       "weeks": [
         {
           "week_no": 1,
-          "goal": "Nhận dạng được đồ thị hàm số và biết cách ghi số gần đúng, đọc bảng – biểu đồ số liệu.",
+          "goal": "Phủ định và phát biểu lại được một mệnh đề bằng kéo theo, tương đương, điều kiện cần – đủ",
           "lessons": [
             {
-              "chapter_id": "III",
-              "lesson": "Hàm số và đồ thị"
-            },
-            {
-              "chapter_id": "VI",
-              "lesson": "Số gần đúng và sai số"
-            },
-            {
-              "chapter_id": "VI",
-              "lesson": "Mô tả và biểu diễn dữ liệu trên các bảng và biểu đồ"
+              "chapter_id": "I",
+              "lesson": "Mệnh đề"
             }
           ],
           "activity_types": [
             "video",
-            "tài liệu"
+            "exercise"
           ],
           "difficulty_trend": "dễ",
           "total_hours": 1.5,
@@ -38,25 +30,20 @@
         },
         {
           "week_no": 2,
-          "goal": "(tuần nén) Vẽ – xét được đồ thị hàm số bậc hai và tính đúng các số đặc trưng trung tâm, phân tán của mẫu số liệu.",
+          "goal": "Viết tập hợp bằng hai cách và thực hiện đúng giao – hợp – hiệu – phần bù trên các tập con của ℝ",
           "lessons": [
             {
-              "chapter_id": "III",
-              "lesson": "Hàm số bậc hai"
+              "chapter_id": "I",
+              "lesson": "Tập hợp"
             },
             {
-              "chapter_id": "VI",
-              "lesson": "Các số đặc trưng đo xu thế trung tâm của mẫu số liệu"
-            },
-            {
-              "chapter_id": "VI",
-              "lesson": "Các số đặc trưng đo mức độ phân tán của mẫu số liệu"
+              "chapter_id": "I",
+              "lesson": "Các phép toán trên tập hợp"
             }
           ],
           "activity_types": [
-            "video",
-            "tài liệu",
-            "bài tập"
+            "lecture",
+            "exercise"
           ],
           "difficulty_trend": "dễ → vừa",
           "total_hours": 1.5,
@@ -69,93 +56,35 @@
       "weeks": [
         {
           "week_no": 3,
-          "goal": "(tuần nén) Hiểu bản chất mệnh đề, tập hợp, các phép toán tập hợp và biểu diễn được miền nghiệm bất phương trình bậc nhất hai ẩn.",
+          "goal": "Biểu diễn đúng miền nghiệm của một bất phương trình bậc nhất hai ẩn trên mặt phẳng tọa độ",
           "lessons": [
-            {
-              "chapter_id": "I",
-              "lesson": "Mệnh đề"
-            },
-            {
-              "chapter_id": "I",
-              "lesson": "Tập hợp"
-            },
-            {
-              "chapter_id": "I",
-              "lesson": "Các phép toán trên tập hợp"
-            },
             {
               "chapter_id": "II",
               "lesson": "Bất phương trình bậc nhất hai ẩn"
-            },
+            }
+          ],
+          "activity_types": [
+            "video",
+            "exercise"
+          ],
+          "difficulty_trend": "vừa",
+          "total_hours": 1.5,
+          "has_assessment": false
+        },
+        {
+          "week_no": 4,
+          "goal": "Giải và biểu diễn được miền nghiệm của hệ bất phương trình bậc nhất hai ẩn trong bài kiểm tra 30–45 phút",
+          "lessons": [
             {
               "chapter_id": "II",
               "lesson": "Hệ bất phương trình bậc nhất hai ẩn"
             }
           ],
           "activity_types": [
-            "tài liệu",
-            "bài tập"
-          ],
-          "difficulty_trend": "vừa",
-          "total_hours": 1.5,
-          "has_assessment": true
-        }
-      ]
-    },
-    {
-      "phase": 3,
-      "weeks": [
-        {
-          "week_no": 4,
-          "goal": "Tính được cạnh, góc của tam giác từ các công thức lượng giác và nắm vững phép cộng, phép trừ vectơ.",
-          "lessons": [
-            {
-              "chapter_id": "IV",
-              "lesson": "Giá trị lượng giác của một góc từ 0° đến 180°"
-            },
-            {
-              "chapter_id": "IV",
-              "lesson": "Định lí côsin và định lí sin"
-            },
-            {
-              "chapter_id": "V",
-              "lesson": "Khái niệm vectơ"
-            }
-          ],
-          "activity_types": [
-            "video",
-            "bài tập"
+            "lecture",
+            "exercise"
           ],
           "difficulty_trend": "vừa → khó",
-          "total_hours": 1.5,
-          "has_assessment": false
-        },
-        {
-          "week_no": 5,
-          "goal": "(tuần nén) Giải được bài toán tam giác gắn thực tế và thực hiện thành thạo tích số – vectơ, tích vô hướng.",
-          "lessons": [
-            {
-              "chapter_id": "IV",
-              "lesson": "Giải tam giác và ứng dụng thực tế"
-            },
-            {
-              "chapter_id": "V",
-              "lesson": "Tổng và hiệu của hai vectơ"
-            },
-            {
-              "chapter_id": "V",
-              "lesson": "Tích của một số với một vectơ"
-            },
-            {
-              "chapter_id": "V",
-              "lesson": "Tích vô hướng của hai vectơ"
-            }
-          ],
-          "activity_types": [
-            "bài tập",
-            "video"
-          ],
-          "difficulty_trend": "khó",
           "total_hours": 1.5,
           "has_assessment": true
         }
@@ -165,181 +94,224 @@
   "weeks": [
     {
       "week_no": 1,
-      "start_date": "2026-12-26",
-      "end_date": "2027-01-01",
-      "goal": "Nhận dạng được hàm số và đồ thị, biết cách ghi số gần đúng – sai số và đọc được bảng – biểu đồ số liệu theo hướng hiểu bản chất.",
+      "start_date": "2026-12-29",
+      "end_date": "2027-01-04",
+      "goal": "Nắm chắc mệnh đề: viết được mệnh đề phủ định và phát biểu lại bằng kéo theo, tương đương, điều kiện cần – đủ.",
       "sessions": [
         {
-          "date": "2026-12-28",
-          "start_time": "07:00",
-          "minutes": 30,
-          "type": "lesson",
-          "chapter_id": "III",
-          "lesson": "Hàm số và đồ thị",
-          "key_points": [
-            "Hàm số có thể được biểu diễn bằng công thức, bảng giá trị hoặc đồ thị phù hợp.",
-            "Đồ thị giúp biểu diễn trực quan mối liên hệ giữa biến số và giá trị hàm số.",
-            "Có thể đọc và mô tả sự thay đổi của hàm số thông qua đồ thị.",
-            "Tính đồng biến, nghịch biến thể hiện chiều thay đổi của hàm số khi biến số tăng."
-          ],
-          "must_know": [
-            "Hàm số y = f(x) trên D gán cho mỗi x thuộc D đúng một số thực f(x).",
-            "Tập xác định là D; tập giá trị là tập các giá trị thực sự nhận được {f(x): x thuộc D}.",
-            "Khi hàm số cho bằng công thức, xét điều kiện để biểu thức có nghĩa trong tập số thực, chẳng hạn mẫu khác 0 và biểu thức dưới căn bậc hai không âm.",
-            "Đồ thị của y = f(x) gồm các điểm (x; f(x)) với x thuộc tập xác định; (a; b) thuộc đồ thị khi và chỉ khi a thuộc D và b = f(a).",
-            "Hàm số đồng biến trên K nếu x₁ < x₂ thì f(x₁) < f(x₂); nghịch biến nếu x₁ < x₂ thì f(x₁) > f(x₂), với mọi x₁, x₂ thuộc K."
-          ],
-          "must_understand": [
-            "Một đầu vào không thể cho hai đầu ra khác nhau trong cùng một hàm số.",
-            "Cần xác định tập xác định trước khi tính giá trị, vẽ đồ thị hoặc xét sự biến thiên.",
-            "Đồng biến, nghịch biến nói về chiều thay đổi của f(x), không khẳng định f(x) luôn dương hay luôn âm.",
-            "Một số điểm trong bảng giá trị chưa đủ để kết luận tính đơn điệu trên toàn khoảng nếu không có căn cứ khác."
-          ],
-          "related": [
-            {
-              "chapter_id": "III",
-              "lesson": "Hàm số bậc hai",
-              "relation": "Hàm số bậc hai là một dạng hàm số cụ thể; các khái niệm tập xác định, đồ thị và sự biến thiên được dùng để khảo sát hàm số này."
-            }
-          ],
-          "difficulty": "easy",
-          "activities": [
-            {
-              "type": "video",
-              "content": "Xem video bài Hàm số và đồ thị, ghi chú ba cách biểu diễn hàm số (công thức, bảng giá trị, đồ thị) và cách đọc sự thay đổi của hàm số qua đồ thị",
-              "minutes": 10,
-              "difficulty": "easy",
-              "problem_type": ""
-            },
-            {
-              "type": "lecture",
-              "content": "Học kĩ định nghĩa y = f(x) trên tập xác định D, tập giá trị {f(x): x thuộc D} và điều kiện để biểu thức có nghĩa (mẫu khác 0, biểu thức dưới căn bậc hai không âm) kèm ví dụ mẫu từng bước",
-              "minutes": 10,
-              "difficulty": "easy",
-              "problem_type": ""
-            },
-            {
-              "type": "exercise",
-              "content": "Làm các bài tập cơ bản từ dễ lên: tìm tập xác định của hàm số cho bằng công thức, sau đó kiểm tra một điểm (a; b) có thuộc đồ thị hay không",
-              "minutes": 5,
-              "difficulty": "easy",
-              "problem_type": "Xác định tập xác định của hàm số cho bằng công thức."
-            },
-            {
-              "type": "summary",
-              "content": "Tự tóm tắt hai ý chính: một đầu vào chỉ cho một đầu ra, và phải xác định tập xác định trước khi tính giá trị, vẽ đồ thị hay xét sự biến thiên",
-              "minutes": 5,
-              "difficulty": "easy",
-              "problem_type": ""
-            }
-          ],
-          "resources": [
-            {
-              "type": "video",
-              "title": "Hàm số - Bài 1 - Toán học 10 - Thầy Lê Thành Đạt | kênh VietJack THPT Official",
-              "url": "https://youtube.com/watch?v=Isue5IOtZ2U",
-              "note": "theory: video học lý thuyết bài Hàm số và đồ thị (chương III)"
-            }
-          ],
-          "assessment": null,
-          "exam_enabled": true,
-          "session_id": "9f0ce16f-7659-53ef-88e5-f9c8b91bdc47",
-          "completed": false,
-          "completed_at": null
-        },
-        {
-          "date": "2026-12-29",
+          "date": "2026-12-30",
           "start_time": "14:00",
           "minutes": 30,
           "type": "lesson",
-          "chapter_id": "VI",
-          "lesson": "Số gần đúng và sai số",
-          "key_points": [],
-          "must_know": [],
-          "must_understand": [],
-          "related": [],
+          "chapter_id": "I",
+          "lesson": "Mệnh đề",
+          "key_points": [
+            "Định nghĩa mệnh đề, mệnh đề chứa biến và cách ký hiệu.",
+            "Mệnh đề phủ định, mệnh đề kéo theo (P ⇒ Q) và mệnh đề đảo (Q ⇒ P).",
+            "Khái niệm mệnh đề tương đương (P ⇔ Q) và cách kiểm tra tính đúng sai."
+          ],
+          "must_know": [
+            "Mệnh đề: câu có giá trị đúng hoặc sai, ký hiệu P, Q,…",
+            "Mệnh đề phủ định: ¬P, đổi vị trí “không”.",
+            "Mệnh đề kéo theo: P ⇒ Q, nghĩa là nếu P đúng thì Q cũng đúng.",
+            "Mệnh đề đảo: Q ⇒ P.",
+            "Mệnh đề tương đương: P ⇔ Q (cả P ⇒ Q và Q ⇒ P đều đúng)."
+          ],
+          "must_understand": [
+            "Tại sao mệnh đề đảo không nhất thiết đúng khi mệnh đề gốc đúng.",
+            "Cách xác định P và Q trong một câu điều kiện.",
+            "Lý do hai mệnh đề tương đương có cùng tập hợp nghiệm.",
+            "Vai trò của các ký hiệu ∀, ∃ trong mệnh đề chứa biến."
+          ],
+          "related": [
+            {
+              "chapter_id": "I",
+              "lesson": "Tập hợp",
+              "relation": "Cùng chương, nền tảng cho việc biểu diễn các tập hợp các nghiệm của mệnh đề."
+            },
+            {
+              "chapter_id": "I",
+              "lesson": "Các phép toán trên tập hợp",
+              "relation": "Sử dụng các phép toán (giao, hợp) để mô tả các tập hợp nghiệm của các mệnh đề."
+            },
+            {
+              "chapter_id": "II",
+              "lesson": "Bất phương trình bậc nhất hai ẩn",
+              "relation": "Áp dụng kiến thức mệnh đề kéo theo để giải bất phương trình."
+            }
+          ],
           "difficulty": "easy",
           "activities": [
             {
-              "type": "video",
-              "content": "Xem video Số gần đúng và sai số theo mục tiêu tuần: ghi chú thế nào là số gần đúng, các loại sai số và cách ghi số gần đúng cho phù hợp",
-              "minutes": 10,
-              "difficulty": "easy",
-              "problem_type": ""
-            },
-            {
               "type": "lecture",
-              "content": "Hệ thống lại bằng lời các điểm cần nhớ của video về số gần đúng – sai số và tự ghi chú quy tắc ghi số gần đúng theo mục tiêu tuần",
-              "minutes": 5,
+              "content": "Học định nghĩa mệnh đề, mệnh đề chứa biến với ký hiệu ∀, ∃ và mệnh đề phủ định ¬P theo key_points của bài I.1",
+              "minutes": 15,
               "difficulty": "easy",
               "problem_type": ""
             },
             {
               "type": "exercise",
-              "content": "Làm một số bài tập làm quen nội dung số gần đúng và sai số ở mức dễ nhất để kiểm tra lại phần đã xem video",
-              "minutes": 10,
+              "content": "Viết mệnh đề phủ định của một mệnh đề đã cho và xét tính đúng sai của mệnh đề phủ định vừa viết",
+              "minutes": 15,
               "difficulty": "easy",
-              "problem_type": ""
-            },
-            {
-              "type": "summary",
-              "content": "Tự tóm tắt ngắn những ý đã nắm được về số gần đúng và sai số, đánh dấu phần còn chưa chắc để hỏi lại ở buổi sau",
-              "minutes": 5,
-              "difficulty": "easy",
-              "problem_type": ""
+              "problem_type": "Viết mệnh đề phủ định của một mệnh đề đã cho."
             }
           ],
           "resources": [
             {
-              "type": "video",
-              "title": "TOÁN 10 - CHƯƠNG TRÌNH MỚI - SỐ GẦN ĐÚNG VÀ SAI SỐ - THẦY KENKA",
-              "url": "https://youtube.com/watch?v=piHsN4w3JRc",
-              "note": "theory: video học lý thuyết Số gần đúng và sai số (chương VI)"
+              "type": "document",
+              "title": "Lý thuyết Mệnh đề lớp 10 (hay, chi tiết)",
+              "url": "https://www.vietjack.com/toan-lop-10/ly-thuyet-menh-de.jsp",
+              "note": "theory cho bài I.1"
             }
           ],
           "assessment": null,
           "exam_enabled": true,
-          "session_id": "815d7303-3e47-5d6b-b600-4593439ff56a",
+          "session_id": "1d4fac68-77ec-546a-b870-dfd7038cb515",
           "completed": false,
           "completed_at": null
         },
         {
-          "date": "2026-12-30",
+          "date": "2027-01-01",
           "start_time": "19:00",
           "minutes": 30,
           "type": "lesson",
-          "chapter_id": "VI",
-          "lesson": "Mô tả và biểu diễn dữ liệu trên các bảng và biểu đồ",
-          "key_points": [],
-          "must_know": [],
-          "must_understand": [],
-          "related": [],
+          "chapter_id": "I",
+          "lesson": "Mệnh đề",
+          "key_points": [
+            "Định nghĩa mệnh đề, mệnh đề chứa biến và cách ký hiệu.",
+            "Mệnh đề phủ định, mệnh đề kéo theo (P ⇒ Q) và mệnh đề đảo (Q ⇒ P).",
+            "Khái niệm mệnh đề tương đương (P ⇔ Q) và cách kiểm tra tính đúng sai."
+          ],
+          "must_know": [
+            "Mệnh đề: câu có giá trị đúng hoặc sai, ký hiệu P, Q,…",
+            "Mệnh đề phủ định: ¬P, đổi vị trí “không”.",
+            "Mệnh đề kéo theo: P ⇒ Q, nghĩa là nếu P đúng thì Q cũng đúng.",
+            "Mệnh đề đảo: Q ⇒ P.",
+            "Mệnh đề tương đương: P ⇔ Q (cả P ⇒ Q và Q ⇒ P đều đúng)."
+          ],
+          "must_understand": [
+            "Tại sao mệnh đề đảo không nhất thiết đúng khi mệnh đề gốc đúng.",
+            "Cách xác định P và Q trong một câu điều kiện.",
+            "Lý do hai mệnh đề tương đương có cùng tập hợp nghiệm.",
+            "Vai trò của các ký hiệu ∀, ∃ trong mệnh đề chứa biến."
+          ],
+          "related": [
+            {
+              "chapter_id": "I",
+              "lesson": "Tập hợp",
+              "relation": "Cùng chương, nền tảng cho việc biểu diễn các tập hợp các nghiệm của mệnh đề."
+            },
+            {
+              "chapter_id": "I",
+              "lesson": "Các phép toán trên tập hợp",
+              "relation": "Sử dụng các phép toán (giao, hợp) để mô tả các tập hợp nghiệm của các mệnh đề."
+            },
+            {
+              "chapter_id": "II",
+              "lesson": "Bất phương trình bậc nhất hai ẩn",
+              "relation": "Áp dụng kiến thức mệnh đề kéo theo để giải bất phương trình."
+            }
+          ],
           "difficulty": "easy",
           "activities": [
             {
-              "type": "review",
-              "content": "Ôn nhanh ý chính buổi trước về số gần đúng và sai số để chuẩn bị đọc số liệu trên bảng, biểu đồ",
-              "minutes": 5,
-              "difficulty": "easy",
-              "problem_type": ""
-            },
-            {
-              "type": "reading",
-              "content": "Đọc tài liệu lý thuyết Mô tả và biểu diễn dữ liệu trên các bảng và biểu đồ, ghi chú cách đọc bảng số liệu và các loại biểu đồ theo mục tiêu tuần",
+              "type": "lecture",
+              "content": "Học mệnh đề kéo theo P ⇒ Q và mệnh đề đảo Q ⇒ P, cách xác định P và Q trong một câu điều kiện",
               "minutes": 10,
               "difficulty": "easy",
               "problem_type": ""
             },
             {
               "type": "exercise",
-              "content": "Làm bộ bài tập trắc nghiệm Mô tả và biểu diễn dữ liệu trên các bảng và biểu đồ để luyện đọc số liệu từ bảng và biểu đồ",
+              "content": "Xác định P, Q và kiểm tra tính đúng sai của P ⇒ Q trong các câu điều kiện cho trước",
+              "minutes": 10,
+              "difficulty": "easy",
+              "problem_type": "Xác định P, Q và kiểm tra tính đúng sai của P ⇒ Q."
+            },
+            {
+              "type": "exercise",
+              "content": "Tìm mệnh đề đảo của mệnh đề kéo theo đã cho và kiểm tra tính đúng sai của nó",
+              "minutes": 10,
+              "difficulty": "easy",
+              "problem_type": "Tìm mệnh đề đảo và kiểm tra tính đúng sai."
+            }
+          ],
+          "resources": [
+            {
+              "type": "document",
+              "title": "Lý thuyết Mệnh đề lớp 10 (hay, chi tiết)",
+              "url": "https://www.vietjack.com/toan-lop-10/ly-thuyet-menh-de.jsp",
+              "note": "theory cho bài I.1"
+            }
+          ],
+          "assessment": null,
+          "exam_enabled": true,
+          "session_id": "96f9f407-0331-5c9d-9dec-6ea2a9939077",
+          "completed": false,
+          "completed_at": null
+        },
+        {
+          "date": "2027-01-04",
+          "start_time": "07:00",
+          "minutes": 30,
+          "type": "lesson",
+          "chapter_id": "I",
+          "lesson": "Mệnh đề",
+          "key_points": [
+            "Định nghĩa mệnh đề, mệnh đề chứa biến và cách ký hiệu.",
+            "Mệnh đề phủ định, mệnh đề kéo theo (P ⇒ Q) và mệnh đề đảo (Q ⇒ P).",
+            "Khái niệm mệnh đề tương đương (P ⇔ Q) và cách kiểm tra tính đúng sai."
+          ],
+          "must_know": [
+            "Mệnh đề: câu có giá trị đúng hoặc sai, ký hiệu P, Q,…",
+            "Mệnh đề phủ định: ¬P, đổi vị trí “không”.",
+            "Mệnh đề kéo theo: P ⇒ Q, nghĩa là nếu P đúng thì Q cũng đúng.",
+            "Mệnh đề đảo: Q ⇒ P.",
+            "Mệnh đề tương đương: P ⇔ Q (cả P ⇒ Q và Q ⇒ P đều đúng)."
+          ],
+          "must_understand": [
+            "Tại sao mệnh đề đảo không nhất thiết đúng khi mệnh đề gốc đúng.",
+            "Cách xác định P và Q trong một câu điều kiện.",
+            "Lý do hai mệnh đề tương đương có cùng tập hợp nghiệm.",
+            "Vai trò của các ký hiệu ∀, ∃ trong mệnh đề chứa biến."
+          ],
+          "related": [
+            {
+              "chapter_id": "I",
+              "lesson": "Tập hợp",
+              "relation": "Cùng chương, nền tảng cho việc biểu diễn các tập hợp các nghiệm của mệnh đề."
+            },
+            {
+              "chapter_id": "I",
+              "lesson": "Các phép toán trên tập hợp",
+              "relation": "Sử dụng các phép toán (giao, hợp) để mô tả các tập hợp nghiệm của các mệnh đề."
+            },
+            {
+              "chapter_id": "II",
+              "lesson": "Bất phương trình bậc nhất hai ẩn",
+              "relation": "Áp dụng kiến thức mệnh đề kéo theo để giải bất phương trình."
+            }
+          ],
+          "difficulty": "easy",
+          "activities": [
+            {
+              "type": "lecture",
+              "content": "Học khái niệm mệnh đề tương đương P ⇔ Q: cả P ⇒ Q và Q ⇒ P đều đúng, và cách kiểm tra tính tương đương",
               "minutes": 10,
               "difficulty": "easy",
               "problem_type": ""
             },
             {
+              "type": "exercise",
+              "content": "Kiểm chứng tính tương đương của hai mệnh đề đã cho (xét cả hai chiều P ⇒ Q và Q ⇒ P)",
+              "minutes": 15,
+              "difficulty": "easy",
+              "problem_type": "Kiểm chứng tính tương đương của hai mệnh đề."
+            },
+            {
               "type": "summary",
-              "content": "Tự tổng kết ngắn cách đọc và mô tả dữ liệu trên bảng, biểu đồ, ghi lại 1 ví dụ đã làm đúng để làm mẫu cho tuần sau",
+              "content": "Tự tóm tắt lại mệnh đề phủ định ¬P, kéo theo P ⇒ Q, đảo Q ⇒ P và tương đương P ⇔ Q bằng một bảng ngắn",
               "minutes": 5,
               "difficulty": "easy",
               "problem_type": ""
@@ -348,20 +320,14 @@
           "resources": [
             {
               "type": "document",
-              "title": "Mô tả và biểu diễn dữ liệu trên các bảng và biểu đồ lớp 10 (Lý thuyết Toán 10 Chân trời sáng tạo)",
-              "url": "https://vietjack.com/toan-10-ct/ly-thuyet-bai-2-mo-ta-va-bieu-dien-du-lieu-tren-cac-bang-va-bieu-do.jsp",
-              "note": "theory: tài liệu lý thuyết bài VI.2 (chương VI)"
-            },
-            {
-              "type": "document",
-              "title": "18 Bài tập Mô tả và biểu diễn dữ liệu trên các bảng và biểu đồ (có đáp án) | Chân trời sáng tạo Trắc nghiệm Toán 10",
-              "url": "https://vietjack.com/toan-10-ct/trac-nghiem-bai-2-mo-ta-va-bieu-dien-du-lieu-tren-cac-bang-va-bieu-do.jsp",
-              "note": "theory/chung: bài tập trắc nghiệm có đáp án dùng cho hoạt động luyện tập bài VI.2"
+              "title": "Lý thuyết Mệnh đề lớp 10 (hay, chi tiết)",
+              "url": "https://www.vietjack.com/toan-lop-10/ly-thuyet-menh-de.jsp",
+              "note": "theory cho bài I.1"
             }
           ],
           "assessment": null,
           "exam_enabled": true,
-          "session_id": "1859cfcc-3bf2-5ed9-a536-8fd08feac108",
+          "session_id": "d1acf646-5a0d-55e5-9a8a-8d1cbd4cb950",
           "completed": false,
           "completed_at": null
         }
@@ -369,132 +335,69 @@
     },
     {
       "week_no": 2,
-      "start_date": "2027-01-02",
-      "end_date": "2027-01-08",
-      "goal": "Vẽ – xét được đồ thị hàm số bậc hai và tính đúng các số đặc trưng đo xu thế trung tâm, đo mức độ phân tán của mẫu số liệu, rồi kiểm tra lại cuối tuần.",
+      "start_date": "2027-01-05",
+      "end_date": "2027-01-11",
+      "goal": "Viết tập hợp bằng hai cách và thực hiện đúng giao – hợp – hiệu – phần bù trên các tập con của ℝ; ôn luyện từ dễ đến vừa và kiểm tra cuối tuần.",
       "sessions": [
         {
-          "date": "2027-01-04",
-          "start_time": "07:00",
-          "minutes": 30,
-          "type": "lesson",
-          "chapter_id": "III",
-          "lesson": "Hàm số bậc hai",
-          "key_points": [
-            "Đồ thị của hàm số bậc hai là một parabol.",
-            "Đỉnh và trục đối xứng là những yếu tố đặc trưng để phác họa parabol.",
-            "Dấu của hệ số bậc hai xác định chiều mở của parabol và dạng biến thiên của hàm số.",
-            "Có thể khảo sát giao điểm của parabol với các trục tọa độ và xác định tập giá trị trên R."
-          ],
-          "must_know": [
-            "Hàm số bậc hai có dạng f(x) = ax² + bx + c, với a khác 0; tập xác định là R.",
-            "Đặt Δ = b² − 4ac; đỉnh là I(−b/(2a); −Δ/(4a)) và trục đối xứng là x = −b/(2a).",
-            "Dạng hoàn thành bình phương: f(x) = a(x + b/(2a))² − Δ/(4a).",
-            "Nếu a > 0, parabol mở lên, hàm số nghịch biến rồi đồng biến và có giá trị nhỏ nhất −Δ/(4a); nếu a < 0, parabol mở xuống, hàm số đồng biến rồi nghịch biến và có giá trị lớn nhất −Δ/(4a).",
-            "Đồ thị cắt trục tung tại (0; c); giao điểm với trục hoành ứng với nghiệm thực của ax² + bx + c = 0, số giao điểm phụ thuộc vào dấu của Δ.",
-            "Trên R, tập giá trị là [−Δ/(4a); +∞) nếu a > 0 và (−∞; −Δ/(4a)] nếu a < 0."
-          ],
-          "must_understand": [
-            "Dấu của a quyết định chiều mở của parabol và việc đỉnh là điểm thấp nhất hay cao nhất.",
-            "Trục đối xứng đi qua đỉnh; hai điểm có hoành độ đối xứng qua trục có cùng tung độ.",
-            "Cực trị trên R không nhất thiết là cực trị trên miền biến bị giới hạn; bài toán thực tế cần xét đúng miền của biến.",
-            "Cần phân biệt nghiệm của phương trình bậc hai với giá trị cực trị của hàm số."
-          ],
-          "related": [
-            {
-              "chapter_id": "III",
-              "lesson": "Hàm số và đồ thị",
-              "relation": "Bài này vận dụng các khái niệm hàm số, đồ thị và sự biến thiên để khảo sát một loại hàm số cụ thể."
-            }
-          ],
-          "difficulty": "easy",
-          "activities": [
-            {
-              "type": "lecture",
-              "content": "Nghe giảng về các yếu tố đặc trưng của parabol: đỉnh, trục đối xứng, dấu của hệ số a quyết định chiều mở và dạng biến thiên của hàm số bậc hai",
-              "minutes": 10,
-              "difficulty": "easy",
-              "problem_type": ""
-            },
-            {
-              "type": "reading",
-              "content": "Đọc lại mục dạng hoàn thành bình phương f(x) = a(x + b/(2a))² − Δ/(4a) và cách suy ra đỉnh, trục đối xứng, tập giá trị trên R từ must_know của bài",
-              "minutes": 5,
-              "difficulty": "easy",
-              "problem_type": ""
-            },
-            {
-              "type": "exercise",
-              "content": "Làm các bài tập tính Δ rồi xác định đỉnh I(−b/(2a); −Δ/(4a)), trục đối xứng x = −b/(2a) và chiều mở của parabol, đi từ bài dễ đến bài vừa",
-              "minutes": 10,
-              "difficulty": "easy",
-              "problem_type": "Xác định đỉnh, trục đối xứng và chiều mở của parabol."
-            },
-            {
-              "type": "summary",
-              "content": "Tự tóm tắt 3 ý: đỉnh – trục đối xứng, vai trò dấu a, phân biệt nghiệm phương trình bậc hai với giá trị cực trị của hàm số",
-              "minutes": 5,
-              "difficulty": "easy",
-              "problem_type": ""
-            }
-          ],
-          "resources": [
-            {
-              "type": "document",
-              "title": "Toán 10 Chân trời sáng tạo Bài 2: Hàm số bậc hai | hoc247.net",
-              "url": "https://m.hoc247.net/toan-10/bai-2-ham-so-bac-hai-l13141.html",
-              "note": "theory: đọc các yếu tố đỉnh, trục đối xứng, dạng hoàn thành bình phương"
-            },
-            {
-              "type": "document",
-              "title": "Bài tập tổng hợp về hàm số bậc hai (chọn lọc, có lời giải) | vietjack.com",
-              "url": "https://vietjack.com/toan-lop-10/bai-tap-ve-ham-so-bac-hai.jsp",
-              "note": "practice: luyện xác định đỉnh, trục đối xứng, chiều mở"
-            }
-          ],
-          "assessment": null,
-          "exam_enabled": true,
-          "session_id": "1d8ac914-6ee8-5dd4-b47e-30fbe1540f28",
-          "completed": false,
-          "completed_at": null
-        },
-        {
-          "date": "2027-01-05",
+          "date": "2027-01-06",
           "start_time": "14:00",
           "minutes": 30,
           "type": "lesson",
-          "chapter_id": "VI",
-          "lesson": "Các số đặc trưng đo xu thế trung tâm của mẫu số liệu",
-          "key_points": [],
-          "must_know": [],
-          "must_understand": [],
-          "related": [],
+          "chapter_id": "I",
+          "lesson": "Tập hợp",
+          "key_points": [
+            "Khái niệm tập hợp, phần tử, ký hiệu ∈ và ⊂.",
+            "Hai tập hợp bằng nhau khi có cùng phần tử; khái niệm tập con.",
+            "Một số tập con quan trọng của ℝ (ℕ, ℤ, ℚ, ℝ⁺, ℝ⁻)."
+          ],
+          "must_know": [
+            "Ký hiệu: x ∈ A (x là phần tử của A), A ⊆ B (A là tập con của B).",
+            "Tập rỗng ∅ và tính chất ∅ ⊆ A cho mọi A.",
+            "Cách liệt kê phần tử và cách mô tả bằng tính chất đặc trưng.",
+            "Ký hiệu đoạn, nửa đoạn, khoảng và ý nghĩa đầu mút có/không lấy."
+          ],
+          "must_understand": [
+            "Tại sao thứ tự liệt kê và lặp lại phần tử không thay đổi tập hợp.",
+            "Cách xác định tập con và tập bằng nhau qua quan hệ phần tử.",
+            "Mối quan hệ giữa các tập con của ℝ và các phép toán trên tập hợp."
+          ],
+          "related": [
+            {
+              "chapter_id": "I",
+              "lesson": "Mệnh đề",
+              "relation": "Mệnh đề thường được biểu diễn dưới dạng tập hợp các nghiệm."
+            },
+            {
+              "chapter_id": "I",
+              "lesson": "Các phép toán trên tập hợp",
+              "relation": "Cung cấp các phép toán cần thiết để thao tác với các tập hợp đã học."
+            },
+            {
+              "chapter_id": "III",
+              "lesson": "Hàm số và đồ thị",
+              "relation": "Tập hợp giá trị (range) và tập xác định (domain) của hàm số."
+            }
+          ],
           "difficulty": "easy",
           "activities": [
             {
               "type": "lecture",
-              "content": "Học kiến thức về các số đặc trưng đo xu thế trung tâm của mẫu số liệu (bài VI.3 chính) và ghi chú trước các số đo mức độ phân tán (bài VI.4 ghép trong buổi này) theo mục tiêu tính đúng các số đặc trưng của mẫu số liệu",
+              "content": "Học khái niệm tập hợp, phần tử, ký hiệu ∈ và ⊂ cùng ký hiệu đoạn, nửa đoạn, khoảng theo must_know của bài Tập hợp",
               "minutes": 10,
-              "difficulty": "easy",
-              "problem_type": ""
-            },
-            {
-              "type": "video",
-              "content": "Xem video hướng dẫn tính các số đo xu thế trung tâm (số trung bình, trung vị, tứ phân vị, mốt) và ghi lại cách trình bày từng bước",
-              "minutes": 5,
               "difficulty": "easy",
               "problem_type": ""
             },
             {
               "type": "exercise",
-              "content": "Luyện tính các số đặc trưng trung tâm và bước đầu làm quen bài tập về số đặc trưng đo mức độ phân tán của mẫu số liệu",
-              "minutes": 10,
+              "content": "Luyện viết tập hợp dưới dạng liệt kê hoặc tính chất đặc trưng cho các tập hợp cho trước",
+              "minutes": 15,
               "difficulty": "easy",
-              "problem_type": ""
+              "problem_type": "Viết tập hợp dưới dạng liệt kê hoặc tính chất đặc trưng."
             },
             {
               "type": "summary",
-              "content": "Tự tổng kết hôm nay đã tính được những số đặc trưng nào, còn vướng ở bước nào để mang vào buổi ôn cuối tuần",
+              "content": "Tóm tắt nhanh ký hiệu ∈, ⊂, tập rỗng ∅ và tính chất ∅ ⊆ A cho mọi A",
               "minutes": 5,
               "difficulty": "easy",
               "problem_type": ""
@@ -502,47 +405,148 @@
           ],
           "resources": [
             {
-              "type": "video",
-              "title": "Các số đo xu thế trung tâm, trung bình, trung vị, tứ phân vị và mốt | Toán 10 Bài 13 | kênh Tự Học Toán",
-              "url": "https://youtube.com/watch?v=xpHz4Nj2_pc",
-              "note": "practice: video hướng dẫn tính số trung bình, trung vị, tứ phân vị, mốt"
-            },
-            {
               "type": "document",
-              "title": "Các số đặc trưng đo mức độ phân tán của mẫu số liệu lớp 10 (Lý thuyết Toán 10 Chân trời sáng tạo)",
-              "url": "https://vietjack.com/toan-10-ct/ly-thuyet-bai-4-cac-so-dac-trung-do-muc-do-phan-tan-cua-mau-so-lieu.jsp",
-              "note": "practice: tài liệu nền cho phần VI.4 ghép trong buổi"
+              "title": "Lý thuyết Tập hợp và các phép toán trên tập hợp | SGK Toán 10 - Kết nối tri thức",
+              "url": "https://loigiaihay.com/ly-thuyet-tap-hop-va-cac-phep-toan-tren-tap-hop-a109830.html",
+              "note": "theory"
             }
           ],
           "assessment": null,
           "exam_enabled": true,
-          "session_id": "1827f977-da71-53f3-87c4-2d9584c7865d",
+          "session_id": "5aace3d4-01e0-59cc-b91e-b27620713506",
           "completed": false,
           "completed_at": null
         },
         {
-          "date": "2027-01-06",
+          "date": "2027-01-08",
           "start_time": "19:00",
           "minutes": 30,
+          "type": "lesson",
+          "chapter_id": "I",
+          "lesson": "Tập hợp",
+          "key_points": [
+            "Khái niệm tập hợp, phần tử, ký hiệu ∈ và ⊂.",
+            "Hai tập hợp bằng nhau khi có cùng phần tử; khái niệm tập con.",
+            "Một số tập con quan trọng của ℝ (ℕ, ℤ, ℚ, ℝ⁺, ℝ⁻)."
+          ],
+          "must_know": [
+            "Ký hiệu: x ∈ A (x là phần tử của A), A ⊆ B (A là tập con của B).",
+            "Tập rỗng ∅ và tính chất ∅ ⊆ A cho mọi A.",
+            "Cách liệt kê phần tử và cách mô tả bằng tính chất đặc trưng.",
+            "Ký hiệu đoạn, nửa đoạn, khoảng và ý nghĩa đầu mút có/không lấy."
+          ],
+          "must_understand": [
+            "Tại sao thứ tự liệt kê và lặp lại phần tử không thay đổi tập hợp.",
+            "Cách xác định tập con và tập bằng nhau qua quan hệ phần tử.",
+            "Mối quan hệ giữa các tập con của ℝ và các phép toán trên tập hợp."
+          ],
+          "related": [
+            {
+              "chapter_id": "I",
+              "lesson": "Mệnh đề",
+              "relation": "Mệnh đề thường được biểu diễn dưới dạng tập hợp các nghiệm."
+            },
+            {
+              "chapter_id": "I",
+              "lesson": "Các phép toán trên tập hợp",
+              "relation": "Cung cấp các phép toán cần thiết để thao tác với các tập hợp đã học."
+            },
+            {
+              "chapter_id": "III",
+              "lesson": "Hàm số và đồ thị",
+              "relation": "Tập hợp giá trị (range) và tập xác định (domain) của hàm số."
+            }
+          ],
+          "difficulty": "easy",
+          "activities": [
+            {
+              "type": "review",
+              "content": "Nhắc nhanh ký hiệu ∈, ⊂ và cách mô tả tập hợp đã học ở buổi trước",
+              "minutes": 5,
+              "difficulty": "easy",
+              "problem_type": ""
+            },
+            {
+              "type": "lecture",
+              "content": "Học quan hệ tập con, tập bằng nhau và các tập con quan trọng của ℝ (ℕ, ℤ, ℚ, ℝ⁺, ℝ⁻) bằng ký hiệu đoạn, khoảng",
+              "minutes": 10,
+              "difficulty": "easy",
+              "problem_type": ""
+            },
+            {
+              "type": "exercise",
+              "content": "Luyện kiểm tra quan hệ tập con và bằng nhau giữa hai tập hợp, kèm ví dụ mẫu trước từng bài",
+              "minutes": 15,
+              "difficulty": "easy",
+              "problem_type": "Kiểm tra quan hệ tập con và bằng nhau giữa hai tập hợp."
+            }
+          ],
+          "resources": [
+            {
+              "type": "document",
+              "title": "Tập hợp và các phép toán trên tập hợp lớp 10 (Lý thuyết Toán 10 Kết nối tri thức)",
+              "url": "https://vietjack.com/toan-10-kn/ly-thuyet-bai-2-tap-hop-va-cac-phep-toan-tren-tap-hop.jsp",
+              "note": "theory"
+            }
+          ],
+          "assessment": null,
+          "exam_enabled": true,
+          "session_id": "9a9f41da-6c35-5e3d-9d16-a7c07cee20e9",
+          "completed": false,
+          "completed_at": null
+        },
+        {
+          "date": "2027-01-11",
+          "start_time": "07:00",
+          "minutes": 30,
           "type": "assessment",
-          "chapter_id": "VI",
-          "lesson": "Các số đặc trưng đo mức độ phân tán của mẫu số liệu",
-          "key_points": [],
-          "must_know": [],
-          "must_understand": [],
-          "related": [],
+          "chapter_id": "I",
+          "lesson": "Các phép toán trên tập hợp",
+          "key_points": [
+            "Phép hợp (A ∪ B), giao (A ∩ B), hiệu (A \\ B) và phần bù (C_U A).",
+            "Biểu diễn các phép toán bằng Venn diagram.",
+            "Ứng dụng các phép toán trong các bài toán thực tế (ví dụ: tuyển dụng)."
+          ],
+          "must_know": [
+            "Ký hiệu: A ∪ B = {x | x∈A hoặc x∈B}, A ∩ B = {x | x∈A và x∈B}.",
+            "Hiệu: A \\ B = {x | x∈A và x∉B}.",
+            "Phần bù trong vũ trụ U: C_U A = U \\ A.",
+            "Các tính chất cơ bản: giao‑phép‑hợp, luật De Morgan."
+          ],
+          "must_understand": [
+            "Cách sử dụng Venn diagram để trực quan hoá các phép toán.",
+            "Khi nào cần dùng hiệu vs phần bù trong giải quyết vấn đề.",
+            "Lý do các tính chất giao‑phép‑hợp giúp rút gọn biểu thức tập hợp."
+          ],
+          "related": [
+            {
+              "chapter_id": "I",
+              "lesson": "Tập hợp",
+              "relation": "Cung cấp các khái niệm cơ bản cần thiết cho các phép toán."
+            },
+            {
+              "chapter_id": "II",
+              "lesson": "Bất phương trình bậc nhất hai ẩn",
+              "relation": "Giải bất phương trình thường dùng phép giao và hợp của các tập nghiệm."
+            },
+            {
+              "chapter_id": "III",
+              "lesson": "Hàm số bậc hai",
+              "relation": "Xác định miền xác định và miền giá trị của hàm số bằng phép giao và hợp."
+            }
+          ],
           "difficulty": "medium",
           "activities": [
             {
               "type": "exercise",
-              "content": "Làm bài kiểm tra cuối tuần 1,5 giờ gồm cả hai phần: xét đồ thị hàm số bậc hai (bài III.2) và tính các số đặc trưng trung tâm, phân tán của mẫu số liệu (bài VI.3, VI.4)",
+              "content": "Làm bài test ngắn cuối tuần gồm viết tập hợp, xác định tập con và tính A ∪ B, A ∩ B, A \\ B trên các tập con của ℝ",
               "minutes": 20,
               "difficulty": "medium",
-              "problem_type": ""
+              "problem_type": "Xác định A ∪ B, A ∩ B, A \\ B cho các tập hợp cho trước."
             },
             {
               "type": "review",
-              "content": "Xem lại bài làm, ghi lại các lỗi sai về đỉnh – trục đối xứng và về cách tính số đặc trưng phân tán để chữa vào buổi sau",
+              "content": "Xem lại các lỗi sai trong bài test, đối chiếu ký hiệu phần bù C_U A và tính chất De Morgan để rút kinh nghiệm",
               "minutes": 10,
               "difficulty": "medium",
               "problem_type": ""
@@ -551,27 +555,19 @@
           "resources": [
             {
               "type": "document",
-              "title": "Đề cương ôn thi học kì 1 môn Toán 10 (Kèm đề thi ôn tập) - Butbi.hocmai.vn",
-              "url": "https://butbi.hocmai.vn/de-cuong-thi-hoc-ki-1-mon-toan-10-kem-de-thi-tap.html",
-              "note": "exam: đề ôn tập dùng làm bài test cuối tuần"
-            },
-            {
-              "type": "document",
-              "title": "(Ôn thi Toán vào 10) Hàm số bậc hai y = ax^2 và đồ thị | vietjack.com",
-              "url": "https://vietjack.com/de-thi-vao-10-mon-toan/othivao10-ham-so-bac-hai-y-ax-2-va-do-thi-cd2025.jsp",
-              "note": "exam: luyện dạng đồ thị parabol trước khi làm bài"
+              "title": "Đề cương ôn tập theo chương học kì 1 Toán 10 sách giáo khoa thống nhất - TOANMATH.com",
+              "url": "https://toanmath.com/2026/12/de-cuong-on-tap-theo-chuong-hoc-ki-1-toan-10-sach-giao-khoa-thong-nhat.html",
+              "note": "exam"
             }
           ],
           "assessment": {
             "chapter_ids": [
-              "III",
-              "VI",
-              "VI"
+              "I"
             ],
             "num_questions": 5
           },
           "exam_enabled": true,
-          "session_id": "64f058d1-b615-5dd5-bf56-c64167d425b4",
+          "session_id": "42a7a8d9-3b01-5d1a-8383-1933f5f9829d",
           "completed": false,
           "completed_at": null
         }
@@ -579,67 +575,18 @@
     }
   ],
   "assumptions": [
-    "Thiếu dữ liệu: Phân tích kiến thức từng bài của chương VI",
-    "Cần xem lại: Tăng thời lượng tuần 5 lên 2h: mỗi buổi kéo dài 40p (thêm 10p exercise) và thêm 10p summary cuối buổi để tổng thời gian tuần 5 đạt 2h. (căn cứ: Mục tiêu điểm 8.0 trong 5 tuần, nhưng tổng thời lượng học chỉ 1.5h/tuần = 7.5h, quá ít so với nhu cầu nâng từ 6.0 lên 8.0.)",
-    "Chưa khớp (tuần 2): Trong Tuần 2, Buổi 1 thay thế một phần nội dung III.2 bằng I.1 (giới thiệu tập hợp) và Buổi 2 bổ sung II.1 (phép toán tập hợp) mỗi 5p lecture, giữ thời lượng 30p/buổi. (căn cứ: Chương yếu I và II chỉ xuất hiện ở Tuần 3, trong khi các chương mạnh IV, V chỉ được học ở Tuần 4-5.)"
+    "Chưa khớp (tuần 2): Chưa có buổi học các bài: Các phép toán trên tập hợp"
   ],
   "subject": "Toán 10",
   "overview": {
-    "muc_tieu_tong": "Trong 5 tuần còn lại (đến ngày 30/01/2027), nâng điểm Toán 10 từ mức 6.0 lên 8.0, với trọng tâm là hiểu bản chất thay vì học vẹt. Cả lộ trình xoay quanh việc lấp các chương em đang yếu (Hàm số bậc hai và đồ thị, Thống kê, Mệnh đề – Tập hợp, Bất phương trình bậc nhất hai ẩn, Hệ thức lượng trong tam giác) song song với ôn lại Vectơ.",
-    "chien_luoc": "Cách đi chung là xử lý từ gốc lên ngọn: mở đầu bằng hai chương đang yếu là Hàm số bậc hai và đồ thị (Chương III) cùng Thống kê (Chương VI), sau đó củng cố nền tảng Mệnh đề – Tập hợp (Chương I) và Bất phương trình bậc nhất hai ẩn (Chương II), rồi chốt bằng Hệ thức lượng trong tam giác (Chương IV) và Hệ thống vectơ (Chương V). Lý do ưu tiên Chương III trước là vì đây vừa yếu vừa là nền cho các chương sau, còn Chương VI tuy yếu nhưng học theo đúng thứ tự bài sẽ nhanh chắc; Chương I, II là phần nền tảng nên cần học lại từ đầu và gọn nhưng sâu bản chất.",
+    "muc_tieu_tong": "Trong 4 tuần tới (đến 26/01/2027), nâng điểm Toán 10 từ 6.0 lên 8.0 bằng cách tập trung dứt điểm hai chương nền: chương I (Mệnh đề và Tập hợp) và chương II (Bất phương trình và hệ bất phương trình bậc nhất hai ẩn), hiểu chắc bản chất thay vì học thuộc công thức.",
+    "chien_luoc": "Lộ trình rút gọn theo yêu cầu của em, chỉ còn hai chương nền. Giai đoạn đầu dành cho chương I — chương em tự nêu là yếu và bài kiểm tra đầu vào cũng xếp mức Yếu với độ tin cậy cao — vì mệnh đề và tập hợp là nền cho các phép toán trên tập nghiệm sau này. Giai đoạn sau dành cho chương II ở mức Trung bình, học nối tiếp ngay trên nền tập hợp vừa xây: trước hết là biểu diễn miền nghiệm của một bất phương trình, sau đó là hệ bất phương trình hai ẩn. Vì chỉ còn 4 tuần, cả hai giai đoạn đều đi theo hướng luyện dạng bài cơ bản – vận dụng, bám mục tiêu cân bằng giữa điểm số và hiểu bản chất; các chương IV, V, VI, III được em chủ động loại khỏi lộ trình lần này.",
     "giai_doan": [
       {
         "thu_tu": 1,
-        "ten": "Giai đoạn 1: Củng cố nền tảng Hàm số bậc hai và đồ thị (Chương III) và Thống kê (Chương VI)",
+        "ten": "Xây lại nền Mệnh đề và Tập hợp (chương I)",
         "mon_hoc": "Toán 10",
-        "muc_tieu": "Lấp lại kiến thức gốc của hai chương đang mất nền: đọc – vẽ – xét dấu đồ thị hàm số bậc hai, và xử lí số liệu (số gần đúng, bảng/biểu đồ, số đặc trưng trung tâm và phân tán); đi từ hiểu bản chất công thức tới làm đúng dạng bài kiểm tra, hướng tới mức 8.0 điểm.",
-        "chapters": [
-          {
-            "chapter_id": "III",
-            "lessons": [
-              "Hàm số và đồ thị",
-              "Hàm số bậc hai"
-            ],
-            "ly_do": "Đây là chương học sinh tự nêu là điểm yếu và bài kiểm tra đầu vào xếp mức Yếu (chưa nắm được nội dung nào), nên phải đưa lên học trước để làm nền cho phần sau. Chương lại chứa hai bài nền tảng liên kết chặt: bài 1 về khái niệm hàm số – đồ thị là công cụ bắt buộc trước khi khảo sát đường parabol ở bài 2. Với ưu tiên hiểu bản chất và mục tiêu 8.0 điểm, học sinh cần đi chậm từ cách đọc đồ thị, xác định tập xác định, tính biến thiên tới việc suy ra đỉnh, trục đối xứng, giá trị lớn nhất – nhỏ nhất thay vì học thuộc công thức."
-          },
-          {
-            "chapter_id": "VI",
-            "lessons": [
-              "Số gần đúng và sai số",
-              "Mô tả và biểu diễn dữ liệu trên các bảng và biểu đồ",
-              "Các số đặc trưng đo xu thế trung tâm của mẫu số liệu",
-              "Các số đặc trưng đo mức độ phân tán của mẫu số liệu"
-            ],
-            "ly_do": "Chương cũng bị xếp mức Yếu, hơn nữa bốn bài xếp theo mạch phụ thuộc: hiểu số gần đúng – sai số và cách đọc dữ liệu từ bảng, biểu đồ mới có cơ sở tính các số đặc trưng đo xu thế trung tâm và đo mức độ phân tán. So với chương III, độ tin cậy của kết quả đánh giá ở chương này cao hơn nên mức Yếu bám sát thực tế hơn, cần học theo đúng thứ tự bài để không hổng khái niệm. Nội dung thống kê cũng thiên về vận dụng, phù hợp với mục tiêu hiểu bản chất và có thể học song song sau khi đã ổn định phần hàm số, nhờ đó dùng được cả video lẫn tài liệu chuyên đề để luyện dạng bài."
-          }
-        ],
-        "tieu_chi_hoan_thanh": "Đọc được và tự vẽ, tự phân tích đường parabol (đỉnh, trục đối xứng, chiều biến thiên, giá trị lớn nhất – nhỏ nhất) trên một bài tập tổng hợp; tự trình bày đúng các khái niệm số gần đúng – sai số, đọc dữ liệu từ bảng/biểu đồ và tính đúng số trung bình, trung vị, mốt, phương sai, độ lệch chuẩn. Tự làm trọn vẹn một đề kiểm tra dạng tổng hợp của hai chương đạt từ 80% điểm trở lên mà không cần xem mẫu.",
-        "tai_nguyen": [
-          {
-            "loai": "video",
-            "tieu_de": "Bài 2. Hàm Số Bậc Hai (Full Dạng) - Toán 10 (SGK Mới) || Thầy Nguyễn Phan Tiến",
-            "url": "https://youtube.com/watch?v=60Kg5b_mSZQ",
-            "ghi_chu": "Bài giảng dạng đầy đủ về hàm số bậc hai, giúp học sinh lấp nền kiến thức chương III và luyện được các dạng bài tập đi kèm."
-          },
-          {
-            "loai": "tai_lieu",
-            "tieu_de": "Lý thuyết hàm số bậc hai | SGK Toán lớp 10",
-            "url": "https://loigiaihay.com/ly-thuyet-ham-so-bac-hai-c45a5010.html",
-            "ghi_chu": "Bản tóm tắt lý thuyết ngắn gọn về hàm số bậc hai để học sinh đọc trước rồi đối chiếu khi xem video và làm bài."
-          },
-          {
-            "loai": "tai_lieu",
-            "tieu_de": "Chuyên đề Thống kê lớp 10 (Chân trời sáng tạo)",
-            "url": "https://vietjack.com/toan-lop-10/thong-ke-ctst.jsp",
-            "ghi_chu": "Chuyên đề theo đúng bộ sách đang học, cung cấp lý thuyết và bài tập cho cả bốn bài của chương VI."
-          }
-        ]
-      },
-      {
-        "thu_tu": 2,
-        "ten": "Giai đoạn nền tảng: Mệnh đề – Tập hợp và Bất phương trình bậc nhất hai ẩn",
-        "mon_hoc": "Toán 10",
-        "muc_tieu": "Nắm lại mạch nền của chương I (mệnh đề, tập hợp, các phép toán trên tập hợp) và chương II (bất phương trình, hệ bất phương trình bậc nhất hai ẩn, cách biểu diễn miền nghiệm) ở mức hiểu bản chất, làm được các dạng bài cơ bản – vận dụng thường gặp trong đề kiểm tra, đủ chắc để bước vào phần hàm số ở chương III.",
+        "muc_tieu": "Nắm chắc mệnh đề (phủ định, kéo theo, tương đương, điều kiện cần – đủ), cách viết và đọc tập hợp, và các phép toán giao – hợp – hiệu – phần bù; làm đúng khoảng 80% bài tập cơ bản và không mất điểm ở các câu lý thuyết nền.",
         "chapters": [
           {
             "chapter_id": "I",
@@ -648,105 +595,64 @@
               "Tập hợp",
               "Các phép toán trên tập hợp"
             ],
-            "ly_do": "Đây là chương học sinh xếp vào nhóm yếu, bài kiểm tra đầu vào chỉ ở mức nắm rất thấp nên cần học lại từ đầu thay vì ôn nhanh. Chương I là nền cho toàn bộ phần sau: kí hiệu mệnh đề, tập hợp và giao – hợp – hiệu xuất hiện lại liên tục khi xét dấu, tìm miền nghiệm và tìm tập xác định của hàm số ở chương II, III. Vì vậy chương này được đặt đầu lô để làm bàn đạp, học theo đúng thứ tự Mệnh đề → Tập hợp → Các phép toán trên tập hợp, dùng video cho phần tập hợp rồi luyện đề cương để chốt dạng bài."
+            "ly_do": "Em tự nêu chương I là điểm yếu, và bài kiểm tra đầu vào cũng xếp chương này ở mức Yếu (mức nắm khoảng 0.17) với độ tin cậy đầy đủ, nên đây là chương đáng tin cậy nhất trong các kết luận về điểm yếu. Điểm hiện tại 6.0 mà mục tiêu là 8.0 nên phần mất điểm nền này phải xử lý trước; hơn nữa kĩ năng tập hợp và phép toán trên tập hợp sẽ dùng trực tiếp khi ghi tập nghiệm và biểu diễn miền nghiệm ở chương II."
+          }
+        ],
+        "tieu_chi_hoan_thanh": "Tự làm đúng ít nhất 80% bài tập cơ bản về mệnh đề, tập hợp và các phép toán giao – hợp – hiệu – phần bù; giải thích được bằng lời vì sao một mệnh đề đúng/sai và viết đúng tập nghiệm dưới dạng tập hợp mà không xem hướng dẫn.",
+        "tai_nguyen": [
+          {
+            "loai": "tai_lieu",
+            "tieu_de": "Lý thuyết Mệnh đề lớp 10 (hay, chi tiết)",
+            "url": "https://www.vietjack.com/toan-lop-10/ly-thuyet-menh-de.jsp",
+            "ghi_chu": "Hệ thống lại lý thuyết mệnh đề để bù phần nền còn hổng."
           },
+          {
+            "loai": "tai_lieu",
+            "tieu_de": "Đề cương ôn thi học kì 1 môn Toán 10 (Kèm đề thi ôn tập) - Butbi.hocmai.vn",
+            "url": "https://butbi.hocmai.vn/de-cuong-thi-hoc-ki-1-mon-toan-10-kem-de-thi-tap.html",
+            "ghi_chu": "Có đề cương và đề thi ôn tập học kì 1 để luyện dạng bài tổng hợp cho chương I."
+          }
+        ]
+      },
+      {
+        "thu_tu": 2,
+        "ten": "Luyện quy trình bất phương trình và hệ bất phương trình bậc nhất hai ẩn (chương II)",
+        "mon_hoc": "Toán 10",
+        "muc_tieu": "Biểu diễn đúng miền nghiệm của một bất phương trình bậc nhất hai ẩn và giải được hệ bất phương trình bậc nhất hai ẩn; bước đầu làm quen dạng bài kiểm tra 30–45 phút để kéo điểm chương này vượt lên trên mức trung bình, hướng tới mục tiêu 8.0.",
+        "chapters": [
           {
             "chapter_id": "II",
             "lessons": [
               "Bất phương trình bậc nhất hai ẩn",
               "Hệ bất phương trình bậc nhất hai ẩn"
             ],
-            "ly_do": "Chương II cũng bị đánh giá ở mức yếu qua bài kiểm tra đầu vào và học sinh tự nêu là điểm yếu, nên cần được học trong cùng giai đoạn nền tảng. Nội dung chương dựa trực tiếp trên kĩ năng biểu diễn tập hợp và xét dấu mà chương I vừa củng cố, đồng thời là phần chuẩn bị cho việc vẽ và đọc đồ thị hàm số ở chương III. Vì chương chỉ có hai bài, trình bày theo hướng hiểu bản chất (vì sao miền nghiệm là nửa mặt phẳng, cách chọn điểm thử, cách lấy giao các miền nghiệm) sẽ hiệu quả hơn là nhớ thao tác."
+            "ly_do": "Chương II không nằm trong danh sách em tự nêu yếu và bài kiểm tra đầu vào xếp mức Trung bình (mức nắm khoảng 0.5), nhưng kết quả này chỉ dựa trên một bài kiểm tra với độ tin cậy thấp nên chỉ nên coi là ước lượng. Chương chủ yếu là quy trình vẽ miền nghiệm nên dễ ghi điểm nếu luyện đúng dạng; học ngay sau chương I vì khi ghi miền nghiệm ta phải viết và thao tác trên các tập hợp — đúng phần em vừa củng cố."
           }
         ],
-        "tieu_chi_hoan_thanh": "Tự làm đúng ít nhất 80% các câu hỏi mức nhận biết – thông hiểu và 60% câu vận dụng của hai dạng chính: (1) xác định mệnh đề, phủ định mệnh đề, thực hiện các phép toán giao – hợp – hiệu trên tập hợp; (2) xét một điểm có thuộc miền nghiệm của bất phương trình, biểu diễn miền nghiệm của bất phương trình và hệ bất phương trình bậc nhất hai ẩn trên mặt phẳng tọa độ. Đồng thời tự giải thích được bằng lời vì sao chọn miền nghiệm đó thay vì chỉ nhớ bước làm.",
+        "tieu_chi_hoan_thanh": "Viết đúng và đủ các bước biểu diễn miền nghiệm (vẽ đường thẳng, xét điểm thử, gạch/tô miền) cho một bất phương trình và giải được hệ bất phương trình bậc nhất hai ẩn; tự luyện bài cơ bản đạt khoảng 70% mà không cần xem hướng dẫn, và đạt điểm kiểm tra thử tương đương mức 8.0 cho riêng chương II.",
         "tai_nguyen": [
           {
             "loai": "tai_lieu",
-            "tieu_de": "Đề cương học tập Toán 10 chủ đề mệnh đề và tập hợp - TOANMATH.com",
-            "url": "https://toanmath.com/2024/08/de-cuong-hoc-tap-toan-10-chu-de-menh-de-va-tap-hop.html",
-            "ghi_chu": "Bộ bài tập tự luyện có phân dạng theo mệnh đề và tập hợp, dùng để luyện sau khi xem video về chương I."
-          },
-          {
-            "loai": "video",
-            "tieu_de": "Bài 2. Tập Hợp và Các Phép Toán Trên Tập Hợp (Toán 10 - Sgk Mới) - Thầy Nguyễn Phan Tiến",
-            "url": "https://youtube.com/watch?v=a4p0uvdJTO8",
-            "ghi_chu": "Bài giảng dài, giải thích kĩ cách dùng trục số và biểu đồ Ven cho giao – hợp – hiệu, phù hợp với hướng học hiểu bản chất."
-          },
-          {
-            "loai": "video",
-            "tieu_de": "Bài 1. Bất Phương Trình và Hệ BPT Bậc Nhất Hai Ẩn - Toán 10 (Sgk Mới) - Thầy Nguyễn Phan Tiến",
-            "url": "https://youtube.com/watch?v=u0Oso1BelZc",
-            "ghi_chu": "Hướng dẫn từng bước biểu diễn miền nghiệm của bất phương trình và hệ hai ẩn trên mặt phẳng tọa độ."
-          }
-        ]
-      },
-      {
-        "thu_tu": 3,
-        "ten": "Giai đoạn chốt: Hệ thức lượng trong tam giác (ưu tiên) và Hệ thống vectơ",
-        "mon_hoc": "Toán 10",
-        "muc_tieu": "Lấp chỗ hổng ở chương Hệ thức lượng trong tam giác (đang ở mức yếu và em tự nêu là yếu) bằng cách hiểu bản chất công thức thay vì học thuộc, rồi hệ thống lại toàn bộ Vectơ theo mạch khái niệm → phép toán → tích vô hướng; đủ nền để bước vào làm bài kiểm tra hướng tới mức 8.0 điểm.",
-        "chapters": [
-          {
-            "chapter_id": "IV",
-            "lessons": [
-              "Giá trị lượng giác của một góc từ 0° đến 180°",
-              "Định lí côsin và định lí sin",
-              "Giải tam giác và ứng dụng thực tế"
-            ],
-            "ly_do": "Đây là chương em đang ở mức yếu theo bài kiểm tra đầu vào và cũng nằm trong danh sách em tự nêu là yếu, nên được đặt lên đầu và học sâu trong giai đoạn này. Học theo mạch nền tảng trước: nắm giá trị lượng giác của góc từ 0° đến 180° (gồm cả góc tù) rồi mới dựng được định lí côsin, định lí sin, sau đó mới giải tam giác và ứng dụng thực tế — phù hợp với mong muốn hiểu bản chất của em (em thích hiểu vì sao dùng công thức nào hơn là nhớ rời rạc)."
-          },
-          {
-            "chapter_id": "V",
-            "lessons": [
-              "Khái niệm vectơ",
-              "Tổng và hiệu của hai vectơ",
-              "Tích của một số với một vectơ",
-              "Tích vô hướng của hai vectơ"
-            ],
-            "ly_do": "Chương này ở mức trung bình theo bài kiểm tra đầu vào và không nằm trong danh sách yếu em tự nêu, nên chỉ cần ôn lại có hệ thống trong cùng giai đoạn, sau khi đã xử lí xong chương đang yếu. Vẫn giữ đủ bốn bài theo đúng thứ tự vì đây là chuỗi phép toán dựng dần lên nhau, trong đó tích vô hướng là bài nặng nhất và cũng là nền cho các nội dung hình học về sau. Mức trung bình của chương này mới chỉ là ước lượng nên sẽ kiểm tra lại bằng vài bài tập ngay khi bắt đầu."
-          }
-        ],
-        "tieu_chi_hoan_thanh": "Tự làm đúng từ 80% trở lên các bài tính cạnh, góc, diện tích tam giác bằng định lí côsin – định lí sin và các bài giải tam giác có lời giải thực tế; dựng và tính đúng tổng, hiệu, tích một số với vectơ, tích vô hướng của hai vectơ, kèm giải thích được vì sao chọn công thức đó. Hoàn thành một đề tự kiểm tra 30 phút cho hai chương này ở mức từ 7.5/10 trở lên thì coi như đủ điều kiện chuyển sang ôn tổng hợp.",
-        "tai_nguyen": [
-          {
-            "loai": "video",
-            "tieu_de": "Toán 10 Bài 2: Định lí côsin và định lí sin | Chân trời sáng tạo (HAY NHẤT) | kênh VietJack THPT Official",
-            "url": "https://youtube.com/watch?v=E6yneqV6KSk",
-            "ghi_chu": "Video 30 phút bám đúng sách Chân trời sáng tạo, giúp em hiểu cách dựng và ý nghĩa của hai định lí trước khi làm bài tập."
+            "tieu_de": "Bất phương trình bậc nhất hai ẩn lớp 10 (Lý thuyết Toán 10 Kết nối tri thức)",
+            "url": "https://vietjack.com/toan-10-kn/ly-thuyet-bai-3-bat-phuong-trinh-bac-nhat-hai-an.jsp",
+            "ghi_chu": "Giúp hệ thống lại lý thuyết và các bước biểu diễn miền nghiệm cho bài đầu của chương II."
           },
           {
             "loai": "tai_lieu",
-            "tieu_de": "Phân dạng và bài tập hệ thức lượng trong tam giác - TOANMATH.com",
-            "url": "https://toanmath.com/2023/08/phan-dang-va-bai-tap-he-thuc-luong-trong-tam-giac.html",
-            "ghi_chu": "Tài liệu chia theo dạng bài để em luyện đúng phần đang yếu: tính cạnh, tính góc, tính diện tích và giải tam giác."
-          },
-          {
-            "loai": "video",
-            "tieu_de": "Bài 4. Tích Vô Hướng Của Hai Vecto - Toán 10 (Sgk Mới) || Thầy Nguyễn Phan Tiến",
-            "url": "https://youtube.com/watch?v=npNRm9lZG30",
-            "ghi_chu": "Bài giảng dài, đi kỹ vào tích vô hướng – bài nặng nhất của chương Vectơ, giúp em hiểu bản chất góc giữa hai vectơ thay vì chỉ nhớ công thức."
+            "tieu_de": "Hệ bất phương trình bậc nhất hai ẩn lớp 10 (Lý thuyết Toán 10 Chân trời sáng tạo)",
+            "url": "https://vietjack.com/toan-10-ct/ly-thuyet-bai-2-he-bat-phuong-trinh-bac-nhat-hai-an.jsp",
+            "ghi_chu": "Bám sát chương trình Chân trời sáng tạo, phù hợp để luyện quy trình giải hệ bất phương trình hai ẩn."
           }
         ]
       }
     ],
     "gia_dinh": [
-      "Chỉ được phép sinh tối đa một giai đoạn cho cả hai chương, nên phần này gộp chung chương III và VI vào một giai đoạn; khi chia tiếp cho các chương còn lại (I, II, IV) cần dành đủ thời lượng vì hai chương này bị đánh giá Yếu và đã ngốn phần lớn quỹ thời gian.",
-      "Thứ tự học chương III trước rồi mới học chương VI là suy luận đề xuất, chưa có tài liệu hay hồ sơ nào xác nhận quan hệ giữa hai chương này.",
-      "Mức Yếu của chương III chỉ dựa trên một bài kiểm tra với độ tin cậy thấp (0.4), còn chương VI có độ tin cậy 0.6; cả hai mức độ này nên coi là ước lượng cần kiểm chứng lại bằng bài tự đánh giá sau giai đoạn.",
-      "Chưa tra được giáo án tham khảo và chưa có đoạn sách giáo khoa tổng quan cho cả hai chương, nên nội dung từng giai đoạn chỉ dựa vào cấu trúc bài học và hồ sơ học sinh.",
-      "Thời lượng 15 buổi, 450 phút cho 6 bài (2 bài hàm số, 4 bài thống kê) là rất mỏng; đề xuất hiểu bản chất bằng cách học mỗi khái niệm gắn với một dạng bài và một video ngắn, nhưng phân bổ bao nhiêu buổi cho chương nào là giả định, cần điều chỉnh sau khi nắm thực tế mức độ tiếp thu.",
-      "Việc dùng ưu tiên hiểu bản chất thay vì luyện đề dày là do học sinh nêu, nhưng việc chọn video dạng 'full dạng' và tài liệu chuyên đề là lựa chọn của người lập, chưa được hồ sơ xác nhận là phù hợp.",
-      "Thời gian cho lô này: lộ trình còn 5 tuần, hai chương yếu đã sinh trước là chương III (2 bài nền tảng) và chương VI (4 bài thống kê) nhiều khả năng chiếm khoảng 3 tuần đầu; do đó giả định lô này còn khoảng 2 tuần ≈ 6 buổi ≈ 180 phút cho chương I và II. Nếu thực tế hai lô trước ngốn nhiều thời gian hơn thì cần rút bớt phần luyện đề của chương II để không vượt hạn 30/1/2027.",
-      "Thứ tự chương I trước, chương II sau là suy luận của tôi dựa trên quan hệ kiến thức nền – nâng cao (tập hợp và xét dấu là tiền đề cho biểu diễn miền nghiệm), không do hồ sơ hay tài liệu xác nhận.",
-      "Mức độ yếu của hai chương dựa trên bài kiểm tra đầu vào với độ tin cậy 0,8 nên chỉ là ước lượng, chưa phải kết luận chắc chắn về năng lực hiện tại.",
-      "Không tra được giáo án tham khảo cho chương I và II, cũng không có đoạn sách giáo khoa tổng quan phù hợp, nên việc nghĩ tới 3 buổi cho chương I và 2–3 buổi cho chương II chỉ là ước lượng của tôi từ số bài trong cấu trúc chương trình, chưa được kiểm chứng.",
-      "Các chương còn lại trong hồ sơ (IV và I, II ngoài phạm vi lô này) chưa được xếp lịch ở đây; trường hợp không đủ thời gian, đề xuất lược bớt phần nâng cao của chương IV để giữ thời lượng cho hai chương yếu này.",
-      "Mức độ chương Vectơ chỉ lấy từ một bài kiểm tra có độ tin cậy thấp, nên mức trung bình chỉ là ước lượng; cần kiểm tra lại bằng vài bài tập chẩn đoán ngay đầu giai đoạn rồi mới chốt thời lượng.",
-      "Việc xếp chương Hệ thức lượng trong tam giác học trước chương Vectơ là đề xuất của lộ trình dựa trên mức độ yếu hơn và thứ tự nền tảng, tài liệu tra cứu không xác nhận thứ tự này.",
-      "Cả hai chương đều không tra được giáo án tham khảo và không có đoạn sách giáo khoa tổng quan đủ liên quan, nên trọng tâm từng bài và thời lượng từng bài chỉ là ước lượng theo cấu trúc chương trình, chưa xác minh.",
-      "Lô này chỉ được dùng một phần trong tổng thời gian còn lại: ước tính khoảng 5–6 buổi cho cả hai chương, phần còn lại để dành cho các chương ưu tiên đã lên sườn trước đó.",
-      "Chương Vectơ không nằm trong danh sách yếu em tự nêu, nên được gộp chung trong cùng một giai đoạn và ôn ngắn hơn chương Hệ thức lượng; đây là cách phân bổ của lộ trình chứ hồ sơ không nêu rõ thời lượng mong muốn."
+      "Theo yêu cầu của em, lộ trình lần này chỉ còn chương I và chương II; các chương III, IV, V, VI bị loại khỏi kế hoạch chứ không phải vì đã học xong, nên trong 4 tuần tới em sẽ không có thời gian ôn các chương đó — cần cân nhắc khi làm bài kiểm tra tổng hợp.",
+      "Mức Trung bình của chương II chỉ tính từ một bài kiểm tra duy nhất với độ tin cậy thấp (0.4), nên đây chỉ là mức ước lượng; nên tự kiểm chứng bằng vài bài luyện trước khi tin vào kết luận.",
+      "Không tra được giáo án tham khảo cho cả hai chương và đoạn tổng quan sách giáo khoa cũng chưa có nội dung liên quan, nên việc xếp chương I trước chương II và thời lượng dự kiến là đề xuất của riêng tôi, chưa xác minh.",
+      "Các mốc cụ thể (80% bài tập cơ bản cho chương I, 70% cho chương II, dạng bài kiểm tra 30–45 phút) là con số đề xuất của tôi, không lấy từ tài liệu đã tra.",
+      "Vì phạm vi lô này cho phép tối đa 3 giai đoạn nhưng chỉ còn 2 chương, tôi gộp thành 2 giai đoạn thay vì 3; nếu em muốn tách chương II thành hai giai đoạn (bất phương trình và hệ bất phương trình) thì có thể xem xét lại.",
+      "Thứ tự học từng bài trong chương II (bất phương trình bậc nhất hai ẩn trước, hệ bất phương trình sau) là suy luận của tôi dựa trên quan hệ kiến thức, chưa được tài liệu xác nhận."
     ]
   },
   "student_model_snapshot": {
@@ -763,61 +669,60 @@
         "diem_hien_tai": 6.0,
         "diem_manh": [],
         "diem_yeu": [
+          "I",
           "IV",
-          "III",
           "VI",
-          "II",
-          "I"
+          "V"
         ],
         "da_test_dau_vao": true,
         "chu_de": [
+          {
+            "chapter_id": "I",
+            "lesson": "",
+            "muc_nam": 0.17,
+            "do_tin_cay": 1,
+            "nguon": "bai_kiem_tra",
+            "cap_nhat": "2026-12-29T16:40:39.970227"
+          },
           {
             "chapter_id": "IV",
             "lesson": "",
             "muc_nam": 0.4,
             "do_tin_cay": 1.0,
             "nguon": "bai_kiem_tra",
-            "cap_nhat": "2026-12-26T17:17:49.198578"
-          },
-          {
-            "chapter_id": "V",
-            "lesson": "",
-            "muc_nam": 0.5,
-            "do_tin_cay": 0.4,
-            "nguon": "bai_kiem_tra",
-            "cap_nhat": "2026-12-26T17:17:49.198578"
-          },
-          {
-            "chapter_id": "III",
-            "lesson": "",
-            "muc_nam": 0.0,
-            "do_tin_cay": 0.4,
-            "nguon": "bai_kiem_tra",
-            "cap_nhat": "2026-12-26T17:17:49.198578"
-          },
-          {
-            "chapter_id": "VI",
-            "lesson": "",
-            "muc_nam": 0.0,
-            "do_tin_cay": 0.6,
-            "nguon": "bai_kiem_tra",
-            "cap_nhat": "2026-12-26T17:17:49.198578"
+            "cap_nhat": "2026-12-29T16:40:39.970227"
           },
           {
             "chapter_id": "II",
             "lesson": "",
-            "muc_nam": 0.25,
-            "do_tin_cay": 0.8,
+            "muc_nam": 0.5,
+            "do_tin_cay": 0.4,
             "nguon": "bai_kiem_tra",
-            "cap_nhat": "2026-12-26T17:17:49.198578"
+            "cap_nhat": "2026-12-29T16:40:39.970227"
           },
           {
-            "chapter_id": "I",
+            "chapter_id": "VI",
             "lesson": "",
-            "muc_nam": 0.25,
-            "do_tin_cay": 0.8,
+            "muc_nam": 0.33,
+            "do_tin_cay": 0.6,
             "nguon": "bai_kiem_tra",
-            "cap_nhat": "2026-12-26T17:17:49.198578"
+            "cap_nhat": "2026-12-29T16:40:39.970227"
+          },
+          {
+            "chapter_id": "V",
+            "lesson": "",
+            "muc_nam": 0.0,
+            "do_tin_cay": 0.4,
+            "nguon": "bai_kiem_tra",
+            "cap_nhat": "2026-12-29T16:40:39.970227"
+          },
+          {
+            "chapter_id": "III",
+            "lesson": "",
+            "muc_nam": 0.5,
+            "do_tin_cay": 0.4,
+            "nguon": "bai_kiem_tra",
+            "cap_nhat": "2026-12-29T16:40:39.970227"
           }
         ]
       }
@@ -827,15 +732,15 @@
         "mon_hoc": "Toán 10",
         "muc_tieu_diem": 8.0,
         "han_chot": null,
-        "ngay_ket_thuc": "2027-01-30",
-        "so_tuan_con_lai": 5,
-        "uu_tien": "hieu_ban_chat",
+        "ngay_ket_thuc": "2027-01-26",
+        "so_tuan_con_lai": 4,
+        "uu_tien": "ca_hai",
         "dang_bai_can_giu": []
       }
     ],
     "so_thich_hoc": {
-      "dung_tai_lieu": true,
-      "dung_video": true,
+      "dung_tai_lieu": null,
+      "dung_video": null,
       "bai_tap_sau_buoi": null,
       "tom_tat_cuoi_buoi": null,
       "thoi_luong_buoi_phut": 30
@@ -843,14 +748,14 @@
     "lich_hoc": {
       "so_buoi_tuan": 3,
       "khung_gio_ranh": {
+        "Fri": [
+          "19:00-19:30"
+        ],
         "Mon": [
           "07:00-07:30"
         ],
-        "Tue": [
-          "14:00-14:30"
-        ],
         "Wed": [
-          "19:00-19:30"
+          "14:00-14:30"
         ]
       },
       "lich_ban": []
@@ -862,12 +767,12 @@
       "tin_hieu_dong_luc": null
     },
     "version": 1,
-    "updated_at": "2026-12-26T17:17:49.198578"
+    "updated_at": "2026-12-29T16:40:39.970227"
   },
-  "plan_id": "bee97e39-1002-4f4c-b3d1-29145e717ca1",
+  "plan_id": "77c5b7ca-f576-4617-b89d-1f5e5469ede8",
   "student_id": "hs_002",
-  "created_at": "2026-12-26T10:22:11.622424+00:00",
-  "updated_at": "2026-12-26T10:22:11.622424+00:00",
+  "created_at": "2026-12-29T09:43:01.115244+00:00",
+  "updated_at": "2026-12-29T09:43:01.115244+00:00",
   "progress_version": 0,
-  "title": "Toán 10 · 2026-12-26"
+  "title": "Toán 10 · 2026-12-29"
 }

@@ -28,5 +28,65 @@
       "lesson_plan_id": "2d28c7de-260b-5251-8d4c-c4b065bc4611"
     },
     "file_url": null
+  },
+  {
+    "kind": "book",
+    "server_saved": true,
+    "document_id": "0e1dde03-0741-4256-b11b-338fc309f020",
+    "book_id": "1da6cdc9-34b4-4f00-ae95-3d775026b3d9",
+    "grade": 10,
+    "title": "Lịch sử 10",
+    "subject": "Lịch sử",
+    "series": "chan_troi",
+    "display_name": "Lịch sử 10",
+    "description": "",
+    "cover_url": null,
+    "rag_ready": true,
+    "collection_name": "giao_an",
+    "indexing_status": "completed",
+    "uploaded_filename": null,
+    "uploaded_pdf_path": null,
+    "file": null,
+    "indexing": {
+      "job_id": "20261229T091640Z_5ce9acc88904",
+      "report_path": "D:\\VKU\\Nam_3\\thuc_tap_doanh_nghiep_he_eSTI\\EDUAGENT\\data\\auto_indexing\\jobs\\20261229T091640Z_5ce9acc88904\\report.json",
+      "total_chunks": 103,
+      "source_mode": "prepared_markdown",
+      "uploaded_chunks": 103,
+      "existing_chunks_skipped": 0,
+      "lesson_plan_name": "Lịch sử 10",
+      "lesson_plan_id": "1612bdab-0564-5fde-9088-2075e72e4146"
+    },
+    "file_url": null
+  },
+  {
+    "kind": "book",
+    "server_saved": true,
+    "document_id": "10c268a3-7c5c-4a0c-b388-9cfe890b2238",
+    "book_id": "5fcb2161-04ef-4161-b1bf-8d90cafd9029",
+    "grade": 10,
+    "title": "Ngữ văn 10",
+    "subject": "Ngữ văn",
+    "series": "chan_troi",
+    "display_name": "Ngữ văn 10",
+    "description": "",
+    "cover_url": null,
+    "rag_ready": true,
+    "collection_name": "giao_an",
+    "indexing_status": "completed",
+    "uploaded_filename": null,
+    "uploaded_pdf_path": null,
+    "file": null,
+    "indexing": {
+      "job_id": "20261229T091930Z_8620ccb933d2",
+      "report_path": "D:\\VKU\\Nam_3\\thuc_tap_doanh_nghiep_he_eSTI\\EDUAGENT\\data\\auto_indexing\\jobs\\20261229T091930Z_8620ccb933d2\\report.json",
+      "total_chunks": 116,
+      "source_mode": "prepared_markdown",
+      "uploaded_chunks": 116,
+      "existing_chunks_skipped": 0,
+      "lesson_plan_name": "Ngữ văn 10",
+      "lesson_plan_id": "a9f58829-148b-5279-ae4f-ab302a2a863f"
+    },
+    "file_url": null
   }
 ]

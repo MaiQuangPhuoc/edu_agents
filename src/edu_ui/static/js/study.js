@@ -34,7 +34,10 @@
     const data = await F.api(url('entry-test')); revision = data.revision;
     if (!Array.isArray(data.questions) || !data.questions.length) throw new Error('Bài kiểm tra chưa có câu hỏi để hiển thị. Kiểm tra entry_test.py trên server.');
     status(''); root.replaceChildren();
-    header('KIỂM TRA ĐẦU VÀO', data.subject || 'Bài kiểm tra đầu vào', `${data.questions.length} câu · Kết quả dùng để điều chỉnh lộ trình học của bạn.`);
+    const heading = header('KIỂM TRA ĐẦU VÀO', data.subject || 'Bài kiểm tra đầu vào', `${data.questions.length} câu · Kết quả dùng để điều chỉnh lộ trình học của bạn.`);
+    const source = data.source_file || 'src/entry_test_demo/question_bank_toan10.json';
+    const sourceLabel = data.source_label || 'Ngân hàng câu hỏi giả lập Toán 10';
+    heading.firstElementChild.append(el('p', 'study-source', `Nguồn bài test: ${sourceLabel} · ${source}`));
     const draftKey = `eduagent-entry-${sid}-${revision}`;
     let answers = {}; try {answers = JSON.parse(localStorage.getItem(draftKey) || '{}');} catch {}
     const form = el('form', 'study-exam-form');

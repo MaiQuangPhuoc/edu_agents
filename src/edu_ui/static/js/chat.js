@@ -690,6 +690,7 @@
     renderSources(payload.sources);
     saveConversationMessage('bot', answer, payload.sources || [], payload);
     storePending(null);
+    if (mode === 'planning') focusInput();
   }
   async function refreshSession() {
     if (!sessionId || activeController) return;
@@ -741,7 +742,11 @@
       }
     } finally {
       waiting.stop();
-      if (current === requestId) {activeController = null; sendButton.disabled = input.disabled = false;}
+      if (current === requestId) {
+        activeController = null;
+        sendButton.disabled = input.disabled = false;
+        if (mode === 'planning') focusInput();
+      }
     }
   }
   async function sendMessage(displayLabel) {
@@ -783,7 +788,11 @@
         appendMessage('bot', `Không thể gửi: ${e.message}`); input.value = text; resizeComposer();
       }
     } finally {
-      if (current === requestId) {activeController = null; sendButton.disabled = input.disabled = false;}
+      if (current === requestId) {
+        activeController = null;
+        sendButton.disabled = input.disabled = false;
+        if (mode === 'planning') focusInput();
+      }
     }
   }
 

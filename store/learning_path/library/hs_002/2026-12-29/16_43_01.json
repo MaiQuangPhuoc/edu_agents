@@ -1,0 +1,778 @@
+{
+  "current_phase": 1,
+  "schedule": {
+    "start_date": "2026-12-29",
+    "end_date": "2027-01-26",
+    "total_weeks": 4,
+    "sessions_per_week": 3,
+    "minutes_per_session": 30
+  },
+  "outline": [
+    {
+      "phase": 1,
+      "weeks": [
+        {
+          "week_no": 1,
+          "goal": "Phủ định và phát biểu lại được một mệnh đề bằng kéo theo, tương đương, điều kiện cần – đủ",
+          "lessons": [
+            {
+              "chapter_id": "I",
+              "lesson": "Mệnh đề"
+            }
+          ],
+          "activity_types": [
+            "video",
+            "exercise"
+          ],
+          "difficulty_trend": "dễ",
+          "total_hours": 1.5,
+          "has_assessment": false
+        },
+        {
+          "week_no": 2,
+          "goal": "Viết tập hợp bằng hai cách và thực hiện đúng giao – hợp – hiệu – phần bù trên các tập con của ℝ",
+          "lessons": [
+            {
+              "chapter_id": "I",
+              "lesson": "Tập hợp"
+            },
+            {
+              "chapter_id": "I",
+              "lesson": "Các phép toán trên tập hợp"
+            }
+          ],
+          "activity_types": [
+            "lecture",
+            "exercise"
+          ],
+          "difficulty_trend": "dễ → vừa",
+          "total_hours": 1.5,
+          "has_assessment": true
+        }
+      ]
+    },
+    {
+      "phase": 2,
+      "weeks": [
+        {
+          "week_no": 3,
+          "goal": "Biểu diễn đúng miền nghiệm của một bất phương trình bậc nhất hai ẩn trên mặt phẳng tọa độ",
+          "lessons": [
+            {
+              "chapter_id": "II",
+              "lesson": "Bất phương trình bậc nhất hai ẩn"
+            }
+          ],
+          "activity_types": [
+            "video",
+            "exercise"
+          ],
+          "difficulty_trend": "vừa",
+          "total_hours": 1.5,
+          "has_assessment": false
+        },
+        {
+          "week_no": 4,
+          "goal": "Giải và biểu diễn được miền nghiệm của hệ bất phương trình bậc nhất hai ẩn trong bài kiểm tra 30–45 phút",
+          "lessons": [
+            {
+              "chapter_id": "II",
+              "lesson": "Hệ bất phương trình bậc nhất hai ẩn"
+            }
+          ],
+          "activity_types": [
+            "lecture",
+            "exercise"
+          ],
+          "difficulty_trend": "vừa → khó",
+          "total_hours": 1.5,
+          "has_assessment": true
+        }
+      ]
+    }
+  ],
+  "weeks": [
+    {
+      "week_no": 1,
+      "start_date": "2026-12-29",
+      "end_date": "2027-01-04",
+      "goal": "Nắm chắc mệnh đề: viết được mệnh đề phủ định và phát biểu lại bằng kéo theo, tương đương, điều kiện cần – đủ.",
+      "sessions": [
+        {
+          "date": "2026-12-30",
+          "start_time": "14:00",
+          "minutes": 30,
+          "type": "lesson",
+          "chapter_id": "I",
+          "lesson": "Mệnh đề",
+          "key_points": [
+            "Định nghĩa mệnh đề, mệnh đề chứa biến và cách ký hiệu.",
+            "Mệnh đề phủ định, mệnh đề kéo theo (P ⇒ Q) và mệnh đề đảo (Q ⇒ P).",
+            "Khái niệm mệnh đề tương đương (P ⇔ Q) và cách kiểm tra tính đúng sai."
+          ],
+          "must_know": [
+            "Mệnh đề: câu có giá trị đúng hoặc sai, ký hiệu P, Q,…",
+            "Mệnh đề phủ định: ¬P, đổi vị trí “không”.",
+            "Mệnh đề kéo theo: P ⇒ Q, nghĩa là nếu P đúng thì Q cũng đúng.",
+            "Mệnh đề đảo: Q ⇒ P.",
+            "Mệnh đề tương đương: P ⇔ Q (cả P ⇒ Q và Q ⇒ P đều đúng)."
+          ],
+          "must_understand": [
+            "Tại sao mệnh đề đảo không nhất thiết đúng khi mệnh đề gốc đúng.",
+            "Cách xác định P và Q trong một câu điều kiện.",
+            "Lý do hai mệnh đề tương đương có cùng tập hợp nghiệm.",
+            "Vai trò của các ký hiệu ∀, ∃ trong mệnh đề chứa biến."
+          ],
+          "related": [
+            {
+              "chapter_id": "I",
+              "lesson": "Tập hợp",
+              "relation": "Cùng chương, nền tảng cho việc biểu diễn các tập hợp các nghiệm của mệnh đề."
+            },
+            {
+              "chapter_id": "I",
+              "lesson": "Các phép toán trên tập hợp",
+              "relation": "Sử dụng các phép toán (giao, hợp) để mô tả các tập hợp nghiệm của các mệnh đề."
+            },
+            {
+              "chapter_id": "II",
+              "lesson": "Bất phương trình bậc nhất hai ẩn",
+              "relation": "Áp dụng kiến thức mệnh đề kéo theo để giải bất phương trình."
+            }
+          ],
+          "difficulty": "easy",
+          "activities": [
+            {
+              "type": "lecture",
+              "content": "Học định nghĩa mệnh đề, mệnh đề chứa biến với ký hiệu ∀, ∃ và mệnh đề phủ định ¬P theo key_points của bài I.1",
+              "minutes": 15,
+              "difficulty": "easy",
+              "problem_type": ""
+            },
+            {
+              "type": "exercise",
+              "content": "Viết mệnh đề phủ định của một mệnh đề đã cho và xét tính đúng sai của mệnh đề phủ định vừa viết",
+              "minutes": 15,
+              "difficulty": "easy",
+              "problem_type": "Viết mệnh đề phủ định của một mệnh đề đã cho."
+            }
+          ],
+          "resources": [
+            {
+              "type": "document",
+              "title": "Lý thuyết Mệnh đề lớp 10 (hay, chi tiết)",
+              "url": "https://www.vietjack.com/toan-lop-10/ly-thuyet-menh-de.jsp",
+              "note": "theory cho bài I.1"
+            }
+          ],
+          "assessment": null,
+          "exam_enabled": true,
+          "session_id": "1d4fac68-77ec-546a-b870-dfd7038cb515",
+          "completed": false,
+          "completed_at": null
+        },
+        {
+          "date": "2027-01-01",
+          "start_time": "19:00",
+          "minutes": 30,
+          "type": "lesson",
+          "chapter_id": "I",
+          "lesson": "Mệnh đề",
+          "key_points": [
+            "Định nghĩa mệnh đề, mệnh đề chứa biến và cách ký hiệu.",
+            "Mệnh đề phủ định, mệnh đề kéo theo (P ⇒ Q) và mệnh đề đảo (Q ⇒ P).",
+            "Khái niệm mệnh đề tương đương (P ⇔ Q) và cách kiểm tra tính đúng sai."
+          ],
+          "must_know": [
+            "Mệnh đề: câu có giá trị đúng hoặc sai, ký hiệu P, Q,…",
+            "Mệnh đề phủ định: ¬P, đổi vị trí “không”.",
+            "Mệnh đề kéo theo: P ⇒ Q, nghĩa là nếu P đúng thì Q cũng đúng.",
+            "Mệnh đề đảo: Q ⇒ P.",
+            "Mệnh đề tương đương: P ⇔ Q (cả P ⇒ Q và Q ⇒ P đều đúng)."
+          ],
+          "must_understand": [
+            "Tại sao mệnh đề đảo không nhất thiết đúng khi mệnh đề gốc đúng.",
+            "Cách xác định P và Q trong một câu điều kiện.",
+            "Lý do hai mệnh đề tương đương có cùng tập hợp nghiệm.",
+            "Vai trò của các ký hiệu ∀, ∃ trong mệnh đề chứa biến."
+          ],
+          "related": [
+            {
+              "chapter_id": "I",
+              "lesson": "Tập hợp",
+              "relation": "Cùng chương, nền tảng cho việc biểu diễn các tập hợp các nghiệm của mệnh đề."
+            },
+            {
+              "chapter_id": "I",
+              "lesson": "Các phép toán trên tập hợp",
+              "relation": "Sử dụng các phép toán (giao, hợp) để mô tả các tập hợp nghiệm của các mệnh đề."
+            },
+            {
+              "chapter_id": "II",
+              "lesson": "Bất phương trình bậc nhất hai ẩn",
+              "relation": "Áp dụng kiến thức mệnh đề kéo theo để giải bất phương trình."
+            }
+          ],
+          "difficulty": "easy",
+          "activities": [
+            {
+              "type": "lecture",
+              "content": "Học mệnh đề kéo theo P ⇒ Q và mệnh đề đảo Q ⇒ P, cách xác định P và Q trong một câu điều kiện",
+              "minutes": 10,
+              "difficulty": "easy",
+              "problem_type": ""
+            },
+            {
+              "type": "exercise",
+              "content": "Xác định P, Q và kiểm tra tính đúng sai của P ⇒ Q trong các câu điều kiện cho trước",
+              "minutes": 10,
+              "difficulty": "easy",
+              "problem_type": "Xác định P, Q và kiểm tra tính đúng sai của P ⇒ Q."
+            },
+            {
+              "type": "exercise",
+              "content": "Tìm mệnh đề đảo của mệnh đề kéo theo đã cho và kiểm tra tính đúng sai của nó",
+              "minutes": 10,
+              "difficulty": "easy",
+              "problem_type": "Tìm mệnh đề đảo và kiểm tra tính đúng sai."
+            }
+          ],
+          "resources": [
+            {
+              "type": "document",
+              "title": "Lý thuyết Mệnh đề lớp 10 (hay, chi tiết)",
+              "url": "https://www.vietjack.com/toan-lop-10/ly-thuyet-menh-de.jsp",
+              "note": "theory cho bài I.1"
+            }
+          ],
+          "assessment": null,
+          "exam_enabled": true,
+          "session_id": "96f9f407-0331-5c9d-9dec-6ea2a9939077",
+          "completed": false,
+          "completed_at": null
+        },
+        {
+          "date": "2027-01-04",
+          "start_time": "07:00",
+          "minutes": 30,
+          "type": "lesson",
+          "chapter_id": "I",
+          "lesson": "Mệnh đề",
+          "key_points": [
+            "Định nghĩa mệnh đề, mệnh đề chứa biến và cách ký hiệu.",
+            "Mệnh đề phủ định, mệnh đề kéo theo (P ⇒ Q) và mệnh đề đảo (Q ⇒ P).",
+            "Khái niệm mệnh đề tương đương (P ⇔ Q) và cách kiểm tra tính đúng sai."
+          ],
+          "must_know": [
+            "Mệnh đề: câu có giá trị đúng hoặc sai, ký hiệu P, Q,…",
+            "Mệnh đề phủ định: ¬P, đổi vị trí “không”.",
+            "Mệnh đề kéo theo: P ⇒ Q, nghĩa là nếu P đúng thì Q cũng đúng.",
+            "Mệnh đề đảo: Q ⇒ P.",
+            "Mệnh đề tương đương: P ⇔ Q (cả P ⇒ Q và Q ⇒ P đều đúng)."
+          ],
+          "must_understand": [
+            "Tại sao mệnh đề đảo không nhất thiết đúng khi mệnh đề gốc đúng.",
+            "Cách xác định P và Q trong một câu điều kiện.",
+            "Lý do hai mệnh đề tương đương có cùng tập hợp nghiệm.",
+            "Vai trò của các ký hiệu ∀, ∃ trong mệnh đề chứa biến."
+          ],
+          "related": [
+            {
+              "chapter_id": "I",
+              "lesson": "Tập hợp",
+              "relation": "Cùng chương, nền tảng cho việc biểu diễn các tập hợp các nghiệm của mệnh đề."
+            },
+            {
+              "chapter_id": "I",
+              "lesson": "Các phép toán trên tập hợp",
+              "relation": "Sử dụng các phép toán (giao, hợp) để mô tả các tập hợp nghiệm của các mệnh đề."
+            },
+            {
+              "chapter_id": "II",
+              "lesson": "Bất phương trình bậc nhất hai ẩn",
+              "relation": "Áp dụng kiến thức mệnh đề kéo theo để giải bất phương trình."
+            }
+          ],
+          "difficulty": "easy",
+          "activities": [
+            {
+              "type": "lecture",
+              "content": "Học khái niệm mệnh đề tương đương P ⇔ Q: cả P ⇒ Q và Q ⇒ P đều đúng, và cách kiểm tra tính tương đương",
+              "minutes": 10,
+              "difficulty": "easy",
+              "problem_type": ""
+            },
+            {
+              "type": "exercise",
+              "content": "Kiểm chứng tính tương đương của hai mệnh đề đã cho (xét cả hai chiều P ⇒ Q và Q ⇒ P)",
+              "minutes": 15,
+              "difficulty": "easy",
+              "problem_type": "Kiểm chứng tính tương đương của hai mệnh đề."
+            },
+            {
+              "type": "summary",
+              "content": "Tự tóm tắt lại mệnh đề phủ định ¬P, kéo theo P ⇒ Q, đảo Q ⇒ P và tương đương P ⇔ Q bằng một bảng ngắn",
+              "minutes": 5,
+              "difficulty": "easy",
+              "problem_type": ""
+            }
+          ],
+          "resources": [
+            {
+              "type": "document",
+              "title": "Lý thuyết Mệnh đề lớp 10 (hay, chi tiết)",
+              "url": "https://www.vietjack.com/toan-lop-10/ly-thuyet-menh-de.jsp",
+              "note": "theory cho bài I.1"
+            }
+          ],
+          "assessment": null,
+          "exam_enabled": true,
+          "session_id": "d1acf646-5a0d-55e5-9a8a-8d1cbd4cb950",
+          "completed": false,
+          "completed_at": null
+        }
+      ]
+    },
+    {
+      "week_no": 2,
+      "start_date": "2027-01-05",
+      "end_date": "2027-01-11",
+      "goal": "Viết tập hợp bằng hai cách và thực hiện đúng giao – hợp – hiệu – phần bù trên các tập con của ℝ; ôn luyện từ dễ đến vừa và kiểm tra cuối tuần.",
+      "sessions": [
+        {
+          "date": "2027-01-06",
+          "start_time": "14:00",
+          "minutes": 30,
+          "type": "lesson",
+          "chapter_id": "I",
+          "lesson": "Tập hợp",
+          "key_points": [
+            "Khái niệm tập hợp, phần tử, ký hiệu ∈ và ⊂.",
+            "Hai tập hợp bằng nhau khi có cùng phần tử; khái niệm tập con.",
+            "Một số tập con quan trọng của ℝ (ℕ, ℤ, ℚ, ℝ⁺, ℝ⁻)."
+          ],
+          "must_know": [
+            "Ký hiệu: x ∈ A (x là phần tử của A), A ⊆ B (A là tập con của B).",
+            "Tập rỗng ∅ và tính chất ∅ ⊆ A cho mọi A.",
+            "Cách liệt kê phần tử và cách mô tả bằng tính chất đặc trưng.",
+            "Ký hiệu đoạn, nửa đoạn, khoảng và ý nghĩa đầu mút có/không lấy."
+          ],
+          "must_understand": [
+            "Tại sao thứ tự liệt kê và lặp lại phần tử không thay đổi tập hợp.",
+            "Cách xác định tập con và tập bằng nhau qua quan hệ phần tử.",
+            "Mối quan hệ giữa các tập con của ℝ và các phép toán trên tập hợp."
+          ],
+          "related": [
+            {
+              "chapter_id": "I",
+              "lesson": "Mệnh đề",
+              "relation": "Mệnh đề thường được biểu diễn dưới dạng tập hợp các nghiệm."
+            },
+            {
+              "chapter_id": "I",
+              "lesson": "Các phép toán trên tập hợp",
+              "relation": "Cung cấp các phép toán cần thiết để thao tác với các tập hợp đã học."
+            },
+            {
+              "chapter_id": "III",
+              "lesson": "Hàm số và đồ thị",
+              "relation": "Tập hợp giá trị (range) và tập xác định (domain) của hàm số."
+            }
+          ],
+          "difficulty": "easy",
+          "activities": [
+            {
+              "type": "lecture",
+              "content": "Học khái niệm tập hợp, phần tử, ký hiệu ∈ và ⊂ cùng ký hiệu đoạn, nửa đoạn, khoảng theo must_know của bài Tập hợp",
+              "minutes": 10,
+              "difficulty": "easy",
+              "problem_type": ""
+            },
+            {
+              "type": "exercise",
+              "content": "Luyện viết tập hợp dưới dạng liệt kê hoặc tính chất đặc trưng cho các tập hợp cho trước",
+              "minutes": 15,
+              "difficulty": "easy",
+              "problem_type": "Viết tập hợp dưới dạng liệt kê hoặc tính chất đặc trưng."
+            },
+            {
+              "type": "summary",
+              "content": "Tóm tắt nhanh ký hiệu ∈, ⊂, tập rỗng ∅ và tính chất ∅ ⊆ A cho mọi A",
+              "minutes": 5,
+              "difficulty": "easy",
+              "problem_type": ""
+            }
+          ],
+          "resources": [
+            {
+              "type": "document",
+              "title": "Lý thuyết Tập hợp và các phép toán trên tập hợp | SGK Toán 10 - Kết nối tri thức",
+              "url": "https://loigiaihay.com/ly-thuyet-tap-hop-va-cac-phep-toan-tren-tap-hop-a109830.html",
+              "note": "theory"
+            }
+          ],
+          "assessment": null,
+          "exam_enabled": true,
+          "session_id": "5aace3d4-01e0-59cc-b91e-b27620713506",
+          "completed": false,
+          "completed_at": null
+        },
+        {
+          "date": "2027-01-08",
+          "start_time": "19:00",
+          "minutes": 30,
+          "type": "lesson",
+          "chapter_id": "I",
+          "lesson": "Tập hợp",
+          "key_points": [
+            "Khái niệm tập hợp, phần tử, ký hiệu ∈ và ⊂.",
+            "Hai tập hợp bằng nhau khi có cùng phần tử; khái niệm tập con.",
+            "Một số tập con quan trọng của ℝ (ℕ, ℤ, ℚ, ℝ⁺, ℝ⁻)."
+          ],
+          "must_know": [
+            "Ký hiệu: x ∈ A (x là phần tử của A), A ⊆ B (A là tập con của B).",
+            "Tập rỗng ∅ và tính chất ∅ ⊆ A cho mọi A.",
+            "Cách liệt kê phần tử và cách mô tả bằng tính chất đặc trưng.",
+            "Ký hiệu đoạn, nửa đoạn, khoảng và ý nghĩa đầu mút có/không lấy."
+          ],
+          "must_understand": [
+            "Tại sao thứ tự liệt kê và lặp lại phần tử không thay đổi tập hợp.",
+            "Cách xác định tập con và tập bằng nhau qua quan hệ phần tử.",
+            "Mối quan hệ giữa các tập con của ℝ và các phép toán trên tập hợp."
+          ],
+          "related": [
+            {
+              "chapter_id": "I",
+              "lesson": "Mệnh đề",
+              "relation": "Mệnh đề thường được biểu diễn dưới dạng tập hợp các nghiệm."
+            },
+            {
+              "chapter_id": "I",
+              "lesson": "Các phép toán trên tập hợp",
+              "relation": "Cung cấp các phép toán cần thiết để thao tác với các tập hợp đã học."
+            },
+            {
+              "chapter_id": "III",
+              "lesson": "Hàm số và đồ thị",
+              "relation": "Tập hợp giá trị (range) và tập xác định (domain) của hàm số."
+            }
+          ],
+          "difficulty": "easy",
+          "activities": [
+            {
+              "type": "review",
+              "content": "Nhắc nhanh ký hiệu ∈, ⊂ và cách mô tả tập hợp đã học ở buổi trước",
+              "minutes": 5,
+              "difficulty": "easy",
+              "problem_type": ""
+            },
+            {
+              "type": "lecture",
+              "content": "Học quan hệ tập con, tập bằng nhau và các tập con quan trọng của ℝ (ℕ, ℤ, ℚ, ℝ⁺, ℝ⁻) bằng ký hiệu đoạn, khoảng",
+              "minutes": 10,
+              "difficulty": "easy",
+              "problem_type": ""
+            },
+            {
+              "type": "exercise",
+              "content": "Luyện kiểm tra quan hệ tập con và bằng nhau giữa hai tập hợp, kèm ví dụ mẫu trước từng bài",
+              "minutes": 15,
+              "difficulty": "easy",
+              "problem_type": "Kiểm tra quan hệ tập con và bằng nhau giữa hai tập hợp."
+            }
+          ],
+          "resources": [
+            {
+              "type": "document",
+              "title": "Tập hợp và các phép toán trên tập hợp lớp 10 (Lý thuyết Toán 10 Kết nối tri thức)",
+              "url": "https://vietjack.com/toan-10-kn/ly-thuyet-bai-2-tap-hop-va-cac-phep-toan-tren-tap-hop.jsp",
+              "note": "theory"
+            }
+          ],
+          "assessment": null,
+          "exam_enabled": true,
+          "session_id": "9a9f41da-6c35-5e3d-9d16-a7c07cee20e9",
+          "completed": false,
+          "completed_at": null
+        },
+        {
+          "date": "2027-01-11",
+          "start_time": "07:00",
+          "minutes": 30,
+          "type": "assessment",
+          "chapter_id": "I",
+          "lesson": "Các phép toán trên tập hợp",
+          "key_points": [
+            "Phép hợp (A ∪ B), giao (A ∩ B), hiệu (A \\ B) và phần bù (C_U A).",
+            "Biểu diễn các phép toán bằng Venn diagram.",
+            "Ứng dụng các phép toán trong các bài toán thực tế (ví dụ: tuyển dụng)."
+          ],
+          "must_know": [
+            "Ký hiệu: A ∪ B = {x | x∈A hoặc x∈B}, A ∩ B = {x | x∈A và x∈B}.",
+            "Hiệu: A \\ B = {x | x∈A và x∉B}.",
+            "Phần bù trong vũ trụ U: C_U A = U \\ A.",
+            "Các tính chất cơ bản: giao‑phép‑hợp, luật De Morgan."
+          ],
+          "must_understand": [
+            "Cách sử dụng Venn diagram để trực quan hoá các phép toán.",
+            "Khi nào cần dùng hiệu vs phần bù trong giải quyết vấn đề.",
+            "Lý do các tính chất giao‑phép‑hợp giúp rút gọn biểu thức tập hợp."
+          ],
+          "related": [
+            {
+              "chapter_id": "I",
+              "lesson": "Tập hợp",
+              "relation": "Cung cấp các khái niệm cơ bản cần thiết cho các phép toán."
+            },
+            {
+              "chapter_id": "II",
+              "lesson": "Bất phương trình bậc nhất hai ẩn",
+              "relation": "Giải bất phương trình thường dùng phép giao và hợp của các tập nghiệm."
+            },
+            {
+              "chapter_id": "III",
+              "lesson": "Hàm số bậc hai",
+              "relation": "Xác định miền xác định và miền giá trị của hàm số bằng phép giao và hợp."
+            }
+          ],
+          "difficulty": "medium",
+          "activities": [
+            {
+              "type": "exercise",
+              "content": "Làm bài test ngắn cuối tuần gồm viết tập hợp, xác định tập con và tính A ∪ B, A ∩ B, A \\ B trên các tập con của ℝ",
+              "minutes": 20,
+              "difficulty": "medium",
+              "problem_type": "Xác định A ∪ B, A ∩ B, A \\ B cho các tập hợp cho trước."
+            },
+            {
+              "type": "review",
+              "content": "Xem lại các lỗi sai trong bài test, đối chiếu ký hiệu phần bù C_U A và tính chất De Morgan để rút kinh nghiệm",
+              "minutes": 10,
+              "difficulty": "medium",
+              "problem_type": ""
+            }
+          ],
+          "resources": [
+            {
+              "type": "document",
+              "title": "Đề cương ôn tập theo chương học kì 1 Toán 10 sách giáo khoa thống nhất - TOANMATH.com",
+              "url": "https://toanmath.com/2026/12/de-cuong-on-tap-theo-chuong-hoc-ki-1-toan-10-sach-giao-khoa-thong-nhat.html",
+              "note": "exam"
+            }
+          ],
+          "assessment": {
+            "chapter_ids": [
+              "I"
+            ],
+            "num_questions": 5
+          },
+          "exam_enabled": true,
+          "session_id": "42a7a8d9-3b01-5d1a-8383-1933f5f9829d",
+          "completed": false,
+          "completed_at": null
+        }
+      ]
+    }
+  ],
+  "assumptions": [
+    "Chưa khớp (tuần 2): Chưa có buổi học các bài: Các phép toán trên tập hợp"
+  ],
+  "subject": "Toán 10",
+  "overview": {
+    "muc_tieu_tong": "Trong 4 tuần tới (đến 26/01/2027), nâng điểm Toán 10 từ 6.0 lên 8.0 bằng cách tập trung dứt điểm hai chương nền: chương I (Mệnh đề và Tập hợp) và chương II (Bất phương trình và hệ bất phương trình bậc nhất hai ẩn), hiểu chắc bản chất thay vì học thuộc công thức.",
+    "chien_luoc": "Lộ trình rút gọn theo yêu cầu của em, chỉ còn hai chương nền. Giai đoạn đầu dành cho chương I — chương em tự nêu là yếu và bài kiểm tra đầu vào cũng xếp mức Yếu với độ tin cậy cao — vì mệnh đề và tập hợp là nền cho các phép toán trên tập nghiệm sau này. Giai đoạn sau dành cho chương II ở mức Trung bình, học nối tiếp ngay trên nền tập hợp vừa xây: trước hết là biểu diễn miền nghiệm của một bất phương trình, sau đó là hệ bất phương trình hai ẩn. Vì chỉ còn 4 tuần, cả hai giai đoạn đều đi theo hướng luyện dạng bài cơ bản – vận dụng, bám mục tiêu cân bằng giữa điểm số và hiểu bản chất; các chương IV, V, VI, III được em chủ động loại khỏi lộ trình lần này.",
+    "giai_doan": [
+      {
+        "thu_tu": 1,
+        "ten": "Xây lại nền Mệnh đề và Tập hợp (chương I)",
+        "mon_hoc": "Toán 10",
+        "muc_tieu": "Nắm chắc mệnh đề (phủ định, kéo theo, tương đương, điều kiện cần – đủ), cách viết và đọc tập hợp, và các phép toán giao – hợp – hiệu – phần bù; làm đúng khoảng 80% bài tập cơ bản và không mất điểm ở các câu lý thuyết nền.",
+        "chapters": [
+          {
+            "chapter_id": "I",
+            "lessons": [
+              "Mệnh đề",
+              "Tập hợp",
+              "Các phép toán trên tập hợp"
+            ],
+            "ly_do": "Em tự nêu chương I là điểm yếu, và bài kiểm tra đầu vào cũng xếp chương này ở mức Yếu (mức nắm khoảng 0.17) với độ tin cậy đầy đủ, nên đây là chương đáng tin cậy nhất trong các kết luận về điểm yếu. Điểm hiện tại 6.0 mà mục tiêu là 8.0 nên phần mất điểm nền này phải xử lý trước; hơn nữa kĩ năng tập hợp và phép toán trên tập hợp sẽ dùng trực tiếp khi ghi tập nghiệm và biểu diễn miền nghiệm ở chương II."
+          }
+        ],
+        "tieu_chi_hoan_thanh": "Tự làm đúng ít nhất 80% bài tập cơ bản về mệnh đề, tập hợp và các phép toán giao – hợp – hiệu – phần bù; giải thích được bằng lời vì sao một mệnh đề đúng/sai và viết đúng tập nghiệm dưới dạng tập hợp mà không xem hướng dẫn.",
+        "tai_nguyen": [
+          {
+            "loai": "tai_lieu",
+            "tieu_de": "Lý thuyết Mệnh đề lớp 10 (hay, chi tiết)",
+            "url": "https://www.vietjack.com/toan-lop-10/ly-thuyet-menh-de.jsp",
+            "ghi_chu": "Hệ thống lại lý thuyết mệnh đề để bù phần nền còn hổng."
+          },
+          {
+            "loai": "tai_lieu",
+            "tieu_de": "Đề cương ôn thi học kì 1 môn Toán 10 (Kèm đề thi ôn tập) - Butbi.hocmai.vn",
+            "url": "https://butbi.hocmai.vn/de-cuong-thi-hoc-ki-1-mon-toan-10-kem-de-thi-tap.html",
+            "ghi_chu": "Có đề cương và đề thi ôn tập học kì 1 để luyện dạng bài tổng hợp cho chương I."
+          }
+        ]
+      },
+      {
+        "thu_tu": 2,
+        "ten": "Luyện quy trình bất phương trình và hệ bất phương trình bậc nhất hai ẩn (chương II)",
+        "mon_hoc": "Toán 10",
+        "muc_tieu": "Biểu diễn đúng miền nghiệm của một bất phương trình bậc nhất hai ẩn và giải được hệ bất phương trình bậc nhất hai ẩn; bước đầu làm quen dạng bài kiểm tra 30–45 phút để kéo điểm chương này vượt lên trên mức trung bình, hướng tới mục tiêu 8.0.",
+        "chapters": [
+          {
+            "chapter_id": "II",
+            "lessons": [
+              "Bất phương trình bậc nhất hai ẩn",
+              "Hệ bất phương trình bậc nhất hai ẩn"
+            ],
+            "ly_do": "Chương II không nằm trong danh sách em tự nêu yếu và bài kiểm tra đầu vào xếp mức Trung bình (mức nắm khoảng 0.5), nhưng kết quả này chỉ dựa trên một bài kiểm tra với độ tin cậy thấp nên chỉ nên coi là ước lượng. Chương chủ yếu là quy trình vẽ miền nghiệm nên dễ ghi điểm nếu luyện đúng dạng; học ngay sau chương I vì khi ghi miền nghiệm ta phải viết và thao tác trên các tập hợp — đúng phần em vừa củng cố."
+          }
+        ],
+        "tieu_chi_hoan_thanh": "Viết đúng và đủ các bước biểu diễn miền nghiệm (vẽ đường thẳng, xét điểm thử, gạch/tô miền) cho một bất phương trình và giải được hệ bất phương trình bậc nhất hai ẩn; tự luyện bài cơ bản đạt khoảng 70% mà không cần xem hướng dẫn, và đạt điểm kiểm tra thử tương đương mức 8.0 cho riêng chương II.",
+        "tai_nguyen": [
+          {
+            "loai": "tai_lieu",
+            "tieu_de": "Bất phương trình bậc nhất hai ẩn lớp 10 (Lý thuyết Toán 10 Kết nối tri thức)",
+            "url": "https://vietjack.com/toan-10-kn/ly-thuyet-bai-3-bat-phuong-trinh-bac-nhat-hai-an.jsp",
+            "ghi_chu": "Giúp hệ thống lại lý thuyết và các bước biểu diễn miền nghiệm cho bài đầu của chương II."
+          },
+          {
+            "loai": "tai_lieu",
+            "tieu_de": "Hệ bất phương trình bậc nhất hai ẩn lớp 10 (Lý thuyết Toán 10 Chân trời sáng tạo)",
+            "url": "https://vietjack.com/toan-10-ct/ly-thuyet-bai-2-he-bat-phuong-trinh-bac-nhat-hai-an.jsp",
+            "ghi_chu": "Bám sát chương trình Chân trời sáng tạo, phù hợp để luyện quy trình giải hệ bất phương trình hai ẩn."
+          }
+        ]
+      }
+    ],
+    "gia_dinh": [
+      "Theo yêu cầu của em, lộ trình lần này chỉ còn chương I và chương II; các chương III, IV, V, VI bị loại khỏi kế hoạch chứ không phải vì đã học xong, nên trong 4 tuần tới em sẽ không có thời gian ôn các chương đó — cần cân nhắc khi làm bài kiểm tra tổng hợp.",
+      "Mức Trung bình của chương II chỉ tính từ một bài kiểm tra duy nhất với độ tin cậy thấp (0.4), nên đây chỉ là mức ước lượng; nên tự kiểm chứng bằng vài bài luyện trước khi tin vào kết luận.",
+      "Không tra được giáo án tham khảo cho cả hai chương và đoạn tổng quan sách giáo khoa cũng chưa có nội dung liên quan, nên việc xếp chương I trước chương II và thời lượng dự kiến là đề xuất của riêng tôi, chưa xác minh.",
+      "Các mốc cụ thể (80% bài tập cơ bản cho chương I, 70% cho chương II, dạng bài kiểm tra 30–45 phút) là con số đề xuất của tôi, không lấy từ tài liệu đã tra.",
+      "Vì phạm vi lô này cho phép tối đa 3 giai đoạn nhưng chỉ còn 2 chương, tôi gộp thành 2 giai đoạn thay vì 3; nếu em muốn tách chương II thành hai giai đoạn (bất phương trình và hệ bất phương trình) thì có thể xem xét lại.",
+      "Thứ tự học từng bài trong chương II (bất phương trình bậc nhất hai ẩn trước, hệ bất phương trình sau) là suy luận của tôi dựa trên quan hệ kiến thức, chưa được tài liệu xác nhận."
+    ]
+  },
+  "student_model_snapshot": {
+    "student_id": "hs_002",
+    "ca_nhan": {
+      "ho_ten": "",
+      "khoi_lop": 10,
+      "so_thich": [],
+      "hoat_dong_ngoai_khoa": []
+    },
+    "nang_luc": [
+      {
+        "mon_hoc": "Toán 10",
+        "diem_hien_tai": 6.0,
+        "diem_manh": [],
+        "diem_yeu": [
+          "I",
+          "IV",
+          "VI",
+          "V"
+        ],
+        "da_test_dau_vao": true,
+        "chu_de": [
+          {
+            "chapter_id": "I",
+            "lesson": "",
+            "muc_nam": 0.17,
+            "do_tin_cay": 1,
+            "nguon": "bai_kiem_tra",
+            "cap_nhat": "2026-12-29T16:40:39.970227"
+          },
+          {
+            "chapter_id": "IV",
+            "lesson": "",
+            "muc_nam": 0.4,
+            "do_tin_cay": 1.0,
+            "nguon": "bai_kiem_tra",
+            "cap_nhat": "2026-12-29T16:40:39.970227"
+          },
+          {
+            "chapter_id": "II",
+            "lesson": "",
+            "muc_nam": 0.5,
+            "do_tin_cay": 0.4,
+            "nguon": "bai_kiem_tra",
+            "cap_nhat": "2026-12-29T16:40:39.970227"
+          },
+          {
+            "chapter_id": "VI",
+            "lesson": "",
+            "muc_nam": 0.33,
+            "do_tin_cay": 0.6,
+            "nguon": "bai_kiem_tra",
+            "cap_nhat": "2026-12-29T16:40:39.970227"
+          },
+          {
+            "chapter_id": "V",
+            "lesson": "",
+            "muc_nam": 0.0,
+            "do_tin_cay": 0.4,
+            "nguon": "bai_kiem_tra",
+            "cap_nhat": "2026-12-29T16:40:39.970227"
+          },
+          {
+            "chapter_id": "III",
+            "lesson": "",
+            "muc_nam": 0.5,
+            "do_tin_cay": 0.4,
+            "nguon": "bai_kiem_tra",
+            "cap_nhat": "2026-12-29T16:40:39.970227"
+          }
+        ]
+      }
+    ],
+    "muc_tieu": [
+      {
+        "mon_hoc": "Toán 10",
+        "muc_tieu_diem": 8.0,
+        "han_chot": null,
+        "ngay_ket_thuc": "2027-01-26",
+        "so_tuan_con_lai": 4,
+        "uu_tien": "ca_hai",
+        "dang_bai_can_giu": []
+      }
+    ],
+    "so_thich_hoc": {
+      "dung_tai_lieu": null,
+      "dung_video": null,
+      "bai_tap_sau_buoi": null,
+      "tom_tat_cuoi_buoi": null,
+      "thoi_luong_buoi_phut": 30
+    },
+    "lich_hoc": {
+      "so_buoi_tuan": 3,
+      "khung_gio_ranh": {
+        "Fri": [
+          "19:00-19:30"
+        ],
+        "Mon": [
+          "07:00-07:30"
+        ],
+        "Wed": [
+          "14:00-14:30"
+        ]
+      },
+      "lich_ban": []
+    },
+    "tien_do": {
+      "ti_le_hoan_thanh": null,
+      "so_ngay_lien_tiep": 0,
+      "lan_hoat_dong_cuoi": null,
+      "tin_hieu_dong_luc": null
+    },
+    "version": 1,
+    "updated_at": "2026-12-29T16:40:39.970227"
+  },
+  "plan_id": "77c5b7ca-f576-4617-b89d-1f5e5469ede8",
+  "student_id": "hs_002",
+  "created_at": "2026-12-29T09:43:01.115244+00:00",
+  "updated_at": "2026-12-29T09:43:01.115244+00:00",
+  "progress_version": 0,
+  "title": "Toán 10 · 2026-12-29"
+}

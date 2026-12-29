@@ -64,6 +64,7 @@
 .exam-body .taking-heading,.exam-body .result-heading {margin-bottom:24px}
 .exam-body .taking-heading h1,.exam-body .result-heading h1 {font-size:clamp(24px,3vw,34px);line-height:1.4;letter-spacing:-.04em;margin:0 0 10px}
 .exam-body .taking-heading>p:last-child,.exam-body .result-heading>p:last-child {color:var(--app-muted);font-size:12px;margin:0}
+.exam-body .taking-heading .exam-source,.exam-body .result-heading .exam-source {display:inline-flex;align-items:center;width:max-content;max-width:100%;margin:10px 0 0;padding:5px 10px;border:1px solid color-mix(in srgb,var(--app-blue) 28%,var(--app-line));border-radius:999px;background:var(--app-blue-soft);color:var(--app-blue);font-size:10px;font-weight:700;letter-spacing:.02em;overflow-wrap:anywhere}
 .exam-body .exam-workspace {display:grid;grid-template-columns:minmax(0,1fr) 215px;gap:20px;align-items:start}
 .exam-body .question-workspace {min-width:0}
 .exam-body .question-progress {position:sticky;top:10px;z-index:3;border:1px solid var(--app-line);border-radius:14px;background:var(--app-panel);padding:16px 20px;margin-bottom:16px;box-shadow:0 7px 25px #163d2409}
