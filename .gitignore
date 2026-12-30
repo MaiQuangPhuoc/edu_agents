@@ -198,3 +198,5 @@ models/
 logs/
 prompt_edu/prompt/logs/
 .venv-export/
+
+models_int8/
