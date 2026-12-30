@@ -290,7 +290,7 @@ class VectorStoreRetriever:
     # ) -> list[Document]:
     #     if not docs:
     #         return []
-    ####
+    ##
     #     if self.enable_colbert_prefilter:
     #         before_count = len(docs)
     #         start = time.perf_counter()
