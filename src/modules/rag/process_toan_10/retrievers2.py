@@ -1,24 +1,27 @@
 # src/modules/rag/retrievers.py
-import os
 import sys
-print("Python retrieval2 đang chạy:", sys.executable)
-# os.environ["FASTEMBED_CACHE_PATH"] = r"C:\Users\Phuoc\fastembed_cache"
 import logging
-import torch
 import time
 import threading
-from langchain_qdrant import QdrantVectorStore, RetrievalMode, FastEmbedSparse
-from langchain_core.embeddings import Embeddings
+
+import numpy as np
+from fastembed import LateInteractionTextEmbedding
 from langchain_core.documents import Document
+from langchain_core.embeddings import Embeddings
+from langchain_qdrant import QdrantVectorStore, RetrievalMode, FastEmbedSparse
 from qdrant_client import QdrantClient
 from qdrant_client.models import Filter, FieldCondition, MatchValue, MatchAny
-from sentence_transformers import CrossEncoder
-from fastembed import LateInteractionTextEmbedding
-# import numpy as np
+
+from src.modules.rag.onnx_models import OnnxReranker
+
+print("Python retrieval đang chạy:", sys.executable)
 logger = logging.getLogger(__name__)
+
+# cross-encoder/mmarco-mMiniLMv2-L12-H384-v1 đã export sang ONNX
+FAST_RERANKER_DIR = "models/rerank_fast_onnx"
 RERANKER_MODELS = {
-    "fast": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
-    "deep": "BAAI/bge-reranker-v2-m3",
+    "fast": FAST_RERANKER_DIR,
+    "deep": FAST_RERANKER_DIR,  # giữ key "deep" để code gọi cũ không lỗi
 }
 
 
@@ -31,7 +34,7 @@ class VectorStoreRetriever:
         collection_name: str = "tools",
         tools_collection_name: str | None = None,
         top_k: int = 10,
-        reranker_model = RERANKER_MODELS["fast"],
+        reranker_model: str = RERANKER_MODELS["fast"],
         enable_colbert_prefilter: bool = False,
         colbert_model: str = "colbert-ir/colbertv2.0",
     ):
@@ -89,31 +92,22 @@ class VectorStoreRetriever:
         self.top_k = top_k
         self._collection = collection_name
 
-
         self.enable_colbert_prefilter = enable_colbert_prefilter
         self._colbert = LateInteractionTextEmbedding(colbert_model) if enable_colbert_prefilter else None
 
-        # Load the default reranker immediately; load the other mode on demand.
+        # Nạp reranker mặc định ngay; model khác (nếu có) nạp khi cần
         self._reranker_name = reranker_model
         self._rerankers = {}
         self._reranker_lock = threading.Lock()
         self._reranker = self._load_reranker(reranker_model)
         self._rerankers[reranker_model] = self._reranker
 
+    # ── Reranker ──────────────────────────────────────────────────────────
+
     @staticmethod
-    def _load_reranker(model_name: str):
-        device = "cuda" if torch.cuda.is_available() else "cpu"
-        try:
-            reranker = CrossEncoder(model_name, device=device)
-            if device == "cuda":
-                reranker.model.half()
-        except Exception as e:
-            print(f"[reranker] {device} lỗi ({type(e).__name__}: {str(e)[:100]}) -> dùng CPU")
-            if device == "cuda":
-                torch.cuda.empty_cache()
-            reranker = CrossEncoder(model_name, device="cpu")
-            device = "cpu"
-        print(f"Using reranker {model_name} on {device}")
+    def _load_reranker(model_dir: str) -> OnnxReranker:
+        reranker = OnnxReranker(model_dir)
+        print(f"Using ONNX reranker {model_dir} on cpu")
         return reranker
 
     def _get_reranker(self, mode: str | None = None):
@@ -130,16 +124,12 @@ class VectorStoreRetriever:
                 self._rerankers[model_name] = reranker
         return reranker, model_name
 
-    def _load_reranker_cpu(self, model_name: str):
-        if torch.cuda.is_available():
-            torch.cuda.empty_cache()
-        return CrossEncoder(model_name, device="cpu")
-
+    # ── Tìm kiếm ──────────────────────────────────────────────────────────
 
     def filter_by_subject(self, docs: list, subject: str) -> list:
         """Chỉ giữ chunk có metadata['subject'] == subject."""
         return [d for d in docs if d.metadata.get("subject") == subject]
-    
+
     def semantic_search(self, query: str, subject: str | None = None, use_filter: bool = True) -> list[Document]:
         fetch_k = self.top_k * 5 if (use_filter and subject) else self.top_k
         results = self._dense_store.similarity_search(query, k=fetch_k)
@@ -204,7 +194,6 @@ class VectorStoreRetriever:
             results = self._hybrid_store.similarity_search(query, k=k or self.top_k, filter=flt)
         print(f" ========== search_sgk ({subject}, chương {chapter_id}, sub_type={sub_type}) : {len(results)} ========== ")
         return results
-    
 
     def lesson_plan_search(self, subject: str, chapter_id: str | None = None, limit: int = 2,
                            section_types: tuple = ("key_knowledge", "time_plan")) -> list[Document]:
@@ -223,7 +212,7 @@ class VectorStoreRetriever:
         docs = [Document(page_content=p.payload.get("page_content", ""), metadata=p.payload.get("metadata", {}))
                 for p in points]
         return sorted(docs, key=lambda d: d.metadata.get("chunk_index", 0))
-    
+
     def lesson_plan_lessons(self, subject: str, chapter_id: str, limit: int = 80) -> dict:
         """Chunk giáo án chi tiết của từng bài trong chương: {lesson_title: [Document, ...]} (không embedding)."""
         docs = self.lesson_plan_search(subject, chapter_id, limit=limit, section_types=(
@@ -235,6 +224,17 @@ class VectorStoreRetriever:
                 out.setdefault(title, []).append(d)
         return out
 
+    # ── Rerank ────────────────────────────────────────────────────────────
+
+    def colbert_prefilter(self, query: str, docs: list[Document], keep_top: int = 10) -> list[Document]:
+        """[THỬ NGHIỆM] Lọc bớt docs bằng ColBERT (fastembed, ONNX) trước khi rerank."""
+        if not self._colbert or not docs:
+            return docs
+        query_emb = list(self._colbert.query_embed(query))[0]
+        doc_embs = list(self._colbert.embed([d.page_content for d in docs]))
+        scores = [float(np.sum(np.max(np.matmul(query_emb, de.T), axis=1))) for de in doc_embs]
+        ranked = sorted(zip(scores, docs), key=lambda x: x[0], reverse=True)
+        return [d for _, d in ranked[:keep_top]]
 
     def rerank(
         self,
@@ -257,18 +257,7 @@ class VectorStoreRetriever:
         start = time.perf_counter()
         pairs = [[query, doc.page_content] for doc in docs]
         reranker, model_name = self._get_reranker(mode)
-        try:
-            scores = reranker.predict(pairs, batch_size=batch_size)
-        except RuntimeError as e:                 # CUDA out of memory khi chạy
-            if "out of memory" not in str(e).lower():
-                raise
-            print(f"[reranker] {model_name} hết VRAM khi chạy -> chuyển CPU")
-            reranker = self._load_reranker_cpu(model_name)
-            with self._reranker_lock:
-                self._rerankers[model_name] = reranker
-                if model_name == self._reranker_name:
-                    self._reranker = reranker
-            scores = reranker.predict(pairs, batch_size=8)
+        scores = reranker.predict(pairs, batch_size=batch_size)
         elapsed = time.perf_counter() - start
 
         ranked = sorted(zip(scores, docs), key=lambda x: x[0], reverse=True)
@@ -292,16 +281,11 @@ class VectorStoreRetriever:
         batch_size: int = 32,
         mode: str | None = None,
     ) -> list[list[Document]]:
-        """Rerank NHIỀU query trong 1 lần gọi predict() duy nhất.
+        """Rerank nhiều query trong 1 lần gọi predict().
 
         queries: list query text.
-        docs_list: song song với queries — mỗi phần tử là list docs ứng viên của query đó.
-        Trả về: list song song — mỗi phần tử là top_k docs đã rerank cho query tương ứng.
-
-        Lý do dùng hàm này thay vì gọi rerank() từng query: CrossEncoder chạy trên 1 GPU
-        duy nhất, gọi predict() nhiều lần nhỏ lẻ (mỗi lần vài pairs) rất lãng phí do overhead
-        launch kernel/transfer dữ liệu lặp lại. Gộp hết pairs của cả batch thành 1 list lớn rồi
-        gọi predict() 1 lần giúp GPU xử lý theo mini-batch hiệu quả hơn nhiều.
+        docs_list: song song với queries, mỗi phần tử là list docs ứng viên của query đó.
+        Trả về: list song song, mỗi phần tử là top_k docs đã rerank.
         """
         all_pairs = []
         pair_owner = []  # (query_index, doc) song song với all_pairs
@@ -336,5 +320,3 @@ class VectorStoreRetriever:
                 top_docs.append(doc)
             results.append(top_docs)
         return results
-
-

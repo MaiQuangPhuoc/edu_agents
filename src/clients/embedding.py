@@ -25,16 +25,21 @@
 # embeddings_qa = SentenceTransformer('bkai-foundation-models/vietnamese-bi-encoder')
 
 # from langchain_community.embeddings import HuggingFaceEmbeddings
-from langchain_huggingface import HuggingFaceEmbeddings
 
-# khởi tạo model embeddings (ví dụ dùng sentence-transformers)
+
+# from langchain_huggingface import HuggingFaceEmbeddings
+
+
+
 # embeddings_qa = HuggingFaceEmbeddings(
-#     model_name="bkai-foundation-models/vietnamese-bi-encoder"
+#     model_name="bkai-foundation-models/vietnamese-bi-encoder",
+#     model_kwargs={"device": "cpu"},
 # )
 
-embeddings_qa = HuggingFaceEmbeddings(
-    model_name="bkai-foundation-models/vietnamese-bi-encoder",
-    model_kwargs={"device": "cpu"},
-)
+
+from src.modules.rag.onnx_models import OnnxEmbeddings
+
+embeddings_qa = OnnxEmbeddings("models/bkai_onnx")
+
 
 print('Embeddings model initialized successfully.')
