@@ -26,24 +26,31 @@
         {% if error == "config" %}<div class="login-error">Chưa cấu hình Google OAuth. Hãy thêm GOOGLE_CLIENT_ID và GOOGLE_CLIENT_SECRET.</div>{% endif %}
         {% if error == "google" %}<div class="login-error">Không thể xác thực Google. Vui lòng thử lại.</div>{% endif %}
         {% if error == "bad_login" %}<div class="login-error">Email hoặc mật khẩu không đúng.</div>{% endif %}
+        {% if error == "captcha" %}<div class="login-error">Mã captcha không đúng. Hãy thử lại.</div>{% endif %}
         {% if error == "register" %}<div class="login-error">{{ request.query_params.get("message", "Không thể đăng ký.") }}</div>{% endif %}
         <div class="auth-tabs"><button type="button" data-auth-tab="login" class="active">Đăng nhập</button><button type="button" data-auth-tab="register">Đăng ký</button></div>
         <form id="email-login" class="email-auth" method="post" action="/auth/login">
           <label for="login-email">Email</label><input id="login-email" name="email" type="email" required autocomplete="email">
-          <label for="login-password">Mật khẩu</label><input id="login-password" name="password" type="password" minlength="8" required autocomplete="current-password">
+          <label for="login-password">Mật khẩu</label><div class="password-wrap"><input id="login-password" name="password" type="password" minlength="8" required autocomplete="current-password"><button type="button" class="password-toggle" data-password-toggle="login-password" aria-label="Hiện mật khẩu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg></button></div>
+          <label for="login-captcha">Xác minh captcha</label><div class="captcha-row"><span class="captcha-question">{{ captcha_question }}</span><input id="login-captcha" name="captcha" required><button type="button" class="captcha-refresh" aria-label="Đổi captcha">↻</button></div>
           <button class="email-submit" type="submit">Đăng nhập bằng email</button>
         </form>
         <form id="email-register" class="email-auth" method="post" action="/auth/register" hidden>
           <label for="register-name">Họ và tên</label><input id="register-name" name="name" maxlength="100" required autocomplete="name">
           <label for="register-email">Email</label><input id="register-email" name="email" type="email" required autocomplete="email">
-          <label for="register-password">Mật khẩu</label><input id="register-password" name="password" type="password" minlength="8" required autocomplete="new-password">
+          <label for="register-password">Mật khẩu</label><div class="password-wrap"><input id="register-password" name="password" type="password" minlength="8" required autocomplete="new-password"><button type="button" class="password-toggle" data-password-toggle="register-password" aria-label="Hiện mật khẩu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg></button></div>
+          <label for="register-captcha">Xác minh captcha</label><div class="captcha-row"><span class="captcha-question">{{ captcha_question }}</span><input id="register-captcha" name="captcha" required><button type="button" class="captcha-refresh" aria-label="Đổi captcha">↻</button></div>
           <button class="email-submit" type="submit">Tạo tài khoản email</button>
         </form>
         <div class="auth-divider"><span>hoặc</span></div>
-        <a class="google-button" href="/auth/google">
+        <form class="google-auth" method="post" action="/auth/google">
+          <label for="google-captcha">Xác minh captcha</label><div class="captcha-row"><span class="captcha-question">{{ captcha_question }}</span><input id="google-captcha" name="captcha" required><button type="button" class="captcha-refresh" aria-label="Đổi captcha">↻</button></div>
+          <button class="google-button" type="submit">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285f4" d="M21.6 12.2c0-.7-.1-1.5-.2-2.2H12v4h5.4a4.6 4.6 0 0 1-2 3v2.6h3.2c1.9-1.8 3-4.4 3-7.4Z"/><path fill="#34a853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.6c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.7A10 10 0 0 0 12 22Z"/><path fill="#fbbc05" d="M6.4 13.9A6 6 0 0 1 6.1 12c0-.7.1-1.3.3-1.9V7.4H3.1A10 10 0 0 0 2 12c0 1.7.4 3.2 1.1 4.6l3.3-2.7Z"/><path fill="#ea4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A9.7 9.7 0 0 0 12 2a10 10 0 0 0-8.9 5.4l3.3 2.7C7.2 7.7 9.4 5.9 12 5.9Z"/></svg>
           Tiếp tục với Google
-        </a>
+          </button>
+        </form>
+        <a class="guest-button" href="/auth/guest">Dùng nhanh không cần đăng nhập <span>→</span></a>
         <small>Bằng cách tiếp tục, bạn đồng ý dùng tài khoản để xác thực EDUAGENT.</small>
       </div>
     </section>
@@ -54,6 +61,20 @@ document.querySelectorAll('[data-auth-tab]').forEach(button => button.addEventLi
   document.querySelectorAll('[data-auth-tab]').forEach(tab => tab.classList.toggle('active', tab===button));
   document.querySelector('#email-login').hidden = button.dataset.authTab !== 'login';
   document.querySelector('#email-register').hidden = button.dataset.authTab !== 'register';
+}));
+document.querySelectorAll('.captcha-refresh').forEach(button => button.addEventListener('click', async () => {
+  const response = await fetch('/auth/captcha');
+  if (!response.ok) return;
+  const data = await response.json();
+  document.querySelectorAll('.captcha-question').forEach(node => node.textContent = data.question);
+}));
+document.querySelectorAll('[data-password-toggle]').forEach(button => button.addEventListener('click', () => {
+  const input = document.getElementById(button.dataset.passwordToggle);
+  if (!input) return;
+  const show = input.type === 'password';
+  input.type = show ? 'text' : 'password';
+  button.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+  button.classList.toggle('is-visible', show);
 }));
 if (new URLSearchParams(location.search).get('error') === 'register') {
   document.querySelector('[data-auth-tab="register"]').click();

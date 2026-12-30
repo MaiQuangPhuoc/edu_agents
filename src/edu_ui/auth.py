@@ -21,7 +21,8 @@ GOOGLE_REDIRECT_URI = os.getenv("GOOGLE_REDIRECT_URI", "")
 SESSION_SECRET = os.getenv("SESSION_SECRET", "change-this-session-secret-before-deploy")
 COOKIE_SECURE = os.getenv("COOKIE_SECURE", "").lower() in ("1", "true", "yes")
 SESSION_MAX_AGE = 60 * 60 * 24 * 30
-AUTH_REQUIRED = os.getenv("AUTH_REQUIRED", "false").lower() in ("1", "true", "yes")
+AUTH_REQUIRED = os.getenv("AUTH_REQUIRED", "true").lower() in ("1", "true", "yes")
+CAPTCHA_FILE = Path(__file__).resolve().parents[2] / "data" / "capcha" / "capcha.md"
 
 
 def connect():
@@ -126,6 +127,28 @@ def verify_password(password, stored):
         return hmac.compare_digest(candidate, digest)
     except (AttributeError, ValueError):
         return False
+
+
+def create_captcha(request):
+    try:
+        lines = CAPTCHA_FILE.read_text(encoding="utf-8-sig").splitlines()
+    except OSError as error:
+        raise RuntimeError(f"Không đọc được file captcha: {CAPTCHA_FILE}") from error
+    codes = []
+    for line in lines:
+        match = re.fullmatch(r"\s*\d+\s*\.\s*([A-Za-z0-9]+)\s*", line)
+        if match:
+            codes.append(match.group(1))
+    if not codes:
+        raise RuntimeError(f"File captcha không có mã hợp lệ: {CAPTCHA_FILE}")
+    code = secrets.choice(codes)
+    request.session["captcha_answer"] = code
+    return code
+
+
+def validate_captcha(request, answer):
+    expected = request.session.pop("captcha_answer", None)
+    return expected is not None and str(answer or "").strip().casefold() == expected.casefold()
 
 
 def register_email(name, email, password):

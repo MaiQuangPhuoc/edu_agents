@@ -243,7 +243,7 @@ Ngoài API key, dự án cần collection Qdrant phù hợp; các entrypoint có
 4. Khi deploy HTTPS, đặt `COOKIE_SECURE=true`. Nếu chạy local HTTP, đặt `false`.
 5. Khởi động lại server sau khi thay biến môi trường.
 
-Local/dev mặc định `AUTH_REQUIRED=false`, nên bạn có thể mở UI ngay khi chưa deploy. Khi deploy production, đặt `AUTH_REQUIRED=true`; lúc đó mọi trang phải đăng nhập bằng email/mật khẩu hoặc Google. Trang login luôn có đăng ký email.
+Local/dev đặt `AUTH_REQUIRED=false` để mở UI ngay. Production nên đặt `AUTH_REQUIRED=true`; lúc đó chưa login sẽ mở `/login`. Trang login có đăng ký email, Google OAuth, captcha và nút “Dùng nhanh không cần đăng nhập” để vào guest mode.
 
 Không commit Client Secret hoặc `.env`. SQLite `data/edu_ui_auth.sqlite3` lưu account Google, last_seen và đánh giá cộng đồng; khi deploy production cần backup file này hoặc chuyển sang database managed.
 
