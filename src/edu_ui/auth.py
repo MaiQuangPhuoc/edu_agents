@@ -58,6 +58,13 @@ def initialize():
                 FOREIGN KEY(google_sub) REFERENCES users(google_sub)
             )
         """)
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS captcha_tokens(
+                token TEXT PRIMARY KEY,
+                answer TEXT NOT NULL,
+                expires_at REAL NOT NULL
+            )
+        """)
         columns = {row[1] for row in connection.execute("PRAGMA table_info(users)").fetchall()}
         if "class_level" not in columns:
             connection.execute("ALTER TABLE users ADD COLUMN class_level TEXT DEFAULT ''")
@@ -164,13 +171,35 @@ def create_captcha(request):
     if not codes:
         raise RuntimeError(f"File captcha không có mã hợp lệ: {CAPTCHA_FILE}")
     code = secrets.choice(codes)
-    request.session["captcha_answer"] = code
+    token = secrets.token_urlsafe(24)
+    expires_at = datetime.now(timezone.utc).timestamp() + 600
+    with connect() as connection:
+        connection.execute(
+            "INSERT OR REPLACE INTO captcha_tokens(token,answer,expires_at) VALUES(?,?,?)",
+            (token, code, expires_at)
+        )
+        connection.execute(
+            "DELETE FROM captcha_tokens WHERE expires_at<?",
+            (datetime.now(timezone.utc).timestamp(),)
+        )
+    request.state.captcha_token = token
     return code
 
 
 def validate_captcha(request, answer):
-    expected = request.session.pop("captcha_answer", None)
-    return expected is not None and str(answer or "").strip().casefold() == expected.casefold()
+    token = request.cookies.get("eduagent_captcha")
+    if not token:
+        return False
+    now = datetime.now(timezone.utc).timestamp()
+    with connect() as connection:
+        row = connection.execute(
+            "SELECT answer,expires_at FROM captcha_tokens WHERE token=?",
+            (token,)
+        ).fetchone()
+        connection.execute("DELETE FROM captcha_tokens WHERE token=?", (token,))
+    if not row or row["expires_at"] < now:
+        return False
+    return str(answer or "").strip().casefold() == row["answer"].casefold()
 
 
 def register_email(name, email, password):

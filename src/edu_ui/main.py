@@ -184,6 +184,16 @@ def health():
 @app.middleware("http")
 async def fresh_ui_assets(request: Request, call_next):
     response = await call_next(request)
+    captcha_token = getattr(request.state, "captcha_token", None)
+    if captcha_token:
+        response.set_cookie(
+            "eduagent_captcha",
+            captcha_token,
+            max_age=600,
+            httponly=True,
+            samesite="lax",
+            secure=COOKIE_SECURE,
+        )
     if request.url.path.startswith("/ui-static/") or response.headers.get("content-type", "").startswith("text/html"):
         response.headers["Cache-Control"] = "no-store, max-age=0"
     return response
