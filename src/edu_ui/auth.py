@@ -1,6 +1,7 @@
 import os
 import hashlib
 import hmac
+import logging
 import re
 import secrets
 import uuid
@@ -23,6 +24,7 @@ COOKIE_SECURE = os.getenv("COOKIE_SECURE", "").lower() in ("1", "true", "yes")
 SESSION_MAX_AGE = 60 * 60 * 24 * 30
 AUTH_REQUIRED = os.getenv("AUTH_REQUIRED", "true").lower() in ("1", "true", "yes")
 CAPTCHA_FILE = Path(__file__).resolve().parents[2] / "data" / "capcha" / "capcha.md"
+logger = logging.getLogger(__name__)
 
 
 def connect():
@@ -213,25 +215,34 @@ def login_email(email, password):
 
 
 oauth = OAuth()
-if GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET:
-    oauth.register(
-        name="google",
-        client_id=GOOGLE_CLIENT_ID,
-        client_secret=GOOGLE_CLIENT_SECRET,
-        server_metadata_url="https://accounts.google.com/.well-known/openid-configuration",
-        client_kwargs={"scope": "openid email profile"},
-    )
+_google_registered = False
+
+
+def ensure_google_oauth():
+    global _google_registered
+    if not GOOGLE_CLIENT_ID or not GOOGLE_CLIENT_SECRET:
+        return False
+    if not _google_registered:
+        oauth.register(
+            name="google",
+            client_id=GOOGLE_CLIENT_ID,
+            client_secret=GOOGLE_CLIENT_SECRET,
+            server_metadata_url="https://accounts.google.com/.well-known/openid-configuration",
+            client_kwargs={"scope": "openid email profile"},
+        )
+        _google_registered = True
+    return True
 
 
 async def google_login(request: Request):
-    if not GOOGLE_CLIENT_ID or not GOOGLE_CLIENT_SECRET:
+    if not ensure_google_oauth():
         return RedirectResponse("/login?error=config", status_code=302)
     redirect_uri = GOOGLE_REDIRECT_URI or str(request.url_for("google_callback"))
     return await oauth.google.authorize_redirect(request, redirect_uri)
 
 
 async def google_callback(request: Request):
-    if not GOOGLE_CLIENT_ID or not GOOGLE_CLIENT_SECRET:
+    if not ensure_google_oauth():
         return RedirectResponse("/login?error=config", status_code=302)
     try:
         token = await oauth.google.authorize_access_token(request)
@@ -240,6 +251,7 @@ async def google_callback(request: Request):
             userinfo = await oauth.google.parse_id_token(request, token)
         user = upsert_user(userinfo)
     except Exception:
+        logger.exception("Google OAuth callback failed")
         return RedirectResponse("/login?error=google", status_code=302)
     request.session.clear()
     request.session["user_id"] = user["id"]
