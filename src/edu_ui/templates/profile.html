@@ -7,16 +7,22 @@
 {% block body_class %}profile-page{% endblock %}
 {% block content %}
 <section id="account-card" class="uk-card" style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
-  <img id="account-avatar" alt="" style="width:58px;height:58px;border-radius:50%;object-fit:cover;background:#e8f3ec" hidden>
-  <div><span class="uk-eyebrow">TÀI KHOẢN GOOGLE</span><strong id="account-email" style="display:block">Đang tải tài khoản…</strong><span id="account-name" class="uk-muted"></span><label for="account-class" class="uk-muted">Khối lớp</label><input id="account-class" maxlength="20" placeholder="Ví dụ: 10"><button id="save-account-class" class="uk-button" type="button">Lưu khối lớp</button><span id="account-class-status" class="uk-muted"></span></div>
+  <span id="account-avatar" style="display:grid;place-items:center;width:58px;height:58px;flex:none;border-radius:50%;background:#e8f3ec;color:#176b55;font-weight:800" hidden></span>
+  <div><span id="account-type" class="uk-eyebrow">TÀI KHOẢN</span><strong id="account-email" style="display:block">Đang tải tài khoản…</strong><span id="account-name" class="uk-muted"></span><span id="account-plan" class="uk-chip"></span><label for="account-class" class="uk-muted">Khối lớp</label><input id="account-class" maxlength="20" placeholder="Ví dụ: 10"><button id="save-account-class" class="uk-button" type="button">Lưu khối lớp</button><span id="account-class-status" class="uk-muted"></span></div>
 </section>
 <script>
 fetch('/api/auth/me').then(response => response.ok ? response.json() : null).then(user => {
   if (!user) return;
   document.querySelector('#account-email').textContent = user.email || '';
   document.querySelector('#account-name').textContent = user.name || '';
+  document.querySelector('#account-type').textContent = user.auth_provider === 'google' ? 'TÀI KHOẢN GOOGLE' : 'TÀI KHOẢN EMAIL';
+  document.querySelector('#account-plan').textContent = `Gói ${String(user.plan || 'free').toUpperCase()}`;
   const avatar = document.querySelector('#account-avatar');
-  if (user.picture) {avatar.src = user.picture; avatar.hidden = false; avatar.referrerPolicy = 'no-referrer';}
+  avatar.hidden = false;
+  avatar.textContent = user.picture ? '' : (user.name || user.email || 'U').charAt(0).toUpperCase();
+  avatar.style.backgroundImage = user.picture ? `url("${user.picture}")` : '';
+  avatar.style.backgroundSize = 'cover';
+  avatar.style.backgroundPosition = 'center';
   document.querySelector('#account-class').value = user.class_level || '';
 });
 document.querySelector('#save-account-class').addEventListener('click', async () => {

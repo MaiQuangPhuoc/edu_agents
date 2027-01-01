@@ -42,6 +42,7 @@ def initialize():
                 class_level TEXT DEFAULT '',
                 auth_provider TEXT NOT NULL DEFAULT 'google',
                 password_hash TEXT NOT NULL DEFAULT '',
+                plan TEXT NOT NULL DEFAULT 'free',
                 created_at TEXT NOT NULL,
                 last_seen TEXT NOT NULL
             )
@@ -62,6 +63,12 @@ def initialize():
             connection.execute("ALTER TABLE users ADD COLUMN auth_provider TEXT NOT NULL DEFAULT 'google'")
         if "password_hash" not in columns:
             connection.execute("ALTER TABLE users ADD COLUMN password_hash TEXT NOT NULL DEFAULT ''")
+        if "plan" not in columns:
+            try:
+                connection.execute("ALTER TABLE users ADD COLUMN plan TEXT NOT NULL DEFAULT 'free'")
+            except sqlite3.OperationalError as error:
+                if "duplicate column name" not in str(error).lower():
+                    raise
 
 
 def upsert_user(userinfo):
@@ -85,7 +92,7 @@ def upsert_user(userinfo):
 def get_user(google_sub):
     with connect() as connection:
         row = connection.execute(
-            "SELECT google_sub,email,name,picture,class_level,auth_provider FROM users WHERE google_sub=?",
+            "SELECT google_sub,email,name,picture,class_level,auth_provider,plan FROM users WHERE google_sub=?",
             (google_sub,)
         ).fetchone()
     return dict(row) if row else None
@@ -105,6 +112,19 @@ def save_class_level(google_sub, class_level):
     with connect() as connection:
         connection.execute(
             "UPDATE users SET class_level=? WHERE google_sub=?",
+            (value, google_sub)
+        )
+    return value
+
+
+def save_plan(google_sub, plan):
+    allowed = {"free", "base", "extended", "advanced"}
+    value = str(plan or "free").strip().lower()
+    if value not in allowed:
+        raise ValueError("Gói dịch vụ không hợp lệ.")
+    with connect() as connection:
+        connection.execute(
+            "UPDATE users SET plan=? WHERE google_sub=?",
             (value, google_sub)
         )
     return value

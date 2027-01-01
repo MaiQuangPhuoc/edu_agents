@@ -238,8 +238,8 @@
 }
 
 .chat-content .composer:focus-within {
-  border-color: var(--app-pink);
-  box-shadow: 0 12px 36px rgb(217 139 167 / 16%);
+  border-color: color-mix(in srgb, var(--app-pink) 42%, var(--app-line));
+  box-shadow: 0 12px 36px rgb(65 45 61 / 9%);
 }
 
 .chat-content .composer textarea {

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block document_title %}EDUAGENT — Gói dịch vụ{% endblock %}
+{% block page_title %}Gói dịch vụ{% endblock %}
+{% block page_description %}Chọn mức hỗ trợ phù hợp với mục tiêu học tập của bạn.{% endblock %}
+{% block body_class %}plans-page{% endblock %}
+{% block page_styles %}
+<link rel="stylesheet" href="/ui-static/css/plans.css?v=plans-1">
+{% endblock %}
+{% block page_scripts %}<script defer src="/ui-static/js/plans.js?v=plans-1"></script>{% endblock %}
+{% block content %}
+<section class="plans-hero">
+  <div><span class="plans-kicker">MÔ HÌNH DỊCH VỤ EDUAGENT</span><h1>Học theo tốc độ của bạn.<br><em>Chọn gói phù hợp.</em></h1><p>Free cho trải nghiệm cơ bản. Base, Extended và Advanced mở thêm giới hạn, tài nguyên và hỗ trợ cá nhân hóa.</p></div>
+  <div class="plans-orb" aria-hidden="true"><span>✦</span><strong id="current-plan">FREE</strong><small>gói hiện tại</small></div>
+</section>
+<section class="plans-grid" aria-label="Các gói dịch vụ">
+  <article class="plan-card" data-plan="free"><span class="plan-kicker">BẮT ĐẦU</span><h2>Free</h2><p class="plan-price"><strong>0đ</strong><small>/ mãi mãi</small></p><p>Trải nghiệm nền tảng học tập cơ bản.</p><ul><li>Hỏi đáp cơ bản</li><li>Tạo đề giới hạn</li><li>Lộ trình cơ bản</li><li>Cộng đồng xem đánh giá</li></ul><button type="button" data-select-plan="free">Đang dùng Free</button></article>
+  <article class="plan-card is-featured" data-plan="base"><span class="plan-kicker">PHỔ BIẾN</span><h2>Base</h2><p class="plan-price"><strong>49k</strong><small>/ tháng</small></p><p>Cho học sinh cần luyện tập đều đặn.</p><ul><li>Hỏi đáp nâng cao</li><li>Tạo đề thường xuyên</li><li>Lộ trình cá nhân hóa</li><li>Lưu lịch sử học tập</li></ul><button type="button" data-select-plan="base">Chọn Base</button></article>
+  <article class="plan-card" data-plan="extended"><span class="plan-kicker">NÂNG CAO</span><h2>Extended</h2><p class="plan-price"><strong>69k</strong><small>/ tháng</small></p><p>Cho người học muốn mở rộng tài nguyên.</p><ul><li>Giới hạn cao hơn</li><li>Tài nguyên chuyên sâu</li><li>Lộ trình theo mục tiêu</li><li>Ưu tiên xử lý</li></ul><button type="button" data-select-plan="extended">Chọn Extended</button></article>
+  <article class="plan-card plan-vip" data-plan="advanced"><span class="plan-kicker">TỐI ĐA</span><h2>Advanced</h2><p class="plan-price"><strong>99k</strong><small>/ tháng</small></p><p>Trải nghiệm đầy đủ, cá nhân hóa tối đa.</p><ul><li>Giới hạn tối đa</li><li>Phân tích học tập sâu</li><li>Ưu tiên tài nguyên mới</li><li>Hỗ trợ ưu tiên</li></ul><button type="button" data-select-plan="advanced">Chọn Advanced</button></article>
+</section>
+<p id="plan-status" class="plan-status" role="status"></p>
+{% endblock %}

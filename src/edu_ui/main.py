@@ -36,7 +36,7 @@ app.mount("/ui-static", StaticFiles(directory=BASE / "static"), name="ui-static"
 app.mount("/ui-demo", StaticFiles(directory=BASE / "demo_data"), name="ui-demo")
 templates = Jinja2Templates(directory=str(BASE / "templates"))
 
-from src.edu_ui.auth import initialize, get_user, touch_user, save_class_level, register_email, login_email, create_captcha, validate_captcha, AUTH_REQUIRED, SESSION_SECRET, COOKIE_SECURE, SESSION_MAX_AGE
+from src.edu_ui.auth import initialize, get_user, touch_user, save_class_level, save_plan, register_email, login_email, create_captcha, validate_captcha, AUTH_REQUIRED, SESSION_SECRET, COOKIE_SECURE, SESSION_MAX_AGE
 initialize()
 
 @app.middleware("http")
@@ -157,6 +157,17 @@ def auth_class(request: Request):
     save_class_level(user_id, class_level)
     return {"class_level": class_level}
 
+@app.post("/api/auth/plan")
+def auth_plan(request: Request, plan: str = Form(...)):
+    user_id = request.session.get("user_id")
+    if not user_id:
+        return JSONResponse({"detail": "Hãy đăng nhập để chọn gói."}, status_code=401)
+    try:
+        value = save_plan(user_id, plan)
+    except ValueError as error:
+        return JSONResponse({"detail": str(error)}, status_code=422)
+    return {"plan": value}
+
 @app.post("/api/ui/chat")
 async def legacy_chat(body: ChatInput):
     # A stale browser bundle must not silently use the retired QA-only proxy.
@@ -219,6 +230,11 @@ app.include_router(community_router)
 def community_page(request: Request):
     return templates.TemplateResponse(request=request, name="community.html",
                                       context={"active_page": "community"})
+
+@app.get("/plans", response_class=HTMLResponse)
+def plans_page(request: Request):
+    return templates.TemplateResponse(request=request, name="plans.html",
+                                      context={"active_page": "plans"})
 
 @app.get("/profile", response_class=HTMLResponse)
 def profile_page(request: Request):

@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="/ui-static/css/sidebar.css?v=history-9">
   <link rel="stylesheet" href="/ui-static/css/ui-polish.css?v=6">
   {% block page_styles %}{% endblock %}
+  <link rel="stylesheet" href="/ui-static/css/brand-system.css?v=brand-system-1">
   <script defer src="/ui-static/js/theme.js?v=theme-drag-2"></script>
   <script defer src="/ui-static/js/sidebar.js?v=history-8"></script>
   {% block page_scripts %}{% endblock %}
@@ -75,12 +76,16 @@
           <span>Tiến độ học tập</span>
         </a>
         <a href="/profile" {% if active_page == "profile" %}class="active" aria-current="page"{% endif %}>
-          <img id="sidebar-user-avatar" class="sidebar-user-avatar" alt="" hidden>
+          <span id="sidebar-user-avatar" class="sidebar-user-avatar" hidden></span>
           <span id="sidebar-user-email">Hồ sơ học sinh</span>
         </a>
         <a href="/community" {% if active_page == "community" %}class="active" aria-current="page"{% endif %}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0m0-4a4.5 4.5 0 0 1 8 3"/></svg>
           <span>Cộng đồng chia sẻ</span>
+        </a>
+        <a href="/plans" {% if active_page == "plans" %}class="active" aria-current="page"{% endif %}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4z"/><path d="M7 7V5h10v2m-9 5h8m-8 3h5"/></svg>
+          <span>Gói dịch vụ</span>
         </a>
         <a href="/auth/logout" class="sidebar-logout">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H5v14h5m4-4 4-3-4-3m4 3H9"/></svg>

@@ -1107,8 +1107,8 @@ html[data-theme="dark"] .chat-body[data-mode="planning"] {
 }
 
 .chat-body .chat-content .composer:focus-within {
-  border-color: var(--mode-accent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--mode-accent) 11%, transparent), 0 16px 38px color-mix(in srgb, var(--mode-accent) 14%, transparent);
+  border-color: color-mix(in srgb, var(--mode-accent) 32%, var(--app-line));
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--mode-accent) 12%, transparent);
 }
 
 .chat-body .composer-row .icon-button {

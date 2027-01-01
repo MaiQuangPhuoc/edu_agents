@@ -26,10 +26,12 @@
       const email = document.querySelector('#sidebar-user-email');
       const avatar = document.querySelector('#sidebar-user-avatar');
       if (email) email.textContent = user.email || 'Hồ sơ học sinh';
-      if (avatar && user.picture) {
-        avatar.src = user.picture;
+      if (avatar) {
         avatar.hidden = false;
-        avatar.referrerPolicy = 'no-referrer';
+        avatar.textContent = user.picture ? '' : (user.name || user.email || 'U').charAt(0).toUpperCase();
+        avatar.style.backgroundImage = user.picture ? `url("${user.picture}")` : '';
+        avatar.style.backgroundSize = 'cover';
+        avatar.style.backgroundPosition = 'center';
       }
     } catch {}
   }
