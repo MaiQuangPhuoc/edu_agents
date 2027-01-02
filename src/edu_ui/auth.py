@@ -23,7 +23,6 @@ SESSION_SECRET = os.getenv("SESSION_SECRET", "change-this-session-secret-before-
 COOKIE_SECURE = os.getenv("COOKIE_SECURE", "").lower() in ("1", "true", "yes")
 SESSION_MAX_AGE = 60 * 60 * 24 * 30
 AUTH_REQUIRED = os.getenv("AUTH_REQUIRED", "true").lower() in ("1", "true", "yes")
-CAPTCHA_FILE = Path(__file__).resolve().parents[2] / "data" / "capcha" / "capcha.md"
 logger = logging.getLogger(__name__)
 
 
@@ -38,7 +37,7 @@ def initialize():
         connection.execute("""
             CREATE TABLE IF NOT EXISTS users(
                 google_sub TEXT PRIMARY KEY,
-                email TEXT NOT NULL,
+                email TEXT NOT NULL UNIQUE,
                 name TEXT NOT NULL,
                 picture TEXT NOT NULL DEFAULT '',
                 class_level TEXT DEFAULT '',
@@ -58,13 +57,6 @@ def initialize():
                 FOREIGN KEY(google_sub) REFERENCES users(google_sub)
             )
         """)
-        connection.execute("""
-            CREATE TABLE IF NOT EXISTS captcha_tokens(
-                token TEXT PRIMARY KEY,
-                answer TEXT NOT NULL,
-                expires_at REAL NOT NULL
-            )
-        """)
         columns = {row[1] for row in connection.execute("PRAGMA table_info(users)").fetchall()}
         if "class_level" not in columns:
             connection.execute("ALTER TABLE users ADD COLUMN class_level TEXT DEFAULT ''")
@@ -78,6 +70,7 @@ def initialize():
             except sqlite3.OperationalError as error:
                 if "duplicate column name" not in str(error).lower():
                     raise
+        connection.execute("CREATE UNIQUE INDEX IF NOT EXISTS users_email_unique ON users(email)")
 
 
 def upsert_user(userinfo):
@@ -89,12 +82,27 @@ def upsert_user(userinfo):
         raise ValueError("Google không trả đủ thông tin tài khoản.")
     now = datetime.now(timezone.utc).isoformat()
     with connect() as connection:
-        connection.execute("""
-            INSERT INTO users(google_sub,email,name,picture,auth_provider,created_at,last_seen)
-            VALUES(?,?,?,?,?,?,?)
-            ON CONFLICT(google_sub) DO UPDATE SET
-                email=excluded.email,name=excluded.name,picture=excluded.picture,last_seen=excluded.last_seen
-        """, (google_sub, email, name, picture, "google", now, now))
+        existing = connection.execute(
+            "SELECT google_sub FROM users WHERE email=?",
+            (email,)
+        ).fetchone()
+        if existing and existing["google_sub"] != google_sub:
+            old_sub = existing["google_sub"]
+            connection.execute(
+                "UPDATE users SET google_sub=?,name=?,picture=?,auth_provider='google',last_seen=? WHERE google_sub=?",
+                (google_sub, name, picture, now, old_sub)
+            )
+            connection.execute(
+                "UPDATE ratings SET google_sub=? WHERE google_sub=?",
+                (google_sub, old_sub)
+            )
+        else:
+            connection.execute("""
+                INSERT INTO users(google_sub,email,name,picture,auth_provider,created_at,last_seen)
+                VALUES(?,?,?,?,?,?,?)
+                ON CONFLICT(google_sub) DO UPDATE SET
+                    email=excluded.email,name=excluded.name,picture=excluded.picture,last_seen=excluded.last_seen
+            """, (google_sub, email, name, picture, "google", now, now))
     return {"id": google_sub, "email": email, "name": name, "picture": picture}
 
 
@@ -156,50 +164,6 @@ def verify_password(password, stored):
         return hmac.compare_digest(candidate, digest)
     except (AttributeError, ValueError):
         return False
-
-
-def create_captcha(request):
-    try:
-        lines = CAPTCHA_FILE.read_text(encoding="utf-8-sig").splitlines()
-    except OSError as error:
-        raise RuntimeError(f"Không đọc được file captcha: {CAPTCHA_FILE}") from error
-    codes = []
-    for line in lines:
-        match = re.fullmatch(r"\s*\d+\s*\.\s*([A-Za-z0-9]+)\s*", line)
-        if match:
-            codes.append(match.group(1))
-    if not codes:
-        raise RuntimeError(f"File captcha không có mã hợp lệ: {CAPTCHA_FILE}")
-    code = secrets.choice(codes)
-    token = secrets.token_urlsafe(24)
-    expires_at = datetime.now(timezone.utc).timestamp() + 600
-    with connect() as connection:
-        connection.execute(
-            "INSERT OR REPLACE INTO captcha_tokens(token,answer,expires_at) VALUES(?,?,?)",
-            (token, code, expires_at)
-        )
-        connection.execute(
-            "DELETE FROM captcha_tokens WHERE expires_at<?",
-            (datetime.now(timezone.utc).timestamp(),)
-        )
-    request.state.captcha_token = token
-    return code
-
-
-def validate_captcha(request, answer):
-    token = request.cookies.get("eduagent_captcha")
-    if not token:
-        return False
-    now = datetime.now(timezone.utc).timestamp()
-    with connect() as connection:
-        row = connection.execute(
-            "SELECT answer,expires_at FROM captcha_tokens WHERE token=?",
-            (token,)
-        ).fetchone()
-        connection.execute("DELETE FROM captcha_tokens WHERE token=?", (token,))
-    if not row or row["expires_at"] < now:
-        return False
-    return str(answer or "").strip().casefold() == row["answer"].casefold()
 
 
 def register_email(name, email, password):

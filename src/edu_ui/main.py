@@ -12,7 +12,6 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from fastapi import Request, Form
 from pydantic import BaseModel, Field
-from urllib.parse import quote
 from starlette.middleware.sessions import SessionMiddleware
 
 from dotenv import load_dotenv
@@ -36,7 +35,7 @@ app.mount("/ui-static", StaticFiles(directory=BASE / "static"), name="ui-static"
 app.mount("/ui-demo", StaticFiles(directory=BASE / "demo_data"), name="ui-demo")
 templates = Jinja2Templates(directory=str(BASE / "templates"))
 
-from src.edu_ui.auth import initialize, get_user, touch_user, save_class_level, save_plan, register_email, login_email, create_captcha, validate_captcha, AUTH_REQUIRED, SESSION_SECRET, COOKIE_SECURE, SESSION_MAX_AGE
+from src.edu_ui.auth import initialize, get_user, touch_user, save_class_level, save_plan, AUTH_REQUIRED, SESSION_SECRET, COOKIE_SECURE, SESSION_MAX_AGE
 initialize()
 
 @app.middleware("http")
@@ -44,7 +43,6 @@ async def auth_guard(request: Request, call_next):
     path = request.url.path
     public = (
         path in ("/login", "/auth/google", "/auth/google/callback", "/auth/logout",
-                 "/auth/login", "/auth/register", "/auth/captcha", "/auth/guest",
                  "/api/ui/health")
         or path.startswith("/ui-static/")
         or path.startswith("/ui-demo/")
@@ -53,8 +51,7 @@ async def auth_guard(request: Request, call_next):
     if user_id:
         touch_user(user_id)
         request.state.user = get_user(user_id)
-    guest = request.session.get("guest") is True
-    if AUTH_REQUIRED and not user_id and not guest and not public:
+    if AUTH_REQUIRED and not user_id and not public:
         if path.startswith("/api/"):
             return JSONResponse({"detail": "Hãy đăng nhập bằng Google."}, status_code=401)
         return RedirectResponse("/login", status_code=302)
@@ -79,20 +76,8 @@ def home(request: Request):
 def login(request: Request):
     if request.session.get("user_id"):
         return RedirectResponse("/", status_code=302)
-    captcha_question = create_captcha(request)
     return templates.TemplateResponse(request=request, name="login.html",
-                                      context={"error": request.query_params.get("error"),
-                                               "captcha_question": captcha_question})
-
-@app.get("/auth/captcha")
-def captcha_route(request: Request):
-    return {"question": create_captcha(request)}
-
-@app.get("/auth/guest")
-def guest_route(request: Request):
-    request.session.clear()
-    request.session["guest"] = True
-    return RedirectResponse("/", status_code=302)
+                                      context={"error": request.query_params.get("error")})
 
 from src.edu_ui.auth import google_login, google_callback, logout
 @app.get("/auth/google")
@@ -100,9 +85,7 @@ def google_get_route():
     return RedirectResponse("/login", status_code=302)
 
 @app.post("/auth/google", name="google_login")
-async def google_login_route(request: Request, captcha: str = Form(...)):
-    if not validate_captcha(request, captcha):
-        return RedirectResponse("/login?error=captcha", status_code=302)
+async def google_login_route(request: Request):
     return await google_login(request)
 
 @app.get("/auth/google/callback", name="google_callback")
@@ -112,34 +95,6 @@ async def google_callback_route(request: Request):
 @app.get("/auth/logout")
 def logout_route(request: Request):
     return logout(request)
-
-@app.post("/auth/register")
-def register_route(request: Request, name: str = Form(...), email: str = Form(...),
-                   password: str = Form(...), captcha: str = Form(...)):
-    if not validate_captcha(request, captcha):
-        return RedirectResponse("/login?error=captcha", status_code=302)
-    try:
-        user = register_email(name, email, password)
-    except ValueError as error:
-        return RedirectResponse(f"/login?error=register&message={quote(str(error))}", status_code=302)
-    request.session.clear()
-    request.session["user_id"] = user["id"]
-    request.session["email"] = user["email"]
-    return RedirectResponse("/", status_code=302)
-
-@app.post("/auth/login")
-def login_route(request: Request, email: str = Form(...), password: str = Form(...),
-                captcha: str = Form(...)):
-    if not validate_captcha(request, captcha):
-        return RedirectResponse("/login?error=captcha", status_code=302)
-    try:
-        user = login_email(email, password)
-    except ValueError:
-        return RedirectResponse("/login?error=bad_login", status_code=302)
-    request.session.clear()
-    request.session["user_id"] = user["id"]
-    request.session["email"] = user["email"]
-    return RedirectResponse("/", status_code=302)
 
 @app.get("/api/auth/me")
 def auth_me(request: Request):
@@ -184,16 +139,6 @@ def health():
 @app.middleware("http")
 async def fresh_ui_assets(request: Request, call_next):
     response = await call_next(request)
-    captcha_token = getattr(request.state, "captcha_token", None)
-    if captcha_token:
-        response.set_cookie(
-            "eduagent_captcha",
-            captcha_token,
-            max_age=600,
-            httponly=True,
-            samesite="lax",
-            secure=COOKIE_SECURE,
-        )
     if request.url.path.startswith("/ui-static/") or response.headers.get("content-type", "").startswith("text/html"):
         response.headers["Cache-Control"] = "no-store, max-age=0"
     return response
